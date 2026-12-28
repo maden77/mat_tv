@@ -44,6 +44,8 @@ class VoiceTranslationService extends ChangeNotifier {
   final List<int> _pcmBuffer = [];
   bool _processingAudio = false;
   bool _active = false;
+  bool _useMic = false;
+  int _pcmBytes = 0;
 
   VoiceTranslationStatus _status = VoiceTranslationStatus.idle;
   String _originalText = '';
@@ -57,6 +59,8 @@ class VoiceTranslationService extends ChangeNotifier {
 
   VoiceTranslationStatus get status => _status;
   bool get isActive => _active;
+  bool get useMic => _useMic;
+  int get pcmBytes => _pcmBytes;
   String get originalText => _originalText;
   String get translatedText => _translatedText;
   String get statusMessage => _statusMessage;
@@ -68,8 +72,9 @@ class VoiceTranslationService extends ChangeNotifier {
       _status == VoiceTranslationStatus.transcribing ||
       _status == VoiceTranslationStatus.translating;
 
-  Future<void> start() async {
+  Future<void> start({bool useMic = false}) async {
     if (_active) return;
+    _useMic = useMic;
     _errorText = null;
     _setStatus(VoiceTranslationStatus.preparingModels, 'Menyiapkan model terjemahan...');
 
@@ -78,7 +83,8 @@ class VoiceTranslationService extends ChangeNotifier {
 
       _channel.setMethodCallHandler(_onNativeCall);
       _setStatus(VoiceTranslationStatus.startingCapture, 'Meminta izin capture audio...');
-      final started = await _channel.invokeMethod<bool>('start') ?? false;
+      final started =
+          await _channel.invokeMethod<bool>('start', {'useMic': _useMic}) ?? false;
       if (!started) {
         _setStatus(VoiceTranslationStatus.error, 'Capture audio tidak dapat dimulai.');
         return;
@@ -100,6 +106,7 @@ class VoiceTranslationService extends ChangeNotifier {
     _flushTimer = null;
     _processingAudio = false;
     _pcmBuffer.clear();
+    _pcmBytes = 0;
     _active = false;
     try {
       await _channel.invokeMethod<bool>('stop');
@@ -110,6 +117,14 @@ class VoiceTranslationService extends ChangeNotifier {
     _translatedText = '';
     _setStatus(VoiceTranslationStatus.idle, '');
     notifyListeners();
+  }
+
+  /// Switch between internal playback capture and the microphone fallback.
+  /// Models already downloaded are kept; only the audio source restarts.
+  Future<void> setUseMic(bool value) async {
+    if (_useMic == value) return;
+    await stop();
+    await start(useMic: value);
   }
 
   @override
@@ -177,6 +192,7 @@ class VoiceTranslationService extends ChangeNotifier {
         final bytes = call.arguments;
         if (bytes is Uint8List && bytes.isNotEmpty) {
           _pcmBuffer.addAll(bytes);
+          _pcmBytes += bytes.length;
         }
         break;
       case 'captureError':
@@ -188,8 +204,10 @@ class VoiceTranslationService extends ChangeNotifier {
 
   Future<void> _flushSegment() async {
     if (_processingAudio || !_active || _pcmBuffer.isEmpty) return;
-    final expectedBytes = _bytesPerSecond * _segmentDuration.inSeconds;
-    if (_pcmBuffer.length < expectedBytes ~/ 2) return;
+    // Flush roughly one second of audio (32 000 bytes @16 kHz/16-bit mono);
+    // Whisper VAD/suppressBlank filters silent segments, so waiting for a
+    // full 3-second buffer left subtitles delayed or invisible on quiet streams.
+    if (_pcmBuffer.length < _bytesPerSecond) return;
 
     _processingAudio = true;
     final Uint8List audio = Uint8List.fromList(_pcmBuffer);

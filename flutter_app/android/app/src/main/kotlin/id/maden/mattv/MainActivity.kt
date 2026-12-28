@@ -23,6 +23,7 @@ class MainActivity : FlutterActivity() {
     private val TRANSLATION_CHANNEL = "mattv/translation_capture"
 
     private var pendingTranslationResult: MethodChannel.Result? = null
+    private var pendingUseMic = false
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -96,7 +97,7 @@ class MainActivity : FlutterActivity() {
     private fun handleTranslationCall(call: MethodCall, result: MethodChannel.Result) {
         when (call.method) {
             "isSupported" -> result.success(Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q)
-            "start" -> startTranslationCapture(result)
+            "start" -> startTranslationCapture(result, call.argument<Boolean>("useMic") ?: false)
             "stop" -> {
                 stopService(Intent(this, TranslationCaptureService::class.java))
                 result.success(true)
@@ -105,9 +106,11 @@ class MainActivity : FlutterActivity() {
         }
     }
 
-    private fun startTranslationCapture(result: MethodChannel.Result) {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
-            result.error("UNSUPPORTED", "Audio capture internal membutuhkan Android 10 (API 29).", null)
+    private fun startTranslationCapture(result: MethodChannel.Result, useMic: Boolean) {
+        pendingUseMic = useMic
+
+        if (!useMic && Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+            result.error("UNSUPPORTED", "Capture audio internal membutuhkan Android 10 (API 29).", null)
             return
         }
 
@@ -123,7 +126,28 @@ class MainActivity : FlutterActivity() {
             return
         }
 
-        launchProjectionConsent(result)
+        if (useMic) {
+            startMicService(result)
+        } else {
+            launchProjectionConsent(result)
+        }
+    }
+
+    private fun startMicService(result: MethodChannel.Result) {
+        val serviceIntent = Intent(this, TranslationCaptureService::class.java).apply {
+            action = TranslationCaptureService.ACTION_START
+            putExtra(TranslationCaptureService.EXTRA_USE_MIC, true)
+        }
+        try {
+            ContextCompat.startForegroundService(this, serviceIntent)
+            result.success(true)
+        } catch (e: Throwable) {
+            result.error(
+                "MIC_SERVICE_FAILED",
+                "Layanan mikrofon tidak dapat dimulai: ${e.message}",
+                null
+            )
+        }
     }
 
     private fun launchProjectionConsent(result: MethodChannel.Result) {
@@ -142,15 +166,21 @@ class MainActivity : FlutterActivity() {
         if (requestCode != REQUEST_RECORD_AUDIO) return
 
         if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-            pendingTranslationResult?.let(::launchProjectionConsent)
+            val pending = pendingTranslationResult
+            if (pendingUseMic && pending != null) {
+                startMicService(pending)
+            } else if (pending != null) {
+                launchProjectionConsent(pending)
+            }
         } else {
             pendingTranslationResult?.error(
                 "RECORD_AUDIO_DENIED",
-                "Izin mikrofon tidak diberikan; capture audio internal tidak dapat dimulai.",
+                "Izin mikrofon tidak diberikan; terjemahan suara tidak dapat dimulai.",
                 null
             )
-            pendingTranslationResult = null
         }
+        pendingTranslationResult = null
+        pendingUseMic = false
     }
 
     @Deprecated("Required for MediaProjection consent result")
@@ -163,6 +193,7 @@ class MainActivity : FlutterActivity() {
                 action = TranslationCaptureService.ACTION_START
                 putExtra(TranslationCaptureService.EXTRA_RESULT_CODE, resultCode)
                 putExtra(TranslationCaptureService.EXTRA_DATA, data)
+                putExtra(TranslationCaptureService.EXTRA_USE_MIC, false)
             }
             try {
                 ContextCompat.startForegroundService(this, serviceIntent)

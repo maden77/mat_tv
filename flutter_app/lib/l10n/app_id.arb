@@ -2517,5 +2517,13 @@
   "voiceTranslatePermissionDenied": "Izin audio ditolak. Aktifkan akses mikrofon/audio di pengaturan sistem, lalu coba lagi.",
   "@voiceTranslatePermissionDenied": {
     "description": "On-device voice translation UI label."
+  },
+  "voiceMicMode": "Mode mikrofon (mendengar speaker HP)",
+  "@voiceMicMode": {
+    "description": "Tombol fallback mikrofon saat capture internal terblokir ROM."
+  },
+  "voiceNoInternalAudio": "Audio internal tidak tertangkap di ROM ini. Aktifkan mode mikrofon untuk mendapat subtitle.",
+  "@voiceNoInternalAudio": {
+    "description": "Peringatan saat capture internal tidak menghasilkan PCM."
   }
 }
