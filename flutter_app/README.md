@@ -10,6 +10,7 @@ A native Android IPTV streaming application built with Flutter.
 - 📺 Built-in video player with full controls
 - 📱 Optimized for Android (Samsung Galaxy S24 Ultra compatible)
 - 🎨 Material You design with dark/light theme support
+- 🧪 Beta on-device voice translation: internal audio PCM → Whisper → Indonesian subtitle (see `docs/voice-translation.md`)
 
 ## Building
 

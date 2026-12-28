@@ -8,6 +8,9 @@
     <uses-permission android:name="android.permission.WAKE_LOCK"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"/>
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+
     
     <!-- Remove photo/video permissions added by dependencies — we don't use camera/gallery -->
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" tools:node="remove"/>
@@ -39,6 +42,7 @@
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:allowBackup="false"
+        android:allowAudioPlaybackCapture="true"
         android:networkSecurityConfig="@xml/network_security_config">
         
         <!-- Background audio foreground service (required for Android 14+ / SDK 34+) -->
@@ -50,6 +54,12 @@
                 <action android:name="android.media.browse.MediaBrowserService"/>
             </intent-filter>
         </service>
+
+        <!-- Internal audio capture used only by the optional on-device translation tool. -->
+        <service
+            android:name=".TranslationCaptureService"
+            android:foregroundServiceType="mediaProjection"
+            android:exported="false" />
         
         <activity
             android:name=".MainActivity"

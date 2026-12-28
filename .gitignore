@@ -59,6 +59,7 @@ logs/*.log
 android/.buildozer/
 android/bin/
 android/.gradle/
+**/.cxx/
 
 # OS files
 .DS_Store

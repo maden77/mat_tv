@@ -1,0 +1,207 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_whisper/flutter_whisper.dart';
+import 'package:google_mlkit_translation/google_mlkit_translation.dart';
+
+/// Lifecycle/status for the optional internal-audio translation pipeline.
+enum VoiceTranslationStatus {
+  idle,
+  preparingModels,
+  startingCapture,
+  listening,
+  transcribing,
+  translating,
+  error,
+}
+
+/// Captures the player's internal PCM stream, transcribes it with Whisper,
+/// and translates the English Whisper output into Bahasa Indonesia on-device.
+///
+/// The first run downloads:
+/// * Whisper `small` multilingual model (~461 MB);
+/// * ML Kit English + Indonesian translation models.
+/// All inference runs locally after those models are available.
+class VoiceTranslationService extends ChangeNotifier {
+  static const MethodChannel _channel = MethodChannel('mattv/translation_capture');
+
+  final Whisper _whisper = Whisper();
+  final OnDeviceTranslatorModelManager _modelManager = OnDeviceTranslatorModelManager();
+  OnDeviceTranslator? _translator;
+
+  Timer? _flushTimer;
+  final List<int> _pcmBuffer = [];
+  bool _processingAudio = false;
+  bool _active = false;
+
+  VoiceTranslationStatus _status = VoiceTranslationStatus.idle;
+  String _originalText = '';
+  String _translatedText = '';
+  String _statusMessage = '';
+  String? _errorText;
+
+  static const int _sampleRate = 16000;
+  static const int _bytesPerSecond = _sampleRate * 2; // 16-bit PCM mono
+  static const Duration _segmentDuration = Duration(seconds: 3);
+
+  VoiceTranslationStatus get status => _status;
+  bool get isActive => _active;
+  String get originalText => _originalText;
+  String get translatedText => _translatedText;
+  String get statusMessage => _statusMessage;
+  String? get errorText => _errorText;
+
+  bool get isBusy =>
+      _status == VoiceTranslationStatus.preparingModels ||
+      _status == VoiceTranslationStatus.startingCapture ||
+      _status == VoiceTranslationStatus.transcribing ||
+      _status == VoiceTranslationStatus.translating;
+
+  Future<void> start() async {
+    if (_active) return;
+    _errorText = null;
+    _setStatus(VoiceTranslationStatus.preparingModels, 'Menyiapkan model terjemahan...');
+
+    try {
+      await _ensureModels();
+
+      _channel.setMethodCallHandler(_onNativeCall);
+      _setStatus(VoiceTranslationStatus.startingCapture, 'Meminta izin capture audio...');
+      final started = await _channel.invokeMethod<bool>('start') ?? false;
+      if (!started) {
+        _setStatus(VoiceTranslationStatus.error, 'Capture audio tidak dapat dimulai.');
+        return;
+      }
+
+      _active = true;
+      _setStatus(VoiceTranslationStatus.listening, 'Mendengarkan audio siaran...');
+      _flushTimer = Timer.periodic(_segmentDuration, (_) => _flushSegment());
+      notifyListeners();
+    } catch (e) {
+      _active = false;
+      _errorText = e.toString();
+      _setStatus(VoiceTranslationStatus.error, 'Gagal memulai terjemahan suara.');
+    }
+  }
+
+  Future<void> stop() async {
+    _flushTimer?.cancel();
+    _flushTimer = null;
+    _processingAudio = false;
+    _pcmBuffer.clear();
+    _active = false;
+    try {
+      await _channel.invokeMethod<bool>('stop');
+    } catch (_) {
+      // Native service may already be stopped; Dart state still needs cleanup.
+    }
+    _originalText = '';
+    _translatedText = '';
+    _setStatus(VoiceTranslationStatus.idle, '');
+    notifyListeners();
+  }
+
+  Future<void> _ensureModels() async {
+    _setStatus(VoiceTranslationStatus.preparingModels, 'Mengunduh model bahasa Inggris–Indonesia...');
+    await _modelManager.downloadModel(TranslateLanguage.english.bcpCode, isWifiRequired: false);
+    await _modelManager.downloadModel(TranslateLanguage.indonesian.bcpCode, isWifiRequired: false);
+    _translator?.close();
+    _translator = OnDeviceTranslator(
+      sourceLanguage: TranslateLanguage.english,
+      targetLanguage: TranslateLanguage.indonesian,
+    );
+
+    if (!_whisper.isInitialized) {
+      _setStatus(VoiceTranslationStatus.preparingModels, 'Mengunduh model Whisper (~461 MB sekali saja)...');
+      await _whisper.initialize(
+        model: WhisperModel.small,
+        options: const WhisperOptions(
+          language: '',
+          translate: true,
+          vad: true,
+          maxSegmentLength: 8.0,
+          suppressBlank: true,
+        ),
+        onProgress: (progress) {
+          _statusMessage =
+              'Mengunduh Whisper: ${(progress.fraction * 100).clamp(0, 100).toStringAsFixed(0)}%';
+          notifyListeners();
+        },
+      );
+    }
+  }
+
+  Future<void> _onNativeCall(MethodCall call) async {
+    switch (call.method) {
+      case 'pcmChunk':
+        final bytes = call.arguments;
+        if (bytes is Uint8List && bytes.isNotEmpty) {
+          _pcmBuffer.addAll(bytes);
+        }
+        break;
+      case 'captureError':
+        _errorText = call.arguments?.toString() ?? 'Gagal capture audio.';
+        _setStatus(VoiceTranslationStatus.error, 'Capture audio internal gagal.');
+        break;
+    }
+  }
+
+  Future<void> _flushSegment() async {
+    if (_processingAudio || !_active || _pcmBuffer.isEmpty) return;
+    final expectedBytes = _bytesPerSecond * _segmentDuration.inSeconds;
+    if (_pcmBuffer.length < expectedBytes ~/ 2) return;
+
+    _processingAudio = true;
+    final Uint8List audio = Uint8List.fromList(_pcmBuffer);
+    _pcmBuffer.clear();
+
+    try {
+      _setStatus(VoiceTranslationStatus.transcribing, 'Mengubah suara menjadi teks...');
+      final result = await _whisper.transcribeBytes(
+        audio,
+        isRawPcm: true,
+        options: const WhisperOptions(
+          language: '',
+          translate: true,
+          vad: true,
+          maxSegmentLength: 8.0,
+          suppressBlank: true,
+        ),
+      );
+
+      final source = result.text.trim();
+      if (source.isEmpty) {
+        _setStatus(VoiceTranslationStatus.listening, 'Mendengarkan audio siaran...');
+        return;
+      }
+
+      _originalText = source;
+      _setStatus(VoiceTranslationStatus.translating, 'Menerjemahkan ke Bahasa Indonesia...');
+      final translated = await _translator?.translateText(source) ?? '';
+      _translatedText = translated.trim();
+      _setStatus(VoiceTranslationStatus.listening, 'Mendengarkan audio siaran...');
+    } catch (e) {
+      _errorText = e.toString();
+      _setStatus(VoiceTranslationStatus.error, 'Gagal memproses segmen audio.');
+    } finally {
+      _processingAudio = false;
+      notifyListeners();
+    }
+  }
+
+  void _setStatus(VoiceTranslationStatus status, String message) {
+    _status = status;
+    _statusMessage = message;
+    notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    stop();
+    _translator?.close();
+    _translator = null;
+    _whisper.dispose();
+    super.dispose();
+  }
+}

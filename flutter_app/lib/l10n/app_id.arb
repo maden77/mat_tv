@@ -2473,5 +2473,49 @@
   "fmstreamUnknownErrorRecovery": "Terjadi kesalahan yang tidak diketahui dengan FMStream:\n• Coba lagi nanti\n• Hubungi dukungan jika masalah terus berlanjut",
   "@fmstreamUnknownErrorRecovery": {
     "description": "FMStream directory error recovery instructions."
+  },
+  "voiceTranslate": "Terjemahkan suara",
+  "@voiceTranslate": {
+    "description": "On-device voice translation UI label."
+  },
+  "voiceTranslateActive": "Terjemahan suara aktif",
+  "@voiceTranslateActive": {
+    "description": "On-device voice translation UI label."
+  },
+  "voiceTranslatePreparingModels": "Menyiapkan model terjemahan offline...",
+  "@voiceTranslatePreparingModels": {
+    "description": "On-device voice translation UI label."
+  },
+  "voiceTranslateStartingCapture": "Meminta izin capture audio...",
+  "@voiceTranslateStartingCapture": {
+    "description": "On-device voice translation UI label."
+  },
+  "voiceTranslateListening": "Mendengarkan audio siaran...",
+  "@voiceTranslateListening": {
+    "description": "On-device voice translation UI label."
+  },
+  "voiceTranslateTranscribing": "Mengubah suara menjadi teks...",
+  "@voiceTranslateTranscribing": {
+    "description": "On-device voice translation UI label."
+  },
+  "voiceTranslateTranslating": "Menerjemahkan ke Bahasa Indonesia...",
+  "@voiceTranslateTranslating": {
+    "description": "On-device voice translation UI label."
+  },
+  "voiceTranslateError": "Terjadi kesalahan pada terjemahan suara",
+  "@voiceTranslateError": {
+    "description": "On-device voice translation UI label."
+  },
+  "voiceTranslateOriginal": "Transkripsi asli",
+  "@voiceTranslateOriginal": {
+    "description": "On-device voice translation UI label."
+  },
+  "voiceTranslateIndonesian": "Subtitle Bahasa Indonesia",
+  "@voiceTranslateIndonesian": {
+    "description": "On-device voice translation UI label."
+  },
+  "voiceTranslatePermissionDenied": "Izin audio ditolak. Aktifkan akses mikrofon/audio di pengaturan sistem, lalu coba lagi.",
+  "@voiceTranslatePermissionDenied": {
+    "description": "On-device voice translation UI label."
   }
 }

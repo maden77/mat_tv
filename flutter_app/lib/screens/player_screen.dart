@@ -18,6 +18,7 @@ import '../services/settings_service.dart';
 import '../services/shared_db_service.dart';
 import '../services/parental_controls_service.dart';
 import '../services/watch_history_service.dart';
+import '../services/voice_translation_service.dart';
 import '../widgets/live_badge.dart';
 import '../widgets/pin_dialog.dart';
 import '../widgets/quality_badge.dart';
@@ -89,6 +90,7 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
   
   // PiP service
   final PipService _pipService = PipService();
+  final VoiceTranslationService _voiceTranslationService = VoiceTranslationService();
   bool _isPipMode = false;
   bool _isPipSupported = false;
   bool _reportSent = false; // Debounce: one report per player session
@@ -120,6 +122,123 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
       _hasChannelList &&
       widget.channelIndex != null &&
       widget.channelIndex! < widget.channelList!.length - 1;
+
+  void _onVoiceTranslationChanged() {
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _toggleVoiceTranslation() async {
+    if (_voiceTranslationService.isActive) {
+      await _voiceTranslationService.stop();
+    } else {
+      await _voiceTranslationService.start();
+    }
+  }
+
+  String _voiceStatusLabel() {
+    switch (_voiceTranslationService.status) {
+      case VoiceTranslationStatus.preparingModels:
+        return context.l10n.voiceTranslatePreparingModels;
+      case VoiceTranslationStatus.startingCapture:
+        return context.l10n.voiceTranslateStartingCapture;
+      case VoiceTranslationStatus.listening:
+        return context.l10n.voiceTranslateListening;
+      case VoiceTranslationStatus.transcribing:
+        return context.l10n.voiceTranslateTranscribing;
+      case VoiceTranslationStatus.translating:
+        return context.l10n.voiceTranslateTranslating;
+      case VoiceTranslationStatus.error:
+        return context.l10n.voiceTranslateError;
+      case VoiceTranslationStatus.idle:
+        return context.l10n.voiceTranslate;
+    }
+  }
+
+  Widget _buildVoiceTranslationOverlay() {
+    final service = _voiceTranslationService;
+    final show = service.isActive || service.status == VoiceTranslationStatus.error;
+    if (!show) return const SizedBox.shrink();
+
+    final error = service.errorText ?? service.statusMessage;
+    return Positioned(
+      left: 12,
+      right: 12,
+      bottom: 96,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        decoration: BoxDecoration(
+          color: Colors.black.withOpacity(0.78),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: service.status == VoiceTranslationStatus.error
+                ? Colors.redAccent
+                : Colors.lightGreenAccent.withOpacity(0.45),
+          ),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(
+                  service.status == VoiceTranslationStatus.error
+                      ? Icons.error_outline
+                      : Icons.translate,
+                  color: service.status == VoiceTranslationStatus.error
+                      ? Colors.redAccent
+                      : Colors.lightGreenAccent,
+                  size: 18,
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    service.statusMessage.isNotEmpty &&
+                            service.status != VoiceTranslationStatus.error
+                        ? service.statusMessage
+                        : _voiceStatusLabel(),
+                    style: const TextStyle(color: Colors.white, fontSize: 12),
+                  ),
+                ),
+                if (service.isBusy)
+                  const SizedBox(
+                    width: 14,
+                    height: 14,
+                    child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                  ),
+              ],
+            ),
+            if (service.originalText.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              Text(
+                '${context.l10n.voiceTranslateOriginal}: ${service.originalText}',
+                style: const TextStyle(color: Colors.white70, fontSize: 12),
+              ),
+            ],
+            if (service.translatedText.isNotEmpty) ...[
+              const SizedBox(height: 6),
+              Text(
+                '${context.l10n.voiceTranslateIndonesian}: ${service.translatedText}',
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 15,
+                  fontWeight: FontWeight.w600,
+                  height: 1.35,
+                ),
+              ),
+            ],
+            if (error != null && error.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              Text(
+                error,
+                style: const TextStyle(color: Colors.redAccent, fontSize: 12),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
 
   void _trackPlayAttemptIfNeeded() {
     if (_playAttemptTracked) return;
@@ -346,6 +465,7 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
     _initializePlayer();
     _initializeWakeLock();
     _initializePip();
+    _voiceTranslationService.addListener(_onVoiceTranslationChanged);
     _loadBackgroundPlaybackSetting(); // async — loads before user can background
     
     // Always attach to audio service for notification (even if background disabled)
@@ -1184,7 +1304,9 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    
+    _voiceTranslationService.removeListener(_onVoiceTranslationChanged);
+    _voiceTranslationService.dispose();
+
     // Disable wake lock
     _wakeLockTimer?.cancel();
     WakelockPlus.disable();
@@ -1309,6 +1431,19 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
                           // on narrow phones (#209).
                           IconButton(
                             icon: Icon(
+                              Icons.translate,
+                              color: _voiceTranslationService.isActive
+                                  ? Colors.lightGreenAccent
+                                  : Colors.white,
+                            ),
+                            iconSize: 22,
+                            padding: const EdgeInsets.all(6),
+                            constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
+                            tooltip: context.l10n.voiceTranslate,
+                            onPressed: _toggleVoiceTranslation,
+                          ),
+                          IconButton(
+                            icon: Icon(
                               _isFullscreen ? Icons.fullscreen_exit : Icons.fullscreen,
                               color: Colors.white,
                             ),
@@ -1386,6 +1521,9 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
                   ),
                 ),
               ),
+
+            // Optional on-device internal-audio translation subtitle overlay.
+            _buildVoiceTranslationOverlay(),
 
             // Play/Pause indicator (tappable so users have a play/pause affordance
             // now that double-tap toggles fullscreen — #189)

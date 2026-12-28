@@ -61,6 +61,10 @@ dependencies:
   # World Map
   flutter_map: ^6.1.0
   latlong2: ^0.9.0
+  # Vendored because pub.dev 0.3.1 omits miniaudio.h required by its Android CMake build.
+  flutter_whisper:
+    path: third_party/flutter_whisper
+  google_mlkit_translation: ^1.0.3
 
 dev_dependencies:
   flutter_test:
