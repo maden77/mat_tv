@@ -236,7 +236,6 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
                     onChanged: (value) =>
                         _voiceTranslationService.setUseMic(value),
                     materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                    visualDensity: VisualDensity.compact,
                   ),
                   const SizedBox(width: 8),
                   Expanded(
