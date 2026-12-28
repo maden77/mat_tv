@@ -46,6 +46,9 @@ class VoiceTranslationService extends ChangeNotifier {
   bool _active = false;
   bool _useMic = false;
   int _pcmBytes = 0;
+  bool _mlReady = false;
+  int _silentTicks = 0;
+  bool _autoFellBack = false;
 
   VoiceTranslationStatus _status = VoiceTranslationStatus.idle;
   String _originalText = '';
@@ -61,6 +64,8 @@ class VoiceTranslationService extends ChangeNotifier {
   bool get isActive => _active;
   bool get useMic => _useMic;
   int get pcmBytes => _pcmBytes;
+  bool get mlReady => _mlReady;
+  bool get whisperReady => _whisper.isInitialized;
   String get originalText => _originalText;
   String get translatedText => _translatedText;
   String get statusMessage => _statusMessage;
@@ -91,8 +96,13 @@ class VoiceTranslationService extends ChangeNotifier {
       }
 
       _active = true;
+      _silentTicks = 0;
+      _autoFellBack = false;
       _setStatus(VoiceTranslationStatus.listening, 'Mendengarkan audio siaran...');
-      _flushTimer = Timer.periodic(_segmentDuration, (_) => _flushSegment());
+      _flushTimer = Timer.periodic(_segmentDuration, (_) {
+        _flushSegment();
+        _watchSilence();
+      });
       notifyListeners();
     } catch (e) {
       _active = false;
@@ -107,6 +117,7 @@ class VoiceTranslationService extends ChangeNotifier {
     _processingAudio = false;
     _pcmBuffer.clear();
     _pcmBytes = 0;
+    _silentTicks = 0;
     _active = false;
     try {
       await _channel.invokeMethod<bool>('stop');
@@ -127,6 +138,23 @@ class VoiceTranslationService extends ChangeNotifier {
     await start(useMic: value);
   }
 
+  /// Most ROMs block internal playback capture of this app; after ~9 seconds
+  /// of zero PCM in internal mode, switch once to the microphone fallback so
+  /// subtitles can still be produced.
+  void _watchSilence() {
+    if (!_active || _useMic || _autoFellBack) return;
+    if (_pcmBytes == 0) {
+      _silentTicks++;
+      if (_silentTicks >= 3) {
+        _autoFellBack = true;
+        notifyListeners();
+        unawaited(setUseMic(true));
+      }
+    } else {
+      _silentTicks = 0;
+    }
+  }
+
   @override
   void dispose() {
     try {
@@ -144,14 +172,19 @@ class VoiceTranslationService extends ChangeNotifier {
 
   Future<void> _ensureModels() async {
     _setStatus(VoiceTranslationStatus.preparingModels, 'Mengunduh model bahasa Inggris–Indonesia...');
-    final enDownloaded = await _modelManager.downloadModel(
-      TranslateLanguage.english.bcpCode,
-      isWifiRequired: false,
-    );
-    final idDownloaded = await _modelManager.downloadModel(
-      TranslateLanguage.indonesian.bcpCode,
-      isWifiRequired: false,
-    );
+    bool enDownloaded = false;
+    bool idDownloaded = false;
+    try {
+      enDownloaded = await _modelManager
+          .downloadModel(TranslateLanguage.english.bcpCode, isWifiRequired: false)
+          .timeout(const Duration(seconds: 45), onTimeout: () => false);
+      idDownloaded = await _modelManager
+          .downloadModel(TranslateLanguage.indonesian.bcpCode, isWifiRequired: false)
+          .timeout(const Duration(seconds: 45), onTimeout: () => false);
+    } catch (_) {
+      enDownloaded = false;
+      idDownloaded = false;
+    }
     if (!enDownloaded || !idDownloaded) {
       throw VoiceModelDownloadException(
         'Model terjemahan ML Kit tidak siap (en=$enDownloaded, id=$idDownloaded). '
@@ -165,6 +198,7 @@ class VoiceTranslationService extends ChangeNotifier {
       sourceLanguage: TranslateLanguage.english,
       targetLanguage: TranslateLanguage.indonesian,
     );
+    _mlReady = true;
 
     if (!_whisper.isInitialized) {
       _setStatus(VoiceTranslationStatus.preparingModels, 'Mengunduh model Whisper (~461 MB sekali saja)...');

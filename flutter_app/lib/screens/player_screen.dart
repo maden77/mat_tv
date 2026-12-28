@@ -154,6 +154,15 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
     }
   }
 
+  String _voiceDiagnosticLine() {
+    final s = _voiceTranslationService;
+    final mode = s.useMic ? 'mikrofon' : 'internal';
+    final kb = (s.pcmBytes / 1024).toStringAsFixed(0);
+    final whisper = s.whisperReady ? 'siap' : 'unduh';
+    final ml = s.mlReady ? 'siap' : 'unduh';
+    return '$mode • PCM $kb KB • Whisper $whisper • MLKit $ml';
+  }
+
   Widget _buildVoiceTranslationOverlay() {
     final service = _voiceTranslationService;
     final show = service.isActive || service.status == VoiceTranslationStatus.error;
@@ -251,6 +260,11 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
                   ),
                 ),
               ],
+              const SizedBox(height: 4),
+              Text(
+                _voiceDiagnosticLine(),
+                style: const TextStyle(color: Colors.white38, fontSize: 10),
+              ),
             ],
             if (error != null && error.isNotEmpty) ...[
               const SizedBox(height: 8),
