@@ -28,11 +28,6 @@ enum VoiceTranslationStatus {
 
 /// Captures the player's internal PCM stream, transcribes it with Whisper,
 /// and translates the English Whisper output into Bahasa Indonesia on-device.
-///
-/// The first run downloads:
-/// * Whisper `small` multilingual model (~461 MB);
-/// * ML Kit English + Indonesian translation models.
-/// All inference runs locally after those models are available.
 class VoiceTranslationService extends ChangeNotifier {
   static const MethodChannel _channel = MethodChannel('mattv/translation_capture');
 
@@ -131,7 +126,6 @@ class VoiceTranslationService extends ChangeNotifier {
   }
 
   /// Switch between internal playback capture and the microphone fallback.
-  /// Models already downloaded are kept; only the audio source restarts.
   Future<void> setUseMic(bool value) async {
     if (_useMic == value) return;
     await stop();
@@ -139,8 +133,7 @@ class VoiceTranslationService extends ChangeNotifier {
   }
 
   /// Most ROMs block internal playback capture of this app; after ~9 seconds
-  /// of zero PCM in internal mode, switch once to the microphone fallback so
-  /// subtitles can still be produced.
+  /// of zero PCM in internal mode, switch once to the microphone fallback.
   void _watchSilence() {
     if (!_active || _useMic || _autoFellBack) return;
     if (_pcmBytes == 0) {
@@ -171,26 +164,35 @@ class VoiceTranslationService extends ChangeNotifier {
   }
 
   Future<void> _ensureModels() async {
-    _setStatus(VoiceTranslationStatus.preparingModels, 'Mengunduh model bahasa Inggris–Indonesia...');
+    _setStatus(VoiceTranslationStatus.preparingModels, 'Memeriksa model bahasa Inggris–Indonesia...');
     bool enDownloaded = false;
     bool idDownloaded = false;
     try {
-      enDownloaded = await _modelManager
-          .downloadModel(TranslateLanguage.english.bcpCode, isWifiRequired: false)
-          .timeout(const Duration(seconds: 45), onTimeout: () => false);
-      idDownloaded = await _modelManager
-          .downloadModel(TranslateLanguage.indonesian.bcpCode, isWifiRequired: false)
-          .timeout(const Duration(seconds: 45), onTimeout: () => false);
+      enDownloaded = await _modelManager.isModelDownloaded(TranslateLanguage.english.bcpCode);
+      if (!enDownloaded) {
+        enDownloaded = await _modelManager
+            .downloadModel(TranslateLanguage.english.bcpCode, isWifiRequired: false)
+            .timeout(const Duration(seconds: 120), onTimeout: () => false);
+      }
+
+      idDownloaded = await _modelManager.isModelDownloaded(TranslateLanguage.indonesian.bcpCode);
+      if (!idDownloaded) {
+        idDownloaded = await _modelManager
+            .downloadModel(TranslateLanguage.indonesian.bcpCode, isWifiRequired: false)
+            .timeout(const Duration(seconds: 120), onTimeout: () => false);
+      }
     } catch (_) {
       enDownloaded = false;
       idDownloaded = false;
     }
+
     if (!enDownloaded || !idDownloaded) {
       throw VoiceModelDownloadException(
         'Model terjemahan ML Kit tidak siap (en=$enDownloaded, id=$idDownloaded). '
         'Periksa koneksi internet dan layanan Google Play perangkat.',
       );
     }
+
     try {
       _translator?.close();
     } catch (_) {}
@@ -201,11 +203,12 @@ class VoiceTranslationService extends ChangeNotifier {
     _mlReady = true;
 
     if (!_whisper.isInitialized) {
-      _setStatus(VoiceTranslationStatus.preparingModels, 'Mengunduh model Whisper (~461 MB sekali saja)...');
+      // Gunakan WhisperModel.base (~142 MB) agar ringan & cepat di HP
+      _setStatus(VoiceTranslationStatus.preparingModels, 'Menyiapkan model Whisper (ringan)...');
       await _whisper.initialize(
-        model: WhisperModel.small,
+        model: WhisperModel.base,
         options: const WhisperOptions(
-          language: '',
+          language: 'en',
           translate: true,
           vad: true,
           maxSegmentLength: 8.0,
@@ -238,9 +241,6 @@ class VoiceTranslationService extends ChangeNotifier {
 
   Future<void> _flushSegment() async {
     if (_processingAudio || !_active || _pcmBuffer.isEmpty) return;
-    // Flush roughly one second of audio (32 000 bytes @16 kHz/16-bit mono);
-    // Whisper VAD/suppressBlank filters silent segments, so waiting for a
-    // full 3-second buffer left subtitles delayed or invisible on quiet streams.
     if (_pcmBuffer.length < _bytesPerSecond) return;
 
     _processingAudio = true;
@@ -253,7 +253,7 @@ class VoiceTranslationService extends ChangeNotifier {
         audio,
         isRawPcm: true,
         options: const WhisperOptions(
-          language: '',
+          language: 'en',
           translate: true,
           vad: true,
           maxSegmentLength: 8.0,
