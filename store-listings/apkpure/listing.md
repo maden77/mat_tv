@@ -3,7 +3,7 @@
 
 ## App Information
 
-- **Package Name:** app.tvviewer.player
+- **Package Name:** id.maden.mattv
 - **App Name:** TV Viewer - IPTV Streaming
 - **Category:** Video Players & Editors
 - **Content Rating:** Everyone
@@ -38,9 +38,9 @@ The app connects to publicly available M3U playlists and HLS streams. All stream
 iptv, tv, streaming, live tv, radio, m3u, hls, free tv, channels, broadcast
 
 ## Links
-- **Source Code:** https://github.com/tv-viewer-app/tv_viewer
-- **Privacy Policy:** https://tv-viewer-app.github.io/tv_viewer/privacy
-- **Website:** https://tv-viewer-app.github.io/tv_viewer/
+- **Source Code:** https://github.com/maden77/mat_tv
+- **Privacy Policy:** https://maden77.github.io/mat_tv/privacy
+- **Website:** https://maden77.github.io/mat_tv/
 
 ## Screenshots Needed
 1. Home screen with channel list
@@ -51,7 +51,7 @@ iptv, tv, streaming, live tv, radio, m3u, hls, free tv, channels, broadcast
 
 ## APK Download
 Latest APK always available at:
-https://github.com/tv-viewer-app/tv_viewer/releases/latest
+https://github.com/maden77/mat_tv/releases/latest
 
 Direct link pattern:
-https://github.com/tv-viewer-app/tv_viewer/releases/download/v2.18.0/TV_Viewer_v2.18.0_Android.apk
+https://github.com/maden77/mat_tv/releases/download/v2.18.0/TV_Viewer_v2.18.0_Android.apk

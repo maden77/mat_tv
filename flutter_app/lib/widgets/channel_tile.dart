@@ -454,7 +454,7 @@ class ChannelTile extends StatelessWidget {
     );
 
     final url = Uri.parse(
-      'https://github.com/tv-viewer-app/tv_viewer/issues/new'
+      'https://github.com/maden77/mat_tv/issues/new'
       '?title=$title&body=$body&labels=channel-issue,community',
     );
 

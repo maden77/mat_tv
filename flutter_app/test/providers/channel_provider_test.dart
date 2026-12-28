@@ -7,11 +7,11 @@ import 'package:get_it/get_it.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:tv_viewer/repositories/channel_repository.dart';
-import 'package:tv_viewer/providers/channel_provider.dart';
-import 'package:tv_viewer/models/channel.dart';
-import 'package:tv_viewer/services/shared_db_service.dart';
-import 'package:tv_viewer/services/settings_service.dart';
+import 'package:mattv/repositories/channel_repository.dart';
+import 'package:mattv/providers/channel_provider.dart';
+import 'package:mattv/models/channel.dart';
+import 'package:mattv/services/shared_db_service.dart';
+import 'package:mattv/services/settings_service.dart';
 
 class _ScanRepository extends Fake implements ChannelRepository {
   _ScanRepository(this.check);

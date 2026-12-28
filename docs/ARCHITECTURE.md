@@ -8,9 +8,9 @@ TV Viewer is a community-powered IPTV application with **three clients** sharing
 - **Mobile:** Flutter 3.44.4 for Android
 - **Web/Docker:** FastAPI + vanilla JS + HLS.js for self-hosted browser playback
 
-**Current version:** See `APP_VERSION` in [config.py](../config.py) and [GitHub Releases](https://github.com/tv-viewer-app/tv_viewer/releases/latest).<br>
-**Supabase project:** `cdtxpefohpwtusmqengu`  
-**Distribution:** GitHub Releases, Google Play, Docker Hub (`asummoner/tvviewerapp:latest`), with F-Droid / APKPure / Samsung storefront work in progress
+**Current version:** See `APP_VERSION` in [config.py](../config.py) and [GitHub Releases](https://github.com/maden77/mat_tv/releases/latest).<br>
+**Supabase project:** optional — configure `SUPABASE_URL` / `SUPABASE_ANON_KEY`; empty default runs offline-first.  
+**Distribution:** GitHub Releases, Google Play, Docker Hub (`maden77/tvviewer:latest`), with F-Droid / APKPure / Samsung storefront work in progress
 
 ## Technology Stack
 
@@ -86,11 +86,11 @@ Primary routes:
 - `GET /api/statistics`
 - `GET /proxy`
 
-The Docker image is published as **`asummoner/tvviewerapp`** with both versioned and `latest` tags.
+The Docker image is published as **`maden77/tvviewer`** with both versioned and `latest` tags.
 
 ## Shared Backend (Supabase)
 
-Supabase is the system of record for shared channel metadata, crowd-sourced health, and anonymous analytics. The active project is **`cdtxpefohpwtusmqengu`**.
+Supabase is an optional system of record for shared channel metadata, crowd-sourced health, and anonymous analytics. This standalone build ships no project ref; leave `SUPABASE_URL`/`SUPABASE_ANON_KEY` empty for offline-first local caching, or point them at your own project.
 
 Key data surfaces:
 

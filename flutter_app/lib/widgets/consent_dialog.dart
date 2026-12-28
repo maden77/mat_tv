@@ -144,7 +144,7 @@ class _ConsentDialogWidgetState extends State<_ConsentDialogWidget> {
             TextButton.icon(
               onPressed: () {
                 launchUrl(
-                  Uri.parse('https://tv-viewer-app.github.io/tv_viewer/#privacy'),
+                  Uri.parse('https://maden77.github.io/mat_tv/#privacy'),
                   mode: LaunchMode.externalApplication,
                 );
               },

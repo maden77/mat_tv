@@ -10,10 +10,10 @@ common Supabase backend for channel data and analytics:
 
 **Version:** See `APP_VERSION` in `config.py` (semver, kept in sync with `flutter_app/pubspec.yaml` and release workflows)
 **License:** MIT
-**Repo:** tv-viewer-app/tv_viewer (default branch: `master`)
-**Distribution:** GitHub Releases (Windows zip, Linux x86_64, Android APK + AAB), Docker Hub (`asummoner/tvviewerapp:latest`), Google Play, F-Droid (MR open), APKPure (pending), Samsung (pending)
+**Repo:** maden77/mat_tv (default branch: `master`)
+**Distribution:** GitHub Releases (Windows zip, Linux x86_64, Android APK + AAB), Docker Hub (`maden77/tvviewer:latest`), Google Play, F-Droid (MR open), APKPure (pending), Samsung (pending)
 **Current release highlights:** See the latest entry in `CHANGELOG.md`.
-**Supabase project:** `cdtxpefohpwtusmqengu`
+**Supabase project:** optional; configure via `SUPABASE_URL` / `SUPABASE_ANON_KEY` (empty default = offline-first, local cache only).
 
 ## Build, Test, and Lint Commands
 
@@ -91,7 +91,7 @@ flutter analyze                         # Lint (release-blocking in CI)
   normalization (14 canonical categories). Ported by hand to Dart; risks drift.
 
 ### Shared Backend (Supabase)
-- **Project ref:** `cdtxpefohpwtusmqengu`
+- **Project ref:** none bundled; supply `SUPABASE_URL` + `SUPABASE_ANON_KEY` for a self-hosted/shared instance. Empty default = offline-first.
 - `channels` — `url_hash`, `name`, `urls[]`, `category`, `country`, `logo`,
   `media_type`, `source`, etc.
 - `channel_status` — `url_hash`, `status` (working/broken), `last_checked`,
@@ -272,9 +272,9 @@ See session artifacts for detailed collaboration protocols and quality checklist
 ## GitHub Workflow Management
 
 ### Repository Information
-- **Repository:** tv-viewer-app/tv_viewer
+- **Repository:** maden77/mat_tv
 - **Primary Branch:** master
-- **Remote:** git@github.com:tv-viewer-app/tv_viewer.git
+- **Remote:** git@github.com:maden77/mat_tv.git
 
 ### Existing Workflows
 
@@ -544,7 +544,7 @@ TV Viewer currently uses **28 GitHub Actions workflows** spanning CI, releases, 
 | `build-apk.yml` | Manual | Ad-hoc signed Android APK/AAB builds |
 | `release-gate.yml` | Tags | Release readiness gates |
 | `release.yml` / `auto-release.yml` | Tags | GitHub Release publication |
-| `docker-publish.yml` | Tags, manual | Push `asummoner/tvviewerapp` with `latest` + version tags |
+| `docker-publish.yml` | Tags, manual | Push `maden77/tvviewer` with `latest` + version tags |
 | `play-store-deploy.yml` | Release, manual | Google Play deployment |
 | `fdroid-build.yml` | Tags, manual | F-Droid-compatible unsigned APK |
 | `apkpure-notify.yml` | Release/tag | Notify APKPure crawler after release publication |

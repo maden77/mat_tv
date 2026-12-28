@@ -12,7 +12,7 @@ from .constants import FluentColorsDark as FluentColors
 from .compat import Button, Checkbutton
 
 
-PRIVACY_POLICY_URL = "https://tv-viewer-app.github.io/tv_viewer/#privacy"
+PRIVACY_POLICY_URL = "https://maden77.github.io/mat_tv/#privacy"
 
 CONTENT_NOTICE = (
     "This app streams live TV from publicly available internet sources "

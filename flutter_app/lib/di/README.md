@@ -9,7 +9,7 @@ This module implements dependency injection for the TV Viewer app using the [get
 Add the initialization to your app's main entry point:
 
 ```dart
-import 'package:tv_viewer/di/injection.dart';
+import 'package:mattv/di/injection.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -26,7 +26,7 @@ void main() async {
 Use `getIt<T>()` to access registered services anywhere in your app:
 
 ```dart
-import 'package:tv_viewer/di/service_locator.dart';
+import 'package:mattv/di/service_locator.dart';
 
 // In a widget
 class MyWidget extends StatefulWidget {
@@ -133,7 +133,7 @@ The implementation uses the **Service Locator** pattern with lazy singleton regi
 ### Setup Mock Services
 
 ```dart
-import 'package:tv_viewer/di/service_locator.dart';
+import 'package:mattv/di/service_locator.dart';
 
 void main() {
   setUp(() async {
@@ -202,7 +202,7 @@ class _MyWidgetState extends State<MyWidget> {
 ### After (Dependency Injection)
 
 ```dart
-import 'package:tv_viewer/di/service_locator.dart';
+import 'package:mattv/di/service_locator.dart';
 
 class MyWidget extends StatefulWidget {
   @override

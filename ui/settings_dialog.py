@@ -548,7 +548,7 @@ def show_settings_dialog(parent_window):
         activebackground=_AMBER_DARK, activeforeground="#FFFFFF",
         relief="flat", borderwidth=0, cursor="hand2",
         padx=14, pady=6,
-        command=lambda: _webbrowser.open("https://ko-fi.com/tvviewerapp"),
+        command=lambda: _webbrowser.open("https://github.com/maden77/mat_tv"),
     )
     beer_btn.pack(side="left")
 
@@ -561,7 +561,7 @@ def show_settings_dialog(parent_window):
         relief="flat", borderwidth=0, cursor="hand2",
         padx=14, pady=6,
         command=lambda: _webbrowser.open(
-            "https://github.com/tv-viewer-app/tv_viewer/issues/new?template=channel_request.yml"
+            "https://github.com/maden77/mat_tv/issues/new?template=channel_request.yml"
         ),
     )
     request_btn.pack(side="left", padx=(12, 0))

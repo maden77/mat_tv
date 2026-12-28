@@ -114,8 +114,8 @@
 **Owner:** `@github-operations`  
 **Files:** `.github/workflows/ci.yml`, GitHub repo settings  
 **Task:**
-1. Review Actions storage usage: `gh api /repos/tv-viewer-app/tv_viewer/actions/cache/usage`
-2. Clean up old workflow artifacts: `gh run list --limit 100 --json databaseId -q '.[].databaseId' | xargs -I {} gh api repos/tv-viewer-app/tv_viewer/actions/runs/{} -X DELETE`
+1. Review Actions storage usage: `gh api /repos/maden77/mat_tv/actions/cache/usage`
+2. Clean up old workflow artifacts: `gh run list --limit 100 --json databaseId -q '.[].databaseId' | xargs -I {} gh api repos/maden77/mat_tv/actions/runs/{} -X DELETE`
 3. Re-enable CI workflow (remove `workflow_dispatch` only trigger, restore push/PR triggers)
 4. Add cache size monitoring to prevent future exhaustion
 **Acceptance:** CI runs on push/PR without manual dispatch. Storage usage <400MB.

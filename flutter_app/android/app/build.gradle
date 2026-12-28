@@ -30,7 +30,7 @@ if (flutterVersionName == null) {
 }
 
 android {
-    namespace "app.tvviewer.player"
+    namespace "id.maden.mattv"
     compileSdk 36
 
     compileOptions {
@@ -39,7 +39,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "app.tvviewer.player"
+        applicationId "id.maden.mattv"
         // PiP requires API 26+ (Android 8.0)
         minSdk 26
         targetSdk 35

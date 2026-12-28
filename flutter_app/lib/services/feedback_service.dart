@@ -274,7 +274,7 @@ class FeedbackService {
     final issuesUri = Uri(
       scheme: 'https',
       host: 'github.com',
-      pathSegments: ['tv-viewer-app', 'tv_viewer', 'issues', 'new'],
+      pathSegments: ['maden77', 'mat_tv', 'issues', 'new'],
       queryParameters: {
         'title': '[$localizedType] $feedback'.length > 80
             ? '[$localizedType] ${feedback.substring(0, feedback.length > 60 ? 60 : feedback.length)}...'

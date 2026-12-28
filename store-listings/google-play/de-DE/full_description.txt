@@ -42,6 +42,6 @@ TV Viewer verbindet dich mit einer Community-Datenbank frei verfügbarer Live-TV
 
 Auch verfügbar als Web-App (Docker) und Desktop-App (Windows/Linux).
 
-Quellcode: https://github.com/tv-viewer-app/tv_viewer
+Quellcode: https://github.com/maden77/mat_tv
 
 Hinweis: TV Viewer aggregiert öffentlich verfügbare Streams aus Community-Verzeichnissen. Wir hosten keine Inhalte. Die Verfügbarkeit der Sender hängt von den Quellanbietern ab.

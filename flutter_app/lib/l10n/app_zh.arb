@@ -1418,7 +1418,7 @@
   "@feedbackThanks": {
     "description": "feedbackThanks: user-visible application text."
   },
-  "githubFeedbackFailed": "无法打开 GitHub Issues，请访问 https://github.com/tv-viewer-app/tv_viewer/issues",
+  "githubFeedbackFailed": "无法打开 GitHub Issues，请访问 https://github.com/maden77/mat_tv/issues",
   "@githubFeedbackFailed": {
     "description": "githubFeedbackFailed: user-visible application text."
   },
@@ -1520,7 +1520,7 @@
   "@openingGithubReport": {
     "description": "openingGithubReport: user-visible application text."
   },
-  "browserReportFailed": "无法打开浏览器，请前往 github.com/tv-viewer-app/tv_viewer 报告",
+  "browserReportFailed": "无法打开浏览器，请前往 github.com/maden77/mat_tv 报告",
   "@browserReportFailed": {
     "description": "browserReportFailed: user-visible application text."
   },

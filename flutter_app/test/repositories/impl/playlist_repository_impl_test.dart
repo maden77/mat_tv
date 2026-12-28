@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tv_viewer/repositories/impl/playlist_repository_impl.dart';
+import 'package:mattv/repositories/impl/playlist_repository_impl.dart';
 
 /// Unit tests for PlaylistRepositoryImpl
 /// 

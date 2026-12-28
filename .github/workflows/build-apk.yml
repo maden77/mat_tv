@@ -74,10 +74,10 @@ jobs:
         run: |
           for ABI in armeabi-v7a arm64-v8a x86_64; do
             cp "flutter_app/build/app/outputs/flutter-apk/app-${ABI}-release.apk" \
-               "flutter_app/build/app/outputs/flutter-apk/tv-viewer-${TAG_NAME}-${ABI}.apk"
+               "flutter_app/build/app/outputs/flutter-apk/mattv-${TAG_NAME}-${ABI}.apk"
           done
           cp flutter_app/build/app/outputs/bundle/release/app-release.aab \
-             "flutter_app/build/app/outputs/bundle/release/tv-viewer-${TAG_NAME}.aab"
+             "flutter_app/build/app/outputs/bundle/release/mattv-${TAG_NAME}.aab"
 
       - name: Create GitHub Release
         if: startsWith(github.ref, 'refs/tags/v')
@@ -86,8 +86,8 @@ jobs:
           name: ${{ github.ref_name }}
           generate_release_notes: true
           files: |
-            flutter_app/build/app/outputs/flutter-apk/tv-viewer-*.apk
-            flutter_app/build/app/outputs/bundle/release/tv-viewer-*.aab
+            flutter_app/build/app/outputs/flutter-apk/mattv-*.apk
+            flutter_app/build/app/outputs/bundle/release/mattv-*.aab
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -96,12 +96,12 @@ jobs:
         if: github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7.0.1
         with:
-          name: tv-viewer-apk
+          name: mattv-apk
           path: flutter_app/build/app/outputs/flutter-apk/app-*-release.apk
 
       - name: Upload AAB artifact (Play Store)
         if: github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7.0.1
         with:
-          name: tv-viewer-aab
+          name: mattv-aab
           path: flutter_app/build/app/outputs/bundle/release/app-release.aab

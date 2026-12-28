@@ -190,7 +190,7 @@ TV Viewer is and always will be free. It is not affiliated with any TV network o
 - User-generated content: No (channels are from public repositories)
 
 ### Privacy Policy URL:
-- If repo is public: `https://tv-viewer-app.github.io/tv_viewer/#privacy`
+- If repo is public: `https://maden77.github.io/mat_tv/#privacy`
 - Alternative: Host a simple privacy page on any free hosting
 
 ---

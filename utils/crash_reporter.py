@@ -26,7 +26,7 @@ import config
 logger = logging.getLogger(__name__)
 
 # GitHub repository for issue creation
-GITHUB_REPO = "tv-viewer-app/tv_viewer"
+GITHUB_REPO = "maden77/mat_tv"
 GITHUB_ISSUES_URL = f"https://github.com/{GITHUB_REPO}/issues/new"
 
 

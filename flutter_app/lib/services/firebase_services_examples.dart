@@ -8,10 +8,10 @@
 /// is a random UUID generated per install and stored in shared_preferences.
 
 import 'package:flutter/material.dart';
-import 'package:tv_viewer/constants.dart';
-import 'package:tv_viewer/services/analytics_service.dart';
-import 'package:tv_viewer/services/crashlytics_service.dart';
-import 'package:tv_viewer/di/service_locator.dart';
+import 'package:mattv/constants.dart';
+import 'package:mattv/services/analytics_service.dart';
+import 'package:mattv/services/crashlytics_service.dart';
+import 'package:mattv/di/service_locator.dart';
 
 // ============================================================================
 // Example 1: Track channel playback (URL is auto-hashed for privacy)

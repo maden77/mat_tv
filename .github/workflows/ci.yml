@@ -235,7 +235,7 @@ jobs:
               badging = subprocess.check_output([str(aapt), 'dump', 'badging', str(apk)], text=True)
               package = next(line for line in badging.splitlines() if line.startswith('package:'))
               fields = dict(re.findall(r"(\w+)='([^']*)'", package))
-              assert fields['name'] == 'app.tvviewer.player', fields
+              assert fields['name'] == 'id.maden.mattv', fields
               assert fields['versionName'] == version, fields
               assert int(fields['versionCode']) == int(build) * 10 + suffix, fields
               print(f'{abi}: release version and ABI code verified')

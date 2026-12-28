@@ -1,8 +1,9 @@
 'use strict';
 
-const SUPABASE_URL = 'https://cdtxpefohpwtusmqengu.supabase.co';
-// Public client value only; Supabase row-level security enforces authorization.
-const SUPABASE_PUBLISHABLE_VALUE = 'sb_publishable_hp_c_ek7bYv33-fLqmgvnw_KS9T33Oi';
+// Standalone build: leave empty to disable the cloud catalog (local favorites
+// and storage still work). Fill with your own Supabase URL + anon key to enable it.
+const SUPABASE_URL = '';
+const SUPABASE_PUBLISHABLE_VALUE = '';
 const PAGE_SIZE = 40;
 const STORE_CATEGORIES = [
   'Business',
@@ -188,6 +189,9 @@ async function loadFavoriteChannels() {
 }
 
 function requestCatalog(params) {
+  if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_VALUE) {
+    return Promise.reject(new Error('Supabase backend not configured in standalone build'));
+  }
   return fetch(`${SUPABASE_URL}/rest/v1/channels?${params.toString()}`, {
     headers: {
       apikey: SUPABASE_PUBLISHABLE_VALUE,

@@ -4,6 +4,7 @@ import 'dart:io' show Platform;
 import 'dart:math';
 
 import 'package:crypto/crypto.dart';
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -42,19 +43,19 @@ class AnalyticsService {
   AnalyticsService._();
 
   // ---------------------------------------------------------------------------
-  // Supabase configuration — compile-time env overrides hardcoded defaults
-  // The anon key is public and safe to embed (protected by RLS policies)
+  // Supabase configuration — compile-time env overrides; tests may inject a
+  // mock URL/key through the visible-for-testing overrides below.
   // ---------------------------------------------------------------------------
+  @visibleForTesting
+  static String? testOverrideUrl;
+
+  @visibleForTesting
+  static String? testOverrideAnonKey;
+
   static String get _supabaseUrl =>
-      const String.fromEnvironment(
-        'SUPABASE_URL',
-        defaultValue: BackendConfig.supabaseUrl,
-      );
+      testOverrideUrl ?? BackendConfig.supabaseUrl;
   static String get _supabaseAnonKey =>
-      const String.fromEnvironment(
-        'SUPABASE_ANON_KEY',
-        defaultValue: BackendConfig.supabasePublishableKey,
-      );
+      testOverrideAnonKey ?? BackendConfig.supabasePublishableKey;
   static const String _tableName = 'analytics_events';
 
   /// Service is only enabled when env vars are provided at build time.

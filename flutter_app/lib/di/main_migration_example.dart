@@ -8,12 +8,12 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 // ✅ ADD: Import the DI setup
-import 'package:tv_viewer/di/injection.dart';
+import 'package:mattv/di/injection.dart';
 
-import 'package:tv_viewer/screens/home_screen.dart';
-import 'package:tv_viewer/providers/channel_provider.dart';
-import 'package:tv_viewer/utils/logger_service.dart';
-import 'package:tv_viewer/utils/error_handler.dart';
+import 'package:mattv/screens/home_screen.dart';
+import 'package:mattv/providers/channel_provider.dart';
+import 'package:mattv/utils/logger_service.dart';
+import 'package:mattv/utils/error_handler.dart';
 
 /// Updated main() with dependency injection
 void main() async {

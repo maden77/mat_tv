@@ -1,12 +1,12 @@
 # TV Viewer Web 📺
 
-[![GitHub Release](https://img.shields.io/github/v/release/tv-viewer-app/tv_viewer)](https://github.com/tv-viewer-app/tv_viewer/releases/latest)
-[![Docker Image Size](https://img.shields.io/docker/image-size/asummoner/tvviewerapp/latest)](https://hub.docker.com/r/asummoner/tvviewerapp)
-[![Docker Pulls](https://img.shields.io/docker/pulls/asummoner/tvviewerapp)](https://hub.docker.com/r/asummoner/tvviewerapp)
+[![GitHub Release](https://img.shields.io/github/v/release/maden77/mat_tv)](https://github.com/maden77/mat_tv/releases/latest)
+[![Docker Image Size](https://img.shields.io/docker/image-size/maden77/tvviewer/latest)](https://hub.docker.com/r/maden77/tvviewer)
+[![Docker Pulls](https://img.shields.io/docker/pulls/maden77/tvviewer)](https://hub.docker.com/r/maden77/tvviewer)
 
 **Lightweight IPTV streaming web interface with 16,000+ channels. Perfect for NAS devices, home servers, and self-hosted media setups.**
 
-🌐 **[Project Homepage](https://tv-viewer-app.github.io/tv_viewer/)** | 📦 **[Source Code](https://github.com/tv-viewer-app/tv_viewer)** | 📋 **[Changelog](https://github.com/tv-viewer-app/tv_viewer/blob/master/CHANGELOG.md)**
+🌐 **[Project Homepage](https://maden77.github.io/mat_tv/)** | 📦 **[Source Code](https://github.com/maden77/mat_tv)** | 📋 **[Changelog](https://github.com/maden77/mat_tv/blob/master/CHANGELOG.md)**
 
 ---
 
@@ -24,7 +24,7 @@ TV Viewer is a self-hosted web application that aggregates free-to-air IPTV stre
 ## Quick Start
 
 ```bash
-docker run -d --name tv-viewer -p 8765:8765 -v tv-viewer-data:/data --restart unless-stopped asummoner/tvviewerapp
+docker run -d --name tv-viewer -p 8765:8765 -v tv-viewer-data:/data --restart unless-stopped maden77/tvviewer
 ```
 
 Then open **http://your-server-ip:8765** in any browser. That's it!
@@ -59,14 +59,14 @@ Then open **http://your-server-ip:8765** in any browser. That's it!
 | x86-64 | `amd64` |
 | ARM64 | `arm64` |
 
-Multi-arch manifest: `asummoner/tvviewerapp:latest` auto-selects the correct platform.
+Multi-arch manifest: `maden77/tvviewer:latest` auto-selects the correct platform.
 
 ## Docker Compose
 
 ```yaml
 services:
   tv-viewer:
-    image: asummoner/tvviewerapp:latest
+    image: maden77/tvviewer:latest
     container_name: tv-viewer
     ports:
       - "8765:8765"
@@ -99,10 +99,10 @@ Favorites, channel cache, and health data are stored in `/data` inside the conta
 
 ```bash
 # Named volume (recommended)
-docker run -d --name tv-viewer -p 8765:8765 -v tv-viewer-data:/data asummoner/tvviewerapp
+docker run -d --name tv-viewer -p 8765:8765 -v tv-viewer-data:/data maden77/tvviewer
 
 # Or bind mount to host directory
-docker run -d --name tv-viewer -p 8765:8765 -v /path/to/data:/data asummoner/tvviewerapp
+docker run -d --name tv-viewer -p 8765:8765 -v /path/to/data:/data maden77/tvviewer
 ```
 
 **What's persisted in `/data`:**
@@ -114,26 +114,26 @@ docker run -d --name tv-viewer -p 8765:8765 -v /path/to/data:/data asummoner/tvv
 ## NAS Installation
 
 ### Synology (Container Manager)
-1. Open **Container Manager** → Registry → Search `asummoner/tvviewerapp`
+1. Open **Container Manager** → Registry → Search `maden77/tvviewer`
 2. Download `latest` tag
 3. Create container: port 8765 → 8765, memory limit 128 MB
 4. Start and open `http://synology-ip:8765`
 
 ### QNAP (Container Station)
-1. Open **Container Station** → Create → Search `asummoner/tvviewerapp`
+1. Open **Container Station** → Create → Search `maden77/tvviewer`
 2. Set port mapping: 8765 → 8765
 3. Set memory limit: 128 MB
 4. Apply and access via browser
 
 ### Unraid
 1. Go to **Docker** → Add Container
-2. Repository: `asummoner/tvviewerapp`
+2. Repository: `maden77/tvviewer`
 3. Port: 8765 → 8765
 4. Apply
 
 ### TrueNAS SCALE
 1. Apps → Launch Docker Image
-2. Image: `asummoner/tvviewerapp:latest`
+2. Image: `maden77/tvviewer:latest`
 3. Port: 8765
 4. Save
 
@@ -170,19 +170,19 @@ Your favorites and channel data persist in the `/data` volume across upgrades:
 docker compose pull && docker compose up -d
 
 # Manual Docker
-docker pull asummoner/tvviewerapp:latest
+docker pull maden77/tvviewer:latest
 docker stop tv-viewer && docker rm tv-viewer
-docker run -d --name tv-viewer -p 8765:8765 -v tv-viewer-data:/data --restart unless-stopped asummoner/tvviewerapp
+docker run -d --name tv-viewer -p 8765:8765 -v tv-viewer-data:/data --restart unless-stopped maden77/tvviewer
 ```
 
 ## Source Code & Documentation
 
 | Resource | Link |
 |----------|------|
-| 🌐 Homepage | [tv-viewer-app.github.io/tv_viewer](https://tv-viewer-app.github.io/tv_viewer/) |
-| 📦 GitHub | [tv-viewer-app/tv_viewer](https://github.com/tv-viewer-app/tv_viewer) |
-| 📋 Changelog | [CHANGELOG.md](https://github.com/tv-viewer-app/tv_viewer/blob/master/CHANGELOG.md) |
-| 🐛 Issues | [Report a bug](https://github.com/tv-viewer-app/tv_viewer/issues) |
+| 🌐 Homepage | [maden77.github.io/mat_tv](https://maden77.github.io/mat_tv/) |
+| 📦 GitHub | [maden77/mat_tv](https://github.com/maden77/mat_tv) |
+| 📋 Changelog | [CHANGELOG.md](https://github.com/maden77/mat_tv/blob/master/CHANGELOG.md) |
+| 🐛 Issues | [Report a bug](https://github.com/maden77/mat_tv/issues) |
 
 ## License
 

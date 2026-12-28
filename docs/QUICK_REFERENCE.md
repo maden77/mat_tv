@@ -311,8 +311,8 @@ key: _favoritesButtonKey,  // On outermost Padding, not InkWell
 
 ## 📞 Support
 
-**Implementation Questions:** [GitHub Issues](https://github.com/tv-viewer-app/tv_viewer/issues)  
-**UX Questions:** [GitHub Issues](https://github.com/tv-viewer-app/tv_viewer/issues)  
+**Implementation Questions:** [GitHub Issues](https://github.com/maden77/mat_tv/issues)  
+**UX Questions:** [GitHub Issues](https://github.com/maden77/mat_tv/issues)  
 **Bug Reports:** GitHub Issues  
 
 ---

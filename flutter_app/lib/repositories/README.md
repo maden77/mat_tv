@@ -116,8 +116,8 @@ Key features:
 ### Using ChannelRepository
 
 ```dart
-import 'package:tv_viewer/repositories/channel_repository.dart';
-import 'package:tv_viewer/repositories/impl/channel_repository_impl.dart';
+import 'package:mattv/repositories/channel_repository.dart';
+import 'package:mattv/repositories/impl/channel_repository_impl.dart';
 
 // Create repository instance
 final ChannelRepository channelRepo = ChannelRepositoryImpl();
@@ -147,8 +147,8 @@ final isValid = await channelRepo.validateChannelStream(channel.url);
 ### Using PlaylistRepository
 
 ```dart
-import 'package:tv_viewer/repositories/playlist_repository.dart';
-import 'package:tv_viewer/repositories/impl/playlist_repository_impl.dart';
+import 'package:mattv/repositories/playlist_repository.dart';
+import 'package:mattv/repositories/impl/playlist_repository_impl.dart';
 
 // Create repository instance
 final PlaylistRepository playlistRepo = PlaylistRepositoryImpl();

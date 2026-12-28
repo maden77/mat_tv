@@ -2,7 +2,7 @@
 
 **Effective date:** 2 May 2026
 **Last updated:** 2 May 2026
-**Applies to:** TV Viewer Android app (`app.tvviewer.player`) and TV Viewer Windows desktop app
+**Applies to:** TV Viewer Android app (`id.maden.mattv`) and TV Viewer Windows desktop app
 
 TV Viewer ("the app", "we", "our") is a free, open-source IPTV player developed by the TV Viewer community on GitHub. We respect your privacy and are committed to keeping data collection to the absolute minimum required to make the app work.
 
@@ -13,7 +13,7 @@ TV Viewer ("the app", "we", "our") is a free, open-source IPTV player developed 
 - **No tracking across apps or websites.**
 - **No selling or sharing of personal data with third parties for marketing.**
 - **Analytics are strictly opt-in** and contain no personal data.
-- **The app is open source** — anyone can audit exactly what it does at https://github.com/tv-viewer-app/tv_viewer.
+- **The app is open source** — anyone can audit exactly what it does at https://github.com/maden77/mat_tv.
 
 ---
 
@@ -182,8 +182,8 @@ If you opt in to analytics, the anonymous data is transmitted to Supabase, whose
 
 TV Viewer is a community open-source project, not a company — we do not run a customer-support inbox. All privacy questions, deletion requests, and concerns are handled through our public GitHub repository, which gives every request a permanent, auditable record:
 
-- **General privacy questions or deletion requests (public):** open an issue at https://github.com/tv-viewer-app/tv_viewer/issues using the "Privacy request" template, or label your issue `privacy`. A maintainer will respond in the issue thread.
-- **Confidential or security-sensitive disclosures (private):** open a private vulnerability report via GitHub Security Advisories at https://github.com/tv-viewer-app/tv_viewer/security/advisories/new — only repository maintainers can read it. See also [`SECURITY.md`](https://github.com/tv-viewer-app/tv_viewer/blob/master/SECURITY.md).
+- **General privacy questions or deletion requests (public):** open an issue at https://github.com/maden77/mat_tv/issues using the "Privacy request" template, or label your issue `privacy`. A maintainer will respond in the issue thread.
+- **Confidential or security-sensitive disclosures (private):** open a private vulnerability report via GitHub Security Advisories at https://github.com/maden77/mat_tv/security/advisories/new — only repository maintainers can read it. See also [`SECURITY.md`](https://github.com/maden77/mat_tv/blob/master/SECURITY.md).
 
 A free GitHub account is required to use either channel. If you cannot use GitHub for accessibility or other reasons, please indicate this in your initial message and we will arrange an alternative.
 
@@ -195,8 +195,8 @@ We may update this policy from time to time. The "Last updated" date at the top 
 
 TV Viewer is licensed under the MIT License and developed in the open. You can review every line of code that handles your data:
 
-- **Repository:** https://github.com/tv-viewer-app/tv_viewer
-- **Analytics implementation (Windows):** [`analytics/`](https://github.com/tv-viewer-app/tv_viewer/tree/master/analytics)
-- **Network layer (Android):** [`flutter_app/lib/services/`](https://github.com/tv-viewer-app/tv_viewer/tree/master/flutter_app/lib/services)
+- **Repository:** https://github.com/maden77/mat_tv
+- **Analytics implementation (Windows):** [`analytics/`](https://github.com/maden77/mat_tv/tree/master/analytics)
+- **Network layer (Android):** [`flutter_app/lib/services/`](https://github.com/maden77/mat_tv/tree/master/flutter_app/lib/services)
 
 If you find anything in the code that contradicts this policy, please open an issue — we will fix the code or fix the policy.

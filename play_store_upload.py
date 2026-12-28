@@ -30,7 +30,7 @@ except ImportError:
     print("Run: pip install google-auth google-api-python-client")
     sys.exit(1)
 
-PACKAGE_NAME = "app.tvviewer.player"
+PACKAGE_NAME = "id.maden.mattv"
 SCRIPT_DIR = Path(__file__).parent
 
 

@@ -4,10 +4,10 @@
 /// to use dependency injection instead of direct service access.
 
 import 'package:flutter/foundation.dart';
-import 'package:tv_viewer/di/service_locator.dart';
-import 'package:tv_viewer/models/channel.dart';
-import 'package:tv_viewer/repositories/channel_repository.dart';
-import 'package:tv_viewer/utils/logger_service.dart';
+import 'package:mattv/di/service_locator.dart';
+import 'package:mattv/models/channel.dart';
+import 'package:mattv/repositories/channel_repository.dart';
+import 'package:mattv/utils/logger_service.dart';
 
 /// Updated ChannelProvider using dependency injection
 /// 

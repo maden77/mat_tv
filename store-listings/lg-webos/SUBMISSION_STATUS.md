@@ -32,10 +32,10 @@ review, and certification approval remain open.
 | Language | English |
 | Minimum planned platform | webOS TV 5.0 |
 | Supported resolutions | 1920x1080 and 1280x720 |
-| Privacy policy | `https://github.com/tv-viewer-app/tv_viewer/blob/master/PRIVACY_POLICY.md` |
-| Support URL | `https://github.com/tv-viewer-app/tv_viewer/issues` |
+| Privacy policy | `https://github.com/maden77/mat_tv/blob/master/PRIVACY_POLICY.md` |
+| Support URL | `https://github.com/maden77/mat_tv/issues` |
 | Tag keywords | `live television radio news education documentary weather public television streaming IPTV` |
-| Contact Seller | URL: `https://github.com/tv-viewer-app/tv_viewer/issues` |
+| Contact Seller | URL: `https://github.com/maden77/mat_tv/issues` |
 | UK privacy policy | Yes |
 | UK data collected within app | No |
 | UK shared data | No |

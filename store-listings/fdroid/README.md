@@ -11,7 +11,7 @@ Original MR: https://gitlab.com/fdroid/fdroiddata/-/merge_requests/39248
 
 1. **DependencyInfoBlock disabled** — `flutter_app/android/app/build.gradle` line 82
 2. **Splitinstall ProGuard rules** — `flutter_app/android/app/proguard-rules.pro` (last 4 lines)
-3. **Metadata follows `build-flutter.yml` template** — see `metadata/app.tvviewer.player.yml`
+3. **Metadata follows `build-flutter.yml` template** — see `metadata/id.maden.mattv.yml`
 4. **Reproducible builds enabled** — developer-signed reference APKs plus signing-key pin
 5. **ABI splits enabled** — armeabi-v7a, arm64-v8a, and x86_64 use version-code suffixes 1, 2, and 3
 6. **One Android product build** — GitHub, Google Play, and F-Droid use the same source policy and feature set
@@ -44,7 +44,7 @@ with one Android product configuration for GitHub, Google Play, and F-Droid:
   separate opt-ins, both off by default; Tracking reasons disclose the data
   and hashes that may match known public stream URLs
 - Simulated EPG schedules and invented program titles are removed
-- The OpenStreetMap user agent now uses app.tvviewer.player
+- The OpenStreetMap user agent now uses id.maden.mattv
 - Fastlane includes changelogs for version codes 1421, 1422, and 1423
 - Startup still waits for first-run consent before network access
 
@@ -58,22 +58,22 @@ git clone https://gitlab.com/fdroid/fdroiddata.git
 cd fdroiddata
 
 # Create branch
-git checkout -b app.tvviewer.player
+git checkout -b id.maden.mattv
 
 # Copy metadata
-cp /path/to/store-listings/fdroid/metadata/app.tvviewer.player.yml metadata/app.tvviewer.player.yml
+cp /path/to/store-listings/fdroid/metadata/id.maden.mattv.yml metadata/id.maden.mattv.yml
 
 # Commit and push
-git add metadata/app.tvviewer.player.yml
-git commit -m "New app: TV Viewer (app.tvviewer.player)"
-git push origin app.tvviewer.player
+git add metadata/id.maden.mattv.yml
+git commit -m "New app: TV Viewer (id.maden.mattv)"
+git push origin id.maden.mattv
 
 # Create MR on GitLab
 ```
 
 ## Key Details for Submission
-- **App ID:** app.tvviewer.player
-- **Source:** https://github.com/tv-viewer-app/tv_viewer
+- **App ID:** id.maden.mattv
+- **Source:** https://github.com/maden77/mat_tv
 - **Flutter version:** 3.44.4
 - **Subdir:** flutter_app
 - **Current version:** 2.25.2+142

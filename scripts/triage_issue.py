@@ -12,7 +12,7 @@ issues.opened event for issues labeled ``monitoring``.
 
 Usage:
     GH_TOKEN=... SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... \\
-    python scripts/triage_issue.py --issue 42 --repo tv-viewer-app/tv_viewer
+    python scripts/triage_issue.py --issue 42 --repo maden77/mat_tv
 
 Exit codes:
     0  triage completed (labels + comment applied, or duplicate closed)

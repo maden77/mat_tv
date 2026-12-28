@@ -3,7 +3,7 @@
 
 ## App Information
 
-- **Package Name:** app.tvviewer.player
+- **Package Name:** id.maden.mattv
 - **App Name:** TV Viewer - IPTV Streaming
 - **Category:** Entertainment > Video
 - **Content Rating:** All Ages
@@ -61,7 +61,7 @@ IPTV, live TV, streaming, radio, free TV, channels, M3U, HLS, broadcast, world T
    - 1080x1920 or 1920x1080 (portrait/landscape)
 4. **App Icon** — 512x512 PNG (already have from Play Store)
 5. **Feature Graphic** — 1024x500 PNG (optional)
-6. **Privacy Policy URL** — https://tv-viewer-app.github.io/tv_viewer/privacy
+6. **Privacy Policy URL** — https://maden77.github.io/mat_tv/privacy
 7. **Content Rating Questionnaire** — Fill during submission
 
 ## Notes

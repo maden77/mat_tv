@@ -1,8 +1,8 @@
 import 'dart:io';
 import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tv_viewer/utils/error_handler.dart';
-import 'package:tv_viewer/utils/logger_service.dart';
+import 'package:mattv/utils/error_handler.dart';
+import 'package:mattv/utils/logger_service.dart';
 
 /// Example usage and tests for error handling system
 /// 

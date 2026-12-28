@@ -2,15 +2,22 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:tv_viewer/services/shared_db_service.dart';
-import 'package:tv_viewer/services/settings_service.dart';
+import 'package:mattv/services/shared_db_service.dart';
+import 'package:mattv/services/settings_service.dart';
 
 void main() {
   final settings = SettingsService.instance;
 
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
+    SharedDbService.testOverrideUrl = 'https://shared-db.test';
+    SharedDbService.testOverrideAnonKey = 'test-anon-key';
     await settings.initialize();
+  });
+
+  tearDown(() {
+    SharedDbService.testOverrideUrl = null;
+    SharedDbService.testOverrideAnonKey = null;
   });
 
   test('community channel sharing is off by default', () async {

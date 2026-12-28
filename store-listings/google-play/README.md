@@ -1,7 +1,7 @@
 # Google Play Store ASO — TV Viewer
 
 ## Current Status
-- Package: app.tvviewer.player
+- Package: id.maden.mattv
 - Live on Google Play
 - 17 total installs, 7 WAU
 - Top markets: Germany (3), Israel (2), US (1), Russia (1)

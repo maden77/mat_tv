@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:tv_viewer/services/parental_controls_service.dart';
-import 'package:tv_viewer/models/channel.dart';
+import 'package:mattv/services/parental_controls_service.dart';
+import 'package:mattv/models/channel.dart';
 
 /// Unit tests for ParentalControlsService
 /// Ported from Python: utils/parental.py test scenarios

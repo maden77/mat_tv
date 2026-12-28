@@ -1,5 +1,6 @@
-const SUPABASE_URL = 'https://cdtxpefohpwtusmqengu.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_hp_c_ek7bYv33-fLqmgvnw_KS9T33Oi';
+// Standalone build: configure your own Supabase project here; empty = cloud catalog disabled.
+const SUPABASE_URL = '';
+const SUPABASE_KEY = '';
 const CHANNELS_TABLE = 'channels';
 const PAGE_SIZE = 200;
 const FACET_BATCH_SIZE = 1000;

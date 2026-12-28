@@ -118,14 +118,13 @@ GEO_IP_ENABLED = os.environ.get('GEO_IP_ENABLED', '').lower() in ('true', '1', '
 # =============================================================================
 # Supabase Analytics & Shared DB
 # =============================================================================
-# NOTE: The Supabase publishable key (kept in SUPABASE_ANON_KEY for compatibility) is INTENTIONALLY public. It is a client-side
-# anonymous key that only allows operations permitted by Row Level Security
-# (RLS) policies (e.g., INSERT into analytics_events, SELECT from
-# channel_health). It cannot read, update, or delete protected data.
-# This is the standard Supabase architecture for public-facing apps.
+# Standalone build: no upstream Supabase project is bundled. Leave both empty to
+# run fully offline (local cache + custom M3U playlists still work). To enable a
+# self-hosted/shared backend, set SUPABASE_URL and SUPABASE_ANON_KEY in the
+# environment. The anonymous/publishable key only allows RLS-permitted writes.
 # See: https://supabase.com/docs/guides/api/api-keys
-SUPABASE_URL = os.environ.get('SUPABASE_URL', 'https://cdtxpefohpwtusmqengu.supabase.co')
-SUPABASE_ANON_KEY = os.environ.get('SUPABASE_ANON_KEY', 'sb_publishable_hp_c_ek7bYv33-fLqmgvnw_KS9T33Oi')
+SUPABASE_URL = os.environ.get('SUPABASE_URL', '')
+SUPABASE_ANON_KEY = os.environ.get('SUPABASE_ANON_KEY', '')
 
 
 def load_external_config():

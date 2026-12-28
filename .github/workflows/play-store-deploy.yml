@@ -21,7 +21,7 @@
 #
 # One-time Play Console setup:
 #   1. App must already be created in Play Console with package
-#      'app.tvviewer.player' and a first release uploaded manually
+#      'id.maden.mattv' and a first release uploaded manually
 #      (Play Store rejects API uploads until the first manual release).
 #   2. In Play Console → Setup → API access, link a Google Cloud project,
 #      create a service account, grant 'Release manager' role.
@@ -155,7 +155,7 @@ jobs:
         uses: r0adkll/upload-google-play@v1
         with:
           serviceAccountJsonPlainText: ${{ secrets.PLAY_STORE_SERVICE_ACCOUNT_JSON }}
-          packageName: app.tvviewer.player
+          packageName: id.maden.mattv
           releaseFiles: aab/app-release.aab
           track: ${{ github.event.inputs.track || 'internal' }}
           status: ${{ github.event.inputs.status || 'completed' }}
@@ -174,6 +174,6 @@ jobs:
             echo ""
             echo "- **Version:** $VERSION"
             echo "- **Track:** $TRACK"
-            echo "- **Package:** app.tvviewer.player"
+            echo "- **Package:** id.maden.mattv"
             echo "- **Console:** https://play.google.com/console/u/0/developers/-/app-list"
           } >> $GITHUB_STEP_SUMMARY

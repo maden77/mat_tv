@@ -235,7 +235,7 @@ jobs:
             --timestamp-digest sha256 `
             --file-digest sha256 `
             --description "TV Viewer — IPTV streaming application" `
-            --description-url "https://github.com/tv-viewer-app/tv_viewer" `
+            --description-url "https://github.com/maden77/mat_tv" `
             $exe
           Write-Host "✅ EXE signed: $exe"
 

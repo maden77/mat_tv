@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tv_viewer/models/channel.dart';
+import 'package:mattv/models/channel.dart';
 
 /// Unit tests for Channel model
 /// Coverage: Channel parsing, normalization, resolution extraction

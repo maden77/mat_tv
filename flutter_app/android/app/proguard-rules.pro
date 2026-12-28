@@ -53,7 +53,7 @@
 -keep class * extends androidx.lifecycle.AndroidViewModel { *; }
 
 # Prevent obfuscation of model classes (JSON serialization)
--keepclassmembers class app.tvviewer.player.** {
+-keepclassmembers class id.maden.mattv.** {
     <init>(...);
     <fields>;
 }

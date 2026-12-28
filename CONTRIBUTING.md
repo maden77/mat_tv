@@ -11,7 +11,7 @@ The heart of TV Viewer is its crowdsourced channel list. Here's how you can help
 2. **Submit new channels** — Use the "Add Channel" button in Settings to add a channel URL you've discovered. If it works, it gets shared with the community.
 
 ### Via GitHub Issues
-1. Go to [GitHub Issues → New Issue](https://github.com/tv-viewer-app/tv_viewer/issues/new/choose)
+1. Go to [GitHub Issues → New Issue](https://github.com/maden77/mat_tv/issues/new/choose)
 2. Select the **"Channel Report"** template
 3. Provide:
    - Channel name and country
@@ -27,7 +27,7 @@ If you have a list of channels (e.g., an M3U playlist), open an issue with the *
 
 Found a bug? We want to know!
 
-1. Go to [GitHub Issues → New Issue](https://github.com/tv-viewer-app/tv_viewer/issues/new?template=bug_report.yml)
+1. Go to [GitHub Issues → New Issue](https://github.com/maden77/mat_tv/issues/new?template=bug_report.yml)
 2. Select the **"Bug Report"** template
 3. Include:
    - **Platform**: Windows / Android / Linux
@@ -41,7 +41,7 @@ Found a bug? We want to know!
 
 Have an idea to make TV Viewer better?
 
-1. Go to [GitHub Issues → New Issue](https://github.com/tv-viewer-app/tv_viewer/issues/new?template=feature_request.yml)
+1. Go to [GitHub Issues → New Issue](https://github.com/maden77/mat_tv/issues/new?template=feature_request.yml)
 2. Select the **"Feature Request"** template
 3. Describe:
    - What problem does this solve?
@@ -62,7 +62,7 @@ Have an idea to make TV Viewer better?
 #### Windows/Linux Desktop App
 ```bash
 # Clone the repository
-git clone https://github.com/tv-viewer-app/tv_viewer.git
+git clone https://github.com/maden77/mat_tv.git
 cd tv_viewer
 
 # Create a virtual environment
@@ -145,7 +145,7 @@ We are committed to providing a welcoming and inclusive experience for everyone.
 - **No harassment** — Harassment of any kind is not tolerated
 - **Focus on the project** — Keep discussions relevant and productive
 
-Violations can be reported via [GitHub Issues](https://github.com/tv-viewer-app/tv_viewer/issues) (use a private security advisory if sensitive).
+Violations can be reported via [GitHub Issues](https://github.com/maden77/mat_tv/issues) (use a private security advisory if sensitive).
 
 ## 📖 Project Architecture
 
@@ -159,4 +159,4 @@ For a deeper understanding of the codebase, see:
 
 Every contribution matters — whether it's reporting a single broken channel, fixing a typo in the docs, or implementing a major feature. TV Viewer is built by its community, and that includes you.
 
-If you enjoy using TV Viewer, consider [buying us a beer 🍺](https://ko-fi.com/tvviewerapp).
+If you enjoy using TV Viewer, consider [buying us a beer 🍺](https://github.com/maden77/mat_tv).

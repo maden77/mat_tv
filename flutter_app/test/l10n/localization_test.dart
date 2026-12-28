@@ -2,11 +2,11 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tv_viewer/l10n/l10n.dart';
-import 'package:tv_viewer/models/epg_info.dart';
-import 'package:tv_viewer/utils/error_handler.dart';
-import 'package:tv_viewer/widgets/filter_dropdown.dart';
-import 'package:tv_viewer/widgets/pin_dialog.dart';
+import 'package:mattv/l10n/l10n.dart';
+import 'package:mattv/models/epg_info.dart';
+import 'package:mattv/utils/error_handler.dart';
+import 'package:mattv/widgets/filter_dropdown.dart';
+import 'package:mattv/widgets/pin_dialog.dart';
 
 void main() {
   test('stored errors and EPG placeholders resolve in the presentation locale', () {

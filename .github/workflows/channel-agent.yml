@@ -109,7 +109,7 @@ jobs:
             const sanitize = (s) => String(s).replace(/[^a-zA-Z0-9 _.(),\u0080-\uFFFF-]/g, '');
 
             execFileSync('git', ['config', 'user.name', 'TV Viewer Bot']);
-            execFileSync('git', ['config', 'user.email', 'noreply@tv-viewer-app.github.io']);
+            execFileSync('git', ['config', 'user.email', 'noreply@maden77.github.io']);
             execFileSync('git', ['checkout', '-b', branch]);
             execFileSync('git', ['add', 'channels_config.json']);
             const commitMsg = `feat: add ${newChannels.length} channels from request #${issueNum}\n\nChannels added:\n${newChannels.map(c => '- ' + sanitize(c.name)).join('\n')}\n\nCloses #${issueNum}`;

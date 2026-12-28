@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tv_viewer/utils/error_classification.dart';
+import 'package:mattv/utils/error_classification.dart';
 
 void main() {
   group('isRecoverableImageDecodeError', () {

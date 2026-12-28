@@ -48,7 +48,7 @@ jobs:
                 owner: context.repo.owner,
                 repo: context.repo.repo,
                 issue_number: context.payload.issue.number,
-                body: `👋 Welcome to TV Viewer! Thanks for opening your first issue.\n\nA maintainer will review this soon. In the meantime:\n- 📺 **Channel issues?** Make sure to include the channel name and URL\n- 🐛 **Bug reports?** Steps to reproduce help us fix it faster\n- 💡 **Feature ideas?** We love hearing from users!\n\nIf you enjoy TV Viewer, consider [buying the developer a beer 🍺](https://ko-fi.com/tvviewerapp)`
+                body: `👋 Welcome to TV Viewer! Thanks for opening your first issue.\n\nA maintainer will review this soon. In the meantime:\n- 📺 **Channel issues?** Make sure to include the channel name and URL\n- 🐛 **Bug reports?** Steps to reproduce help us fix it faster\n- 💡 **Feature ideas?** We love hearing from users!\n\nIf you enjoy TV Viewer, consider [buying the developer a beer 🍺](https://github.com/maden77/mat_tv)`
               });
             } else if (isPR) {
               await github.rest.issues.createComment({

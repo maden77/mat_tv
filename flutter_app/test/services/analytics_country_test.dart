@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:tv_viewer/services/analytics_service.dart';
+import 'package:mattv/services/analytics_service.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -21,6 +21,8 @@ void main() {
         return http.Response('', 201);
       });
       final analytics = AnalyticsService.instance;
+      AnalyticsService.testOverrideUrl = 'https://analytics.test';
+      AnalyticsService.testOverrideAnonKey = 'test-anon-key';
       await http.runWithClient(() async {
         await analytics.initialize();
         await analytics.setEnabled(true);
@@ -43,6 +45,8 @@ void main() {
           await analytics.dispose();
         }
       }, () => client);
+      AnalyticsService.testOverrideUrl = null;
+      AnalyticsService.testOverrideAnonKey = null;
     },
   );
 }

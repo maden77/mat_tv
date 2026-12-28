@@ -20,16 +20,8 @@ class StatisticsScreen extends StatefulWidget {
 }
 
 class _StatisticsScreenState extends State<StatisticsScreen> {
-  static String get _supabaseUrl =>
-      const String.fromEnvironment(
-        'SUPABASE_URL',
-        defaultValue: BackendConfig.supabaseUrl,
-      );
-  static String get _supabaseAnonKey =>
-      const String.fromEnvironment(
-        'SUPABASE_ANON_KEY',
-        defaultValue: BackendConfig.supabasePublishableKey,
-      );
+  static String get _supabaseUrl => BackendConfig.supabaseUrl;
+  static String get _supabaseAnonKey => BackendConfig.supabasePublishableKey;
   static bool get _hasSupabaseStatsConfig =>
       AppDistribution.allowsSupabase &&
       _supabaseUrl.isNotEmpty &&

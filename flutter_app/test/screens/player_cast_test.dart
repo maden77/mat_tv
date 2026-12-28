@@ -4,10 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:tv_viewer/l10n/l10n.dart';
-import 'package:tv_viewer/models/channel.dart';
-import 'package:tv_viewer/screens/player_screen.dart';
-import 'package:tv_viewer/services/analytics_service.dart';
+import 'package:mattv/l10n/l10n.dart';
+import 'package:mattv/models/channel.dart';
+import 'package:mattv/screens/player_screen.dart';
+import 'package:mattv/services/analytics_service.dart';
 
 class _CastOnlyChannel extends Channel {
   _CastOnlyChannel() : super(name: 'Cast test', urls: []);

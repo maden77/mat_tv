@@ -1053,9 +1053,9 @@ async def get_status():
 _version_cache: Dict[str, Any] = {}
 _version_cache_time: float = 0
 _VERSION_CACHE_TTL = 6 * 3600  # 6 hours
-_LATEST_RELEASE_URL = "https://github.com/tv-viewer-app/tv_viewer/releases/latest"
-_LATEST_RELEASE_API = "https://api.github.com/repos/tv-viewer-app/tv_viewer/releases/latest"
-_DOCKER_IMAGE = "asummoner/tvviewerapp"
+_LATEST_RELEASE_URL = "https://github.com/maden77/mat_tv/releases/latest"
+_LATEST_RELEASE_API = "https://api.github.com/repos/maden77/mat_tv/releases/latest"
+_DOCKER_IMAGE = "maden77/tvviewer"
 
 
 def _format_release_notes(body: str, limit: int = 500) -> str:

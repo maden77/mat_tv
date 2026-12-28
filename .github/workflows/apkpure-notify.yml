@@ -7,7 +7,7 @@
 # Key requirements for auto-indexing:
 #   1. APK filename contains version number
 #   2. Release is not a draft
-#   3. Package name matches their database (app.tvviewer.player)
+#   3. Package name matches their database (id.maden.mattv)
 #   4. Release body contains "Android" or "APK"
 
 name: APKPure Notify
@@ -69,7 +69,7 @@ jobs:
           echo "If not indexed within 48h, manually submit at:"
           echo "  https://apkpure.com/submit-apk"
           echo ""
-          echo "Package: app.tvviewer.player"
+          echo "Package: id.maden.mattv"
           echo "SHA-256: adbe00e7fec3160156e4a3a97f0f024801f7bd98420ef5493dc06fa45aa4ca15"
 
       - name: Ping APKPure crawler (best-effort)
@@ -77,7 +77,7 @@ jobs:
           # APKPure monitors GitHub releases for known packages.
           # This curl triggers their page to refresh (best-effort, may 404)
           curl -sS --max-time 10 \
-            "https://apkpure.com/tv-viewer-iptv-streaming/app.tvviewer.player/versions" \
+            "https://apkpure.com/tv-viewer-iptv-streaming/id.maden.mattv/versions" \
             -H "User-Agent: Mozilla/5.0" \
             -o /dev/null -w "APKPure page status: %{http_code}\n" || true
 
@@ -87,7 +87,7 @@ jobs:
           echo "## APKPure Notification" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "- **Version:** $VERSION" >> $GITHUB_STEP_SUMMARY
-          echo "- **Package:** app.tvviewer.player" >> $GITHUB_STEP_SUMMARY
+          echo "- **Package:** id.maden.mattv" >> $GITHUB_STEP_SUMMARY
           echo "- **APK:** TV_Viewer_${VERSION}_Android.apk" >> $GITHUB_STEP_SUMMARY
           echo "- **Status:** Notified (APKPure crawls GitHub Releases automatically)" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY

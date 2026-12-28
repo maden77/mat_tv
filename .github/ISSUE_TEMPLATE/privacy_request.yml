@@ -6,9 +6,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for contacting us about privacy. Please review our [Privacy Policy](https://tv-viewer-app.github.io/tv_viewer/privacy.html) first — most questions (what we collect, how to opt out of analytics, how to erase local data) are answered there.
+        Thanks for contacting us about privacy. Please review our [Privacy Policy](https://maden77.github.io/mat_tv/privacy.html) first — most questions (what we collect, how to opt out of analytics, how to erase local data) are answered there.
 
-        ⚠️ **Do not post personal information** (name, email, address, IP) in this public issue. If your request requires confidential info, open a [private security advisory](https://github.com/tv-viewer-app/tv_viewer/security/advisories/new) instead.
+        ⚠️ **Do not post personal information** (name, email, address, IP) in this public issue. If your request requires confidential info, open a [private security advisory](https://github.com/maden77/mat_tv/security/advisories/new) instead.
   - type: dropdown
     id: kind
     attributes:
@@ -40,7 +40,7 @@ body:
     attributes:
       label: Confirmations
       options:
-        - label: I have read the [Privacy Policy](https://tv-viewer-app.github.io/tv_viewer/privacy.html)
+        - label: I have read the [Privacy Policy](https://maden77.github.io/mat_tv/privacy.html)
           required: true
         - label: I am not posting personal information that I would not want to be public
           required: true

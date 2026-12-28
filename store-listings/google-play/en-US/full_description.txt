@@ -43,6 +43,6 @@ TV Viewer connects you to a community-powered database of publicly available liv
 
 Also available as a web app (Docker) and desktop app (Windows/Linux).
 
-Source code: https://github.com/tv-viewer-app/tv_viewer
+Source code: https://github.com/maden77/mat_tv
 
 Note: TV Viewer aggregates publicly available streams from community-maintained repositories. We do not host any content. Channel availability depends on the source providers.

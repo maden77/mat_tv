@@ -1923,7 +1923,7 @@ class MainWindow:
                 f"**Suggested correction:** {correction_text}\n\n"
                 f"_Reported from TV Viewer desktop app_"
             )
-            url = (f"https://github.com/tv-viewer-app/tv_viewer/issues/new"
+            url = (f"https://github.com/maden77/mat_tv/issues/new"
                    f"?title={title}&body={body}&labels=channel-issue,community")
             webbrowser.open(url)
             dlg.destroy()
@@ -2373,7 +2373,7 @@ class MainWindow:
             messagebox.showerror(
                 "Error",
                 "Could not open feedback dialog.\n\n"
-                "Please report issues at: https://github.com/tv-viewer-app/tv_viewer/issues"
+                "Please report issues at: https://github.com/maden77/mat_tv/issues"
             )
     
     def _show_about(self):
@@ -2544,7 +2544,7 @@ class MainWindow:
             activebackground=_AMBER_DARK, activeforeground="#FFFFFF",
             relief="flat", borderwidth=0, cursor="hand2",
             padx=14, pady=6,
-            command=lambda: _webbrowser.open("https://ko-fi.com/tvviewerapp"),
+            command=lambda: _webbrowser.open("https://github.com/maden77/mat_tv"),
         )
         beer_btn.pack(side="left")
 

@@ -3,8 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:tv_viewer/l10n/l10n.dart';
-import 'package:tv_viewer/screens/statistics_screen.dart';
+import 'package:mattv/config/backend_config.dart';
+import 'package:mattv/l10n/l10n.dart';
+import 'package:mattv/screens/statistics_screen.dart';
 
 void main() {
   for (final cached in ['', 'not json', '[]']) {
@@ -18,6 +19,8 @@ void main() {
         requests++;
         return http.Response('', 503);
       });
+      BackendConfig.testUrlOverride = 'https://stats.test';
+      BackendConfig.testAnonKeyOverride = 'test-anon-key';
       await http.runWithClient(() async {
         await tester.pumpWidget(MaterialApp(
           localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -33,6 +36,8 @@ void main() {
         expect(prefs.containsKey('stats_cache_public_v3'), isFalse);
         expect(prefs.containsKey('stats_cache_public_v3_time'), isFalse);
       }, () => client);
+      BackendConfig.testUrlOverride = null;
+      BackendConfig.testAnonKeyOverride = null;
     });
   }
 }

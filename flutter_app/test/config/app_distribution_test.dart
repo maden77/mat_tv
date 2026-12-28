@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tv_viewer/config/app_distribution.dart';
-import 'package:tv_viewer/services/m3u_service.dart';
+import 'package:mattv/config/app_distribution.dart';
+import 'package:mattv/services/m3u_service.dart';
 
 void main() {
   test('all Android distributions share the same capabilities', () {

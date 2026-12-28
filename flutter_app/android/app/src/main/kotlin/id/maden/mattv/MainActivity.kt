@@ -1,4 +1,4 @@
-package app.tvviewer.player
+package id.maden.mattv
 
 import android.content.Intent
 import android.net.Uri
@@ -72,4 +72,3 @@ class MainActivity: FlutterActivity() {
 
     }
 }
-

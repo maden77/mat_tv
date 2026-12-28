@@ -23,7 +23,7 @@ _ACCENT = "#4da6ff"
 _BG_CARD = "#1f222a"
 _BORDER = "#2a2d35"
 
-PRIVACY_URL = "https://tv-viewer-app.github.io/tv_viewer/privacy.html"
+PRIVACY_URL = "https://maden77.github.io/mat_tv/privacy.html"
 
 # All three keys are tied to the single master toggle.
 _KEYS = ("analytics", "online_db", "geo_ip")

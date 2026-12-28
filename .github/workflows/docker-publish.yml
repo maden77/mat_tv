@@ -12,7 +12,7 @@ on:
 
 env:
   REGISTRY: docker.io
-  IMAGE_NAME: asummoner/tvviewerapp
+  IMAGE_NAME: maden77/tvviewer
 
 jobs:
   build-and-push:
@@ -71,7 +71,7 @@ jobs:
         labels: |
           org.opencontainers.image.title=TV Viewer Web
           org.opencontainers.image.version=${{ steps.meta.outputs.version }}
-          org.opencontainers.image.source=https://github.com/tv-viewer-app/tv_viewer
+          org.opencontainers.image.source=https://github.com/maden77/mat_tv
 
     - name: Update Docker Hub description
       uses: peter-evans/dockerhub-description@v5

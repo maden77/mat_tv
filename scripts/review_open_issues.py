@@ -13,7 +13,7 @@ except ModuleNotFoundError:
     from find_channels import parse_issue_body
 
 MARKER = "<!-- tv-viewer-backlog-review:"
-REPO = "tv-viewer-app/tv_viewer"
+REPO = "maden77/mat_tv"
 TRUSTED = {"github-actions[bot]", "arielsaghiv"}
 MAINTAINER_MARKER = "<!-- tv-viewer-maintainer-review:"
 MAX_ISSUES = 100

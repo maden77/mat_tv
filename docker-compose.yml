@@ -4,7 +4,7 @@
 
 services:
   tv-viewer:
-    image: asummoner/tvviewerapp:latest
+    image: maden77/tvviewer:latest
     container_name: tv-viewer
     ports:
       - "8765:8765"
@@ -15,8 +15,8 @@ services:
       - TV_VIEWER_WEB_PORT=8765
       - DATA_DIR=/data
       - TELEMETRY_ENABLED=true
-      - SUPABASE_URL=${SUPABASE_URL:-https://cdtxpefohpwtusmqengu.supabase.co}
-      - SUPABASE_ANON_KEY=${SUPABASE_ANON_KEY:-sb_publishable_hp_c_ek7bYv33-fLqmgvnw_KS9T33Oi}
+      - SUPABASE_URL=${SUPABASE_URL:-}
+      - SUPABASE_ANON_KEY=${SUPABASE_ANON_KEY:-}
       - SUPABASE_SERVICE_ROLE_KEY=${SUPABASE_SERVICE_ROLE_KEY:-}
     deploy:
       resources:

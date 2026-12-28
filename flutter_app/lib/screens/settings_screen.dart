@@ -210,7 +210,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   onTap: () {
                     launchUrl(
                       Uri.parse(
-                        'https://github.com/tv-viewer-app/tv_viewer/blob/master/PRIVACY_POLICY.md',
+                        'https://github.com/maden77/mat_tv/blob/master/PRIVACY_POLICY.md',
                       ),
                       mode: LaunchMode.externalApplication,
                     );
@@ -244,7 +244,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   onTap: () {
                     launchUrl(
                       Uri.parse(
-                        'https://github.com/tv-viewer-app/tv_viewer/releases',
+                        'https://github.com/maden77/mat_tv/releases',
                       ),
                       mode: LaunchMode.externalApplication,
                     );
@@ -267,7 +267,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   trailing: const Icon(Icons.open_in_new, size: 18),
                   onTap: () {
                     launchUrl(
-                      Uri.parse('https://github.com/tv-viewer-app/tv_viewer'),
+                      Uri.parse('https://github.com/maden77/mat_tv'),
                       mode: LaunchMode.externalApplication,
                     );
                   },

@@ -2,9 +2,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:tv_viewer/services/fmstream_service.dart';
-import 'package:tv_viewer/services/m3u_service.dart';
-import 'package:tv_viewer/services/settings_service.dart';
+import 'package:mattv/services/fmstream_service.dart';
+import 'package:mattv/services/m3u_service.dart';
+import 'package:mattv/services/settings_service.dart';
 
 // Resolver regressions based on contributor PR #343; fetch-level tests also
 // exercise duplicate URLs and persisted removal/reset behavior without network.

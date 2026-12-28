@@ -3,44 +3,43 @@
 #
 # To submit to F-Droid:
 #   1. Fork https://gitlab.com/fdroid/fdroiddata
-#   2. Create metadata/app.tvviewer.player.yml based on this template
-#   3. Submit merge request
+#   2. Create metadata/id.maden.mattv.yml based on this template
+#   3. Add a tagged Builds block after the first standalone signed release
+#   4. Submit merge request
 #
-# This file documents the build recipe for F-Droid maintainers.
+# This repository defaults to offline-first; Supabase variables are optional.
 
 Categories:
   - Multimedia
   - Internet
 
 License: MIT
-AuthorName: TV Viewer App
-AuthorEmail: tvviewerapp@proton.me
-SourceCode: https://github.com/tv-viewer-app/tv_viewer
-IssueTracker: https://github.com/tv-viewer-app/tv_viewer/issues
+AuthorName: Maden77
+AuthorEmail: noreply@maden77.github.io
+AuthorWebSite: https://maden77.github.io/mat_tv/
+SourceCode: https://github.com/maden77/mat_tv
+IssueTracker: https://github.com/maden77/mat_tv/issues
 
 AutoName: TV Viewer
 
 RepoType: git
-Repo: https://github.com/tv-viewer-app/tv_viewer.git
+Repo: https://github.com/maden77/mat_tv.git
 
-Builds:
-  - versionName: 2.16.8
-    versionCode: 83
-    commit: bdefc0cd3d673cae628420d955d4cebd7627ad25
-    subdir: flutter_app
-    output: build/app/outputs/flutter-apk/app-release.apk
-    srclibs:
-      - flutter@stable
-    rm:
-      - flutter_app/android/app/src/main/play  # Remove Play Store specific assets if any
-    prebuild:
-      - export PATH="$$flutter$$/bin:$PATH"
-      - flutter pub get
-    build:
-      - export PATH="$$flutter$$/bin:$PATH"
-      - flutter build apk --release --no-tree-shake-icons
+# Builds:
+#   - versionName: 2.26.0
+#     versionCode: 146
+#     commit: <first-standalone-tag-commit>
+#     subdir: flutter_app
+#     output: build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+#     srclibs:
+#       - flutter@stable
+#     build:
+#       - export PATH="$$flutter$$/bin:$PATH"
+#       - flutter pub get
+#       - flutter build apk --release --split-per-abi --no-tree-shake-icons
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: 2.16.8
-CurrentVersionCode: 83
+UpdateCheckData: flutter_app/pubspec.yaml|version:\s.+\+(\d+)|.|version:\s(.+)\+
+CurrentVersion: 2.26.0
+CurrentVersionCode: 146

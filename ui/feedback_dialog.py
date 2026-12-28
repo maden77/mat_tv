@@ -33,7 +33,7 @@ try:
 except ImportError:
     AIOHTTP_AVAILABLE = False
 
-SUPPORT_URL = "https://github.com/tv-viewer-app/tv_viewer/issues"  # All support via GitHub Issues
+SUPPORT_URL = "https://github.com/maden77/mat_tv/issues"  # All support via GitHub Issues
 
 
 class FeedbackDialog:

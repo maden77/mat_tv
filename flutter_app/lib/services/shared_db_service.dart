@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:crypto/crypto.dart';
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import '../config/app_distribution.dart';
 import '../config/backend_config.dart';
@@ -20,16 +21,16 @@ import '../utils/logger_service.dart';
 /// - last_checked (TIMESTAMP): Last validation timestamp
 /// - response_time_ms (INTEGER): Response time in milliseconds
 class SharedDbService {
+  @visibleForTesting
+  static String? testOverrideUrl;
+
+  @visibleForTesting
+  static String? testOverrideAnonKey;
+
   static String get _supabaseUrl =>
-      const String.fromEnvironment(
-        'SUPABASE_URL',
-        defaultValue: BackendConfig.supabaseUrl,
-      );
+      testOverrideUrl ?? BackendConfig.supabaseUrl;
   static String get _supabaseAnonKey =>
-      const String.fromEnvironment(
-        'SUPABASE_ANON_KEY',
-        defaultValue: BackendConfig.supabasePublishableKey,
-      );
+      testOverrideAnonKey ?? BackendConfig.supabasePublishableKey;
   static const String _tableName = 'channel_status';
   
   // Automatically enabled when environment variables are set

@@ -5,10 +5,10 @@ PackageIdentifier: TVViewerApp.TVViewer
 PackageVersion: 2.20.13
 PackageName: TV Viewer
 Publisher: TV Viewer App
-PublisherUrl: https://github.com/tv-viewer-app/tv_viewer
-PublisherSupportUrl: https://github.com/tv-viewer-app/tv_viewer/issues
+PublisherUrl: https://github.com/maden77/mat_tv
+PublisherSupportUrl: https://github.com/maden77/mat_tv/issues
 License: MIT
-LicenseUrl: https://github.com/tv-viewer-app/tv_viewer/blob/master/LICENSE
+LicenseUrl: https://github.com/maden77/mat_tv/blob/master/LICENSE
 ShortDescription: Free IPTV streaming with 21,000+ live TV and radio channels worldwide
 Description: |-
   TV Viewer is a free, open-source IPTV streaming application.
@@ -22,11 +22,11 @@ Tags:
   - radio
   - media-player
   - video
-ReleaseNotesUrl: https://github.com/tv-viewer-app/tv_viewer/releases/tag/v2.20.13
+ReleaseNotesUrl: https://github.com/maden77/mat_tv/releases/tag/v2.20.13
 Installers:
   - Architecture: x64
     InstallerType: zip
-    InstallerUrl: https://github.com/tv-viewer-app/tv_viewer/releases/download/v2.20.13/TV_Viewer-windows.zip
+    InstallerUrl: https://github.com/maden77/mat_tv/releases/download/v2.20.13/TV_Viewer-windows.zip
     InstallerSha256: F6396D2E92AFE25B7BDB58E9836244AEB47014967CFA83345097FAEA824440CD
 ManifestType: singleton
 ManifestVersion: 1.6.0

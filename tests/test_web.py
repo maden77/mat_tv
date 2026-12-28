@@ -62,13 +62,13 @@ class TestHealth:
                 "current": "2.21.3",
                 "latest": "2.21.4",
                 "update_available": True,
-                "download_url": "https://github.com/tv-viewer-app/tv_viewer/releases/tag/v2.21.4",
+                "download_url": "https://github.com/maden77/mat_tv/releases/tag/v2.21.4",
                 "release_notes": "Fixed refresh button crash.\nImproved update banner.",
                 "assets": {
-                    "windows": "https://github.com/tv-viewer-app/tv_viewer/releases/download/v2.21.4/TV_Viewer-windows.zip",
-                    "android": "https://github.com/tv-viewer-app/tv_viewer/releases/download/v2.21.4/TV_Viewer_v2.21.4_Android.apk",
-                    "linux": "https://github.com/tv-viewer-app/tv_viewer/releases/download/v2.21.4/TV_Viewer_v2.21.4_linux_x86_64",
-                    "docker": "docker pull asummoner/tvviewerapp:2.21.4",
+                    "windows": "https://github.com/maden77/mat_tv/releases/download/v2.21.4/TV_Viewer-windows.zip",
+                    "android": "https://github.com/maden77/mat_tv/releases/download/v2.21.4/TV_Viewer_v2.21.4_Android.apk",
+                    "linux": "https://github.com/maden77/mat_tv/releases/download/v2.21.4/TV_Viewer_v2.21.4_linux_x86_64",
+                    "docker": "docker pull maden77/tvviewer:2.21.4",
                 },
             }
 

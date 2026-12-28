@@ -50,7 +50,7 @@ class _HelpScreenState extends State<HelpScreen> {
     final Uri issuesUri = Uri(
       scheme: 'https',
       host: 'github.com',
-      pathSegments: ['tv-viewer-app', 'tv_viewer', 'issues', 'new'],
+      pathSegments: ['maden77', 'mat_tv', 'issues', 'new'],
       queryParameters: {
         'template': 'bug_report.yml',
         'title': context.l10n.supportRequest((_appVersion).toString()),
@@ -384,7 +384,7 @@ class _HelpScreenState extends State<HelpScreen> {
                         onPressed: () async {
                           try {
                             await launchUrl(
-                              Uri.parse('https://ko-fi.com/tvviewerapp'),
+                              Uri.parse('https://github.com/maden77/mat_tv'),
                               mode: LaunchMode.externalApplication,
                             );
                           } catch (e) {
@@ -450,7 +450,7 @@ class _HelpScreenState extends State<HelpScreen> {
                       onPressed: () async {
                         try {
                           await launchUrl(
-                            Uri.parse('https://github.com/tv-viewer-app/tv_viewer/issues/new?template=channel_request.yml'),
+                            Uri.parse('https://github.com/maden77/mat_tv/issues/new?template=channel_request.yml'),
                             mode: LaunchMode.externalApplication,
                           );
                         } catch (e) {

@@ -1,0 +1,37 @@
+AntiFeatures:
+  NonFreeNet:
+    en-US: >-
+      Plays user-provided IPTV/M3U stream URLs and optional FMStream web sources.
+      Community Supabase synchronization is disabled by default and only activates
+      when SUPABASE_URL and SUPABASE_ANON_KEY are configured.
+  Tracking:
+    en-US: >-
+      Anonymous analytics and channel-health reports are opt-in, disabled by default,
+      and send only hashes/aggregated events when enabled.
+
+Categories:
+  - Multimedia
+  - Online Media Player
+
+License: MIT
+AuthorName: Maden77
+AuthorEmail: noreply@maden77.github.io
+AuthorWebSite: https://maden77.github.io/mat_tv/
+SourceCode: https://github.com/maden77/mat_tv
+IssueTracker: https://github.com/maden77/mat_tv/issues
+Changelog: https://github.com/maden77/mat_tv/blob/master/CHANGELOG.md
+
+AutoName: TV Viewer
+
+RepoType: git
+Repo: https://github.com/maden77/mat_tv.git
+
+# F-Droid Builds are added after the first standalone signed release.
+# Required workflow inputs: ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD,
+# ANDROID_KEY_PASSWORD, ANDROID_KEY_ALIAS (see .github/workflows/build-apk.yml).
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+UpdateCheckData: flutter_app/pubspec.yaml|version:\s.+\+(\d+)|.|version:\s(.+)\+
+CurrentVersion: 2.26.0
+CurrentVersionCode: 146

@@ -10,10 +10,10 @@
 | Category | Entertainment |
 | Supported UI resolutions | 1920x1080 and 1280x720 |
 | Minimum planned platform | webOS TV 5.0 |
-| Privacy policy | `https://github.com/tv-viewer-app/tv_viewer/blob/master/PRIVACY_POLICY.md` |
-| Support | `https://github.com/tv-viewer-app/tv_viewer/issues` |
+| Privacy policy | `https://github.com/maden77/mat_tv/blob/master/PRIVACY_POLICY.md` |
+| Support | `https://github.com/maden77/mat_tv/issues` |
 | Contact Seller type | URL |
-| Contact Seller value | `https://github.com/tv-viewer-app/tv_viewer/issues` |
+| Contact Seller value | `https://github.com/maden77/mat_tv/issues` |
 | UK privacy policy | Yes |
 | UK data collected within app | No |
 | UK shared data | No |

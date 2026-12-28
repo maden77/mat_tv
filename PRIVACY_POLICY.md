@@ -111,5 +111,5 @@ We may update this policy with new app versions. Changes will be noted in the ap
 ## Contact
 
 For privacy questions or data deletion requests:
-- **GitHub Issues**: [github.com/tv-viewer-app/tv_viewer/issues](https://github.com/tv-viewer-app/tv_viewer/issues)
-- **GitHub Issues**: [Report a privacy concern](https://github.com/tv-viewer-app/tv_viewer/issues)
+- **GitHub Issues**: [github.com/maden77/mat_tv/issues](https://github.com/maden77/mat_tv/issues)
+- **GitHub Issues**: [Report a privacy concern](https://github.com/maden77/mat_tv/issues)

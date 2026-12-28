@@ -364,7 +364,7 @@ jobs:
             echo "- **LG webOS TV**: versioned independently; use the latest release containing LG webOS IPK assets"
             echo "- **Android ABI builds**: \`TV_Viewer_v${VERSION}_Android-armeabi-v7a.apk\`, \`-arm64-v8a.apk\`, and \`-x86_64.apk\` (the same binaries used for F-Droid reproducibility checks)"
             echo "- **Linux**: \`TV_Viewer_v${VERSION}_linux_x86_64\`"
-            echo "- **Docker**: \`docker pull asummoner/tvviewerapp:${VERSION}\` — [Docker Hub](https://hub.docker.com/r/asummoner/tvviewerapp)"
+            echo "- **Docker**: \`docker pull maden77/tvviewer:${VERSION}\` — [Docker Hub](https://hub.docker.com/r/maden77/tvviewer)"
           } > release_notes.md
           cat release_notes.md
 

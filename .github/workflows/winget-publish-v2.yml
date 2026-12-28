@@ -35,7 +35,7 @@ jobs:
           WINGET_TOKEN: ${{ secrets.WINGET_GITHUB_TOKEN }}
         run: |
           $version = "${{ steps.ver.outputs.version }}"
-          $url = "https://github.com/tv-viewer-app/tv_viewer/releases/download/v${version}/TV_Viewer-windows.zip"
+          $url = "https://github.com/maden77/mat_tv/releases/download/v${version}/TV_Viewer-windows.zip"
 
           if (-not $env:WINGET_TOKEN) {
             Write-Host "::error::WINGET_GITHUB_TOKEN not set"
@@ -68,7 +68,7 @@ jobs:
             [System.IO.File]::WriteAllText("$dir/TVViewerApp.TVViewer.installer.yaml", $installerYaml)
 
             # Write locale manifest
-            $localeYaml = "PackageIdentifier: TVViewerApp.TVViewer`nPackageVersion: $version`nPackageLocale: en-US`nPublisher: TVViewerApp`nPackageName: TV Viewer`nLicense: MIT`nShortDescription: Cross-platform IPTV streaming application`nDescription: Free IPTV streaming with 21000+ live TV and radio channels from 100+ countries. No ads, no account needed.`nPackageUrl: https://github.com/tv-viewer-app/tv_viewer`nLicenseUrl: https://github.com/tv-viewer-app/tv_viewer/blob/master/LICENSE`nTags:`n- iptv`n- streaming`n- tv`n- radio`n- vlc`nManifestType: defaultLocale`nManifestVersion: 1.6.0`n"
+            $localeYaml = "PackageIdentifier: TVViewerApp.TVViewer`nPackageVersion: $version`nPackageLocale: en-US`nPublisher: TVViewerApp`nPackageName: TV Viewer`nLicense: MIT`nShortDescription: Cross-platform IPTV streaming application`nDescription: Free IPTV streaming with 21000+ live TV and radio channels from 100+ countries. No ads, no account needed.`nPackageUrl: https://github.com/maden77/mat_tv`nLicenseUrl: https://github.com/maden77/mat_tv/blob/master/LICENSE`nTags:`n- iptv`n- streaming`n- tv`n- radio`n- vlc`nManifestType: defaultLocale`nManifestVersion: 1.6.0`n"
             [System.IO.File]::WriteAllText("$dir/TVViewerApp.TVViewer.locale.en-US.yaml", $localeYaml)
 
             Write-Host "Manifest files created:"

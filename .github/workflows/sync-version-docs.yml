@@ -84,7 +84,7 @@ jobs:
           VERSION: ${{ steps.ver.outputs.version }}
         run: |
           git config user.name  "TV Viewer Bot"
-          git config user.email "noreply@tv-viewer-app.github.io"
+          git config user.email "noreply@maden77.github.io"
           git add README.md docs/index.html config.py
           if git diff --cached --quiet; then
             echo "::notice::Docs already in sync with v${VERSION} — nothing to commit"
@@ -95,7 +95,7 @@ jobs:
           Auto-generated from CHANGELOG.md by .github/workflows/sync-version-docs.yml
           on release publish.
 
-          Co-authored-by: TV Viewer Bot <noreply@tv-viewer-app.github.io>"
+          Co-authored-by: TV Viewer Bot <noreply@maden77.github.io>"
           git push origin HEAD:master
 
       - name: Summary

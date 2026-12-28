@@ -88,7 +88,7 @@ jobs:
       - name: Commit and push if changed
         run: |
           git config user.name "TV Viewer Bot"
-          git config user.email "noreply@tv-viewer-app.github.io"
+          git config user.email "noreply@maden77.github.io"
           git add docs/stats.json
           git diff --cached --quiet && echo "No changes" || {
             git commit -m "chore: update landing page stats [skip ci]"

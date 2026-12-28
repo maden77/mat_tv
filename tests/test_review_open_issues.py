@@ -68,14 +68,14 @@ class BacklogReviewTests(unittest.TestCase):
                 "user": {"login": "github-actions[bot]"},
             }]),
         ]
-        review.review("tv-viewer-app/tv_viewer", apply=True)
+        review.review("maden77/mat_tv", apply=True)
         self.assertEqual(gh.call_count, 3)
 
     @patch.object(review, "gh")
     def test_dry_run_does_not_write_comments(self, gh):
         import json
         gh.side_effect = ["arielsaghiv", json.dumps([self.issue(number=307)]), "[]"]
-        review.review("tv-viewer-app/tv_viewer")
+        review.review("maden77/mat_tv")
         self.assertEqual(gh.call_count, 3)
 
     def test_country_only_request_asks_for_identity_not_placeholder(self):

@@ -9,10 +9,14 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
 
+import os
+
 import requests
 
-SUPABASE_URL = "https://cdtxpefohpwtusmqengu.supabase.co"
-SUPABASE_KEY = "sb_publishable_hp_c_ek7bYv33-fLqmgvnw_KS9T33Oi"
+# Standalone audit script: set SUPABASE_URL / SUPABASE_ANON_KEY for your own
+# Supabase project; empty defaults disable all network calls.
+SUPABASE_URL = os.environ.get("SUPABASE_URL", "")
+SUPABASE_KEY = os.environ.get("SUPABASE_ANON_KEY", "")
 HEADERS = {
     "apikey": SUPABASE_KEY,
     "Authorization": f"Bearer {SUPABASE_KEY}",

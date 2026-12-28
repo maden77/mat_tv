@@ -3,13 +3,13 @@
 **Community-powered IPTV player with 16,000+ crowdsourced channels, privacy-first analytics, and community statistics.**
 
 [![MIT License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Latest Release](https://img.shields.io/github/v/release/tv-viewer-app/tv_viewer)](https://github.com/tv-viewer-app/tv_viewer/releases/latest)
+[![Latest Release](https://img.shields.io/github/v/release/maden77/mat_tv)](https://github.com/maden77/mat_tv/releases/latest)
 ![Python](https://img.shields.io/badge/Python-3.12+-blue.svg)
 ![Flutter](https://img.shields.io/badge/Flutter-3.44.4-02569B.svg)
-[![Docker](https://img.shields.io/badge/Docker-latest-2496ED.svg)](https://hub.docker.com/r/asummoner/tvviewerapp)
+[![Docker](https://img.shields.io/badge/Docker-latest-2496ED.svg)](https://hub.docker.com/r/maden77/tvviewer)
 ![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20Android%20%7C%20LG%20webOS%20%7C%20Web%20%7C%20Docker-green.svg)
 
-> **🌐 [Visit the TV Viewer Landing Page →](https://tv-viewer-app.github.io/tv_viewer/)**
+> **🌐 [Visit the TV Viewer Landing Page →](https://maden77.github.io/mat_tv/)**
 
 TV Viewer is a free, open-source IPTV player where the community maintains the channel list. Users report broken streams, submit new channels, and anonymously share aggregate usage signals that improve stream health and discovery for everyone. No account needed. No ads. No tracking by default.
 
@@ -17,7 +17,7 @@ TV Viewer is a free, open-source IPTV player where the community maintains the c
 
 If TV Viewer saves you a cable bill or just makes your day better, consider supporting development:
 
-<a href="https://ko-fi.com/tvviewerapp"><img src="https://img.shields.io/badge/Ko--fi-Buy%20Me%20a%20Beer%20🍺-ff5e5b?style=for-the-badge&logo=ko-fi&logoColor=white" alt="Ko-fi"></a>
+<a href="https://github.com/maden77/mat_tv"><img src="https://img.shields.io/badge/Ko--fi-Buy%20Me%20a%20Beer%20🍺-ff5e5b?style=for-the-badge&logo=ko-fi&logoColor=white" alt="Ko-fi"></a>
 
 ## ✨ What's New in v2.26.0
 
@@ -56,40 +56,40 @@ _See the [CHANGELOG](CHANGELOG.md) for the full release history._
 | F-Droid | 🟡 MR open | Verifies the same ABI APK sources published on GitHub |
 | APKPure | 🟡 Pending | `apkpure-notify.yml` helps release discovery |
 | Samsung Galaxy Store | 🟡 Pending | Planned additional Android storefront |
-| Docker Hub | ✅ Live | `asummoner/tvviewerapp:latest` |
+| Docker Hub | ✅ Live | `maden77/tvviewer:latest` |
 | LG webOS TV | 🟡 GitHub client available | IPK downloads available; Seller Lounge certification pending |
 
 ## Downloads
 
 | Platform | Download | Notes |
 |----------|----------|-------|
-| Android | [Google Play](https://play.google.com/store/apps/details?id=app.tvviewer.player) / [Latest Release](https://github.com/tv-viewer-app/tv_viewer/releases/latest) | Android 8.0+ (API 26) |
-| Windows | [Latest Release](https://github.com/tv-viewer-app/tv_viewer/releases/latest) | Self-contained, VLC bundled |
-| Web / Docker | `docker run -p 8765:8765 asummoner/tvviewerapp:latest` | Browser-based, NAS-friendly |
+| Android | [Google Play](https://play.google.com/store/apps/details?id=id.maden.mattv) / [Latest Release](https://github.com/maden77/mat_tv/releases/latest) | Android 8.0+ (API 26) |
+| Windows | [Latest Release](https://github.com/maden77/mat_tv/releases/latest) | Self-contained, VLC bundled |
+| Web / Docker | `docker run -p 8765:8765 maden77/tvviewer:latest` | Browser-based, NAS-friendly |
 | LG webOS TV | Build from `webos_app/` or download a webOS release asset | webOS 5.0+; LG Seller Lounge publication pending |
 | Linux | [From source](#from-source-windowslinux) | Python 3.12+ + VLC |
 
 ## Quick Start
 
 ### Windows
-1. Download the latest Windows asset from [Releases](https://github.com/tv-viewer-app/tv_viewer/releases/latest)
+1. Download the latest Windows asset from [Releases](https://github.com/maden77/mat_tv/releases/latest)
 2. Extract anywhere and run `TVViewer.exe`
 
 ### Android
-1. Install from **Google Play** or download the latest APK from [Releases](https://github.com/tv-viewer-app/tv_viewer/releases/latest)
+1. Install from **Google Play** or download the latest APK from [Releases](https://github.com/maden77/mat_tv/releases/latest)
 2. Open TV Viewer and start browsing channels immediately
 
 ### From Source (Windows/Linux)
 ```bash
-git clone https://github.com/tv-viewer-app/tv_viewer.git
-cd tv_viewer
+git clone https://github.com/maden77/mat_tv.git
+cd mat_tv
 pip install -r requirements.txt
 python main.py
 ```
 
 ### Web Interface (Docker)
 ```bash
-docker run -d --name tv-viewer -p 8765:8765 --restart unless-stopped asummoner/tvviewerapp:latest
+docker run -d --name tv-viewer -p 8765:8765 --restart unless-stopped maden77/tvviewer:latest
 # Open http://localhost:8765
 ```
 
@@ -108,7 +108,7 @@ python -m web.server
 | Mobile | Flutter 3.44.4 + Material 3 | Gradle 9.9.3, AGP 9.5.3, Kotlin 2.4.21 |
 | Web | FastAPI + vanilla JS + HLS.js | Browser UI + self-hosted Docker image |
 | LG webOS TV | Packaged HTML/CSS/JS + HLS.js | Remote-first standalone IPK |
-| Shared backend | Supabase (`cdtxpefohpwtusmqengu`) | Channels, status, analytics, aggregated stats |
+| Shared backend | Supabase (optional; self-configured via env vars, offline-first default) | Channels, status, analytics, aggregated stats when enabled |
 | Android audio | `just_audio` + `audio_service` | Background playback for radio streams |
 | CI/CD | 29 GitHub Actions workflows | Release, store, Docker, webOS, analytics, backend ops |
 

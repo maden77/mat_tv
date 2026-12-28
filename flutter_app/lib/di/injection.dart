@@ -18,7 +18,7 @@
 /// ### 2. Access dependencies anywhere
 /// ```dart
 /// // Import the service locator
-/// import 'package:tv_viewer/di/service_locator.dart';
+/// import 'package:mattv/di/service_locator.dart';
 /// 
 /// // Get a repository
 /// final channelRepo = getIt<ChannelRepository>();
@@ -149,7 +149,7 @@
 /// 
 /// ### After (Dependency injection):
 /// ```dart
-/// import 'package:tv_viewer/di/service_locator.dart';
+/// import 'package:mattv/di/service_locator.dart';
 /// 
 /// class MyWidget extends StatefulWidget {
 ///   @override

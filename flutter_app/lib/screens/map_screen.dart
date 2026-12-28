@@ -422,7 +422,7 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
             children: [
               TileLayer(
                 urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                userAgentPackageName: 'app.tvviewer.player',
+                userAgentPackageName: 'id.maden.mattv',
                 tileProvider: NetworkTileProvider(),
                 keepBuffer: 8,
                 errorImage: _errorTileImage,

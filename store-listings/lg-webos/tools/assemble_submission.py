@@ -116,13 +116,13 @@ Tag Keywords:
 
 Contact Seller:
   Type: URL
-  Value: https://github.com/tv-viewer-app/tv_viewer/issues
+  Value: https://github.com/maden77/mat_tv/issues
 
 UK data information:
   Privacy Policy: Yes
   Data collected within the app: No
   Shared Data: No
-  Privacy Policy URL: https://github.com/tv-viewer-app/tv_viewer/blob/master/PRIVACY_POLICY.md
+  Privacy Policy URL: https://github.com/maden77/mat_tv/blob/master/PRIVACY_POLICY.md
 
 QA registration:
   UX Scenario: TV_Viewer_LG_UX_Scenario_v{VERSION}.pptx
