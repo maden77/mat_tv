@@ -56,7 +56,7 @@ git push origin v1.10.0
 **Duration:** ~4 minutes
 
 **Artifacts:**
-- `tv-viewer-flutter-apk` - Build artifact (30 days)
+- `mattv-apk` - Build artifact (30 days)
 - `dist/android/TV_Viewer_vX.Y.Z.apk` - Committed to repo
 
 **Usage:** Automatically runs on push to master (if Flutter files changed)
