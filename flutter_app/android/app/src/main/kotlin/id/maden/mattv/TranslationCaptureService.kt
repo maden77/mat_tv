@@ -21,19 +21,25 @@ import io.flutter.plugin.common.MethodChannel
 
 /**
  * Captures media playback as 16 kHz mono PCM for the on-device Whisper pipeline.
- *
- * Android's AudioPlaybackCapture API targets another playback app in the same
- * user profile. If the current player's capture policy prevents access, the
- * service emits `captureError` and stops; the Dart layer keeps this limitation
- * visible instead of pretending a microphone was used.
  */
 class TranslationCaptureService : Service() {
+    private val mainHandler = Handler(Looper.getMainLooper())
     private var projection: MediaProjection? = null
     private var audioRecord: AudioRecord? = null
     private var captureThread: Thread? = null
     @Volatile private var capturing = false
 
     override fun onBind(intent: Intent?): IBinder? = null
+
+    private fun invokeOnMain(method: String, arguments: Any?) {
+        mainHandler.post {
+            try {
+                methodChannel?.invokeMethod(method, arguments)
+            } catch (_: Throwable) {
+                // Ignore if engine was detached during teardown
+            }
+        }
+    }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (intent?.action == ACTION_STOP) {
@@ -45,15 +51,13 @@ class TranslationCaptureService : Service() {
         val useMic = intent?.getBooleanExtra(EXTRA_USE_MIC, false) ?: false
 
         if (useMic) {
-            // Microphone fallback: no MediaProjection consent required; the mic
-            // hears the speaker output and works on ROMs that block internal
-            // playback capture of this app.
             startForegroundCapture(useMic = true)
             startAudioCapture(useMic = true)
             return START_NOT_STICKY
         }
 
         val resultCode = intent?.getIntExtra(EXTRA_RESULT_CODE, 0) ?: 0
+        @Suppress("DEPRECATION")
         val data = intent?.getParcelableExtra<Intent>(EXTRA_DATA)
         if (resultCode == 0 || data == null) {
             stopSelf()
@@ -96,14 +100,11 @@ class TranslationCaptureService : Service() {
                     stopCapture()
                     stopSelf()
                 }
-            }, Handler(Looper.getMainLooper()))
+            }, mainHandler)
 
             startAudioCapture(useMic = false)
         } catch (e: Throwable) {
-            // SecurityException on Android 14+ (missing foreground type),
-            // IllegalStateException on restricted ROMs — report and stop cleanly
-            // instead of crashing the host process.
-            methodChannel?.invokeMethod("captureError", e.message ?: "Gagal memulai MediaProjection.")
+            invokeOnMain("captureError", e.message ?: "Gagal memulai MediaProjection.")
             stopCapture()
             stopSelf()
         }
@@ -112,7 +113,7 @@ class TranslationCaptureService : Service() {
     private fun startAudioCapture(useMic: Boolean) {
         val projection = projection
         if (!useMic && projection == null) {
-            methodChannel?.invokeMethod("captureError", "MediaProjection tidak tersedia.")
+            invokeOnMain("captureError", "MediaProjection tidak tersedia.")
             stopSelf()
             return
         }
@@ -124,7 +125,7 @@ class TranslationCaptureService : Service() {
             AudioFormat.ENCODING_PCM_16BIT
         )
         if (minBuffer <= 0) {
-            methodChannel?.invokeMethod("captureError", "Buffer audio tidak didukung di perangkat ini.")
+            invokeOnMain("captureError", "Buffer audio tidak didukung di perangkat ini.")
             stopSelf()
             return
         }
@@ -150,9 +151,9 @@ class TranslationCaptureService : Service() {
             }
             audioRecord = builder.build()
         } catch (e: Throwable) {
-            methodChannel?.invokeMethod(
+            invokeOnMain(
                 "captureError",
-                "AudioRecord tidak didukung di perangkat ini: ${e.message}",
+                "AudioRecord tidak didukung di perangkat ini: ${e.message}"
             )
             stopSelf()
             return
@@ -167,11 +168,12 @@ class TranslationCaptureService : Service() {
                 while (capturing) {
                     val read = record.read(chunk, 0, chunk.size, AudioRecord.READ_BLOCKING)
                     if (read > 0) {
-                        methodChannel?.invokeMethod("pcmChunk", chunk.copyOf(read))
+                        val copy = chunk.copyOf(read)
+                        invokeOnMain("pcmChunk", copy)
                     }
                 }
             } catch (e: Throwable) {
-                methodChannel?.invokeMethod("captureError", e.message ?: "Gagal membuka AudioRecord.")
+                invokeOnMain("captureError", e.message ?: "Gagal membuka AudioRecord.")
                 stopSelf()
             }
         }, "mat-tv-translation-capture").apply { start() }
