@@ -208,17 +208,12 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
                   ),
               ],
             ),
-            if (service.originalText.isNotEmpty) ...[
-              const SizedBox(height: 8),
-              Text(
-                '${context.l10n.voiceTranslateOriginal}: ${service.originalText}',
-                style: const TextStyle(color: Colors.white70, fontSize: 12),
-              ),
-            ],
+            // UI menampilkan subtitle Bahasa Indonesia saja; teks asli
+            // tetap dipakai internal sebagai sumber terjemahan.
             if (service.translatedText.isNotEmpty) ...[
               const SizedBox(height: 6),
               Text(
-                '${context.l10n.voiceTranslateIndonesian}: ${service.translatedText}',
+                service.translatedText,
                 style: const TextStyle(
                   color: Colors.white,
                   fontSize: 15,
