@@ -1,0 +1,2477 @@
+{
+  "@@locale": "id",
+  "settings": "Pengaturan",
+  "@settings": {
+    "description": "Settings — home control or settings entry point."
+  },
+  "filters": "Filter",
+  "@filters": {
+    "description": "Filters — home control or settings entry point."
+  },
+  "contributeChannel": "Kontribusi Saluran",
+  "@contributeChannel": {
+    "description": "Contribute Channel — home control or settings entry point."
+  },
+  "worldMap": "Peta Dunia",
+  "@worldMap": {
+    "description": "World Map — home control or settings entry point."
+  },
+  "stopScan": "Hentikan Pemindaian",
+  "@stopScan": {
+    "description": "Stop Scan — home control or settings entry point."
+  },
+  "scanChannels": "Pindai Saluran",
+  "@scanChannels": {
+    "description": "Scan Channels — home control or settings entry point."
+  },
+  "sortChannels": "Urutkan Saluran",
+  "@sortChannels": {
+    "description": "Sort Channels — home control or settings entry point."
+  },
+  "sortSmart": "Cerdas",
+  "@sortSmart": {
+    "description": "Smart — home control or settings entry point."
+  },
+  "sortAscending": "A-Z",
+  "@sortAscending": {
+    "description": "A-Z — home control or settings entry point."
+  },
+  "sortDescending": "Z-A",
+  "@sortDescending": {
+    "description": "Z-A — home control or settings entry point."
+  },
+  "recentlyAdded": "Baru Ditambahkan",
+  "@recentlyAdded": {
+    "description": "Recently Added — home control or settings entry point."
+  },
+  "radioPlayer": "Pemutar Radio",
+  "@radioPlayer": {
+    "description": "Radio Player — home control or settings entry point."
+  },
+  "sendFeedback": "Kirim Masukan",
+  "@sendFeedback": {
+    "description": "Send Feedback — home control or settings entry point."
+  },
+  "rateApp": "Nilai Aplikasi",
+  "@rateApp": {
+    "description": "Rate App — home control or settings entry point."
+  },
+  "helpSupport": "Bantuan & Dukungan",
+  "@helpSupport": {
+    "description": "Help & Support — home control or settings entry point."
+  },
+  "diagnostics": "Diagnostik",
+  "@diagnostics": {
+    "description": "Diagnostics — home control or settings entry point."
+  },
+  "communityStats": "Statistik Komunitas",
+  "@communityStats": {
+    "description": "Community Stats — home control or settings entry point."
+  },
+  "about": "Tentang",
+  "@about": {
+    "description": "About — home control or settings entry point."
+  },
+  "searchChannelsHint": "Cari saluran…",
+  "@searchChannelsHint": {
+    "description": "Search channels… — home control or settings entry point."
+  },
+  "retry": "MENCOBA KEMBALI",
+  "@retry": {
+    "description": "RETRY — home control or settings entry point."
+  },
+  "dismiss": "MEMBUBARKAN",
+  "@dismiss": {
+    "description": "DISMISS — home control or settings entry point."
+  },
+  "refreshChannels": "Segarkan Saluran",
+  "@refreshChannels": {
+    "description": "Refresh Channels — home control or settings entry point."
+  },
+  "noChannels": "Tidak ada saluran",
+  "@noChannels": {
+    "description": "No channels — home control or settings entry point."
+  },
+  "noChannelsFound": "Tidak ada saluran yang ditemukan",
+  "@noChannelsFound": {
+    "description": "No channels found — home control or settings entry point."
+  },
+  "selectChannel": "Pilih saluran",
+  "@selectChannel": {
+    "description": "Select a channel — home control or settings entry point."
+  },
+  "clearAll": "Hapus Semua",
+  "@clearAll": {
+    "description": "Clear All — home control or settings entry point."
+  },
+  "clearFilters": "Hapus Filter",
+  "@clearFilters": {
+    "description": "Clear Filters — home control or settings entry point."
+  },
+  "showAllChannels": "Tampilkan semua saluran",
+  "@showAllChannels": {
+    "description": "Show all channels — home control or settings entry point."
+  },
+  "recentlyPlayed": "Baru-baru ini Dimainkan",
+  "@recentlyPlayed": {
+    "description": "Recently Played — home control or settings entry point."
+  },
+  "channelCount": "{count, plural, one{1 saluran} other{{count} saluran}}",
+  "@channelCount": {
+    "description": "Total number of channels.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "workingCount": "{count} berfungsi",
+  "@workingCount": {
+    "description": "Number of working channels.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "streamSettings": "Pengaturan Aliran",
+  "@streamSettings": {
+    "description": "Stream Settings — home control or settings entry point."
+  },
+  "displaySettings": "Menampilkan",
+  "@displaySettings": {
+    "description": "Display — home control or settings entry point."
+  },
+  "repositories": "Repositori",
+  "@repositories": {
+    "description": "Repositories — home control or settings entry point."
+  },
+  "manageRepositories": "Kelola Repositori M3U",
+  "@manageRepositories": {
+    "description": "Manage M3U Repositories — home control or settings entry point."
+  },
+  "manageRepositoriesDescription": "Tambahkan, hapus, atau setel ulang sumber saluran",
+  "@manageRepositoriesDescription": {
+    "description": "Add, remove, or reset channel sources — home control or settings entry point."
+  },
+  "privacy": "Pribadi",
+  "@privacy": {
+    "description": "Privacy — home control or settings entry point."
+  },
+  "privacyPolicy": "Kebijakan Privasi",
+  "@privacyPolicy": {
+    "description": "Privacy Policy — home control or settings entry point."
+  },
+  "parentalControls": "Kontrol Orang Tua",
+  "@parentalControls": {
+    "description": "Parental Controls — home control or settings entry point."
+  },
+  "parentalControlsDescription": "Kelola PIN, kategori yang diblokir, dan pengaturan usia",
+  "@parentalControlsDescription": {
+    "description": "Manage PIN, blocked categories, and age settings — home control or settings entry point."
+  },
+  "version": "Versi",
+  "@version": {
+    "description": "Version — home control or settings entry point."
+  },
+  "getUpdates": "Dapatkan pembaruan",
+  "@getUpdates": {
+    "description": "Get updates — home control or settings entry point."
+  },
+  "getUpdatesDescription": "Gunakan Rilis App Store, Obtainium, atau GitHub Anda.",
+  "@getUpdatesDescription": {
+    "description": "Use your app store, Obtainium, or GitHub Releases. — home control or settings entry point."
+  },
+  "openSourceLicenses": "Lisensi Sumber Terbuka",
+  "@openSourceLicenses": {
+    "description": "Open Source Licenses — home control or settings entry point."
+  },
+  "sourceCodeDescription": "Lihat kode sumber & laporkan masalah",
+  "@sourceCodeDescription": {
+    "description": "View source code & report issues — home control or settings entry point."
+  },
+  "loading": "Memuat...",
+  "@loading": {
+    "description": "loading: user-visible application text."
+  },
+  "checking": "Memeriksa...",
+  "@checking": {
+    "description": "checking: user-visible application text."
+  },
+  "unknown": "Tidak dikenal",
+  "@unknown": {
+    "description": "unknown: user-visible application text."
+  },
+  "deviceInfoError": "Terjadi kesalahan saat memuat info perangkat",
+  "@deviceInfoError": {
+    "description": "deviceInfoError: user-visible application text."
+  },
+  "errorDetail": "Galat: {value}",
+  "@errorDetail": {
+    "description": "errorDetail: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "wifi": "WiFi",
+  "@wifi": {
+    "description": "wifi: user-visible application text."
+  },
+  "connected": "Terhubung",
+  "@connected": {
+    "description": "connected: user-visible application text."
+  },
+  "mobileData": "Data Seluler",
+  "@mobileData": {
+    "description": "mobileData: user-visible application text."
+  },
+  "ethernet": "Ethernet",
+  "@ethernet": {
+    "description": "ethernet: user-visible application text."
+  },
+  "noConnection": "Tidak Ada Koneksi",
+  "@noConnection": {
+    "description": "noConnection: user-visible application text."
+  },
+  "disconnected": "Terputus",
+  "@disconnected": {
+    "description": "disconnected: user-visible application text."
+  },
+  "enterUrl": "Silakan masukkan URL",
+  "@enterUrl": {
+    "description": "enterUrl: user-visible application text."
+  },
+  "testingUrl": "Menguji URL...",
+  "@testingUrl": {
+    "description": "testingUrl: user-visible application text."
+  },
+  "diagnosticReport": "Laporan Diagnostik Penonton TV",
+  "@diagnosticReport": {
+    "description": "diagnosticReport: user-visible application text."
+  },
+  "exportReport": "Ekspor Laporan",
+  "@exportReport": {
+    "description": "exportReport: user-visible application text."
+  },
+  "deviceInformation": "Informasi Perangkat",
+  "@deviceInformation": {
+    "description": "deviceInformation: user-visible application text."
+  },
+  "deviceModel": "Model",
+  "@deviceModel": {
+    "description": "deviceModel: user-visible application text."
+  },
+  "osVersion": "Versi OS",
+  "@osVersion": {
+    "description": "osVersion: user-visible application text."
+  },
+  "screenSize": "Ukuran Layar",
+  "@screenSize": {
+    "description": "screenSize: user-visible application text."
+  },
+  "appVersion": "Versi Aplikasi",
+  "@appVersion": {
+    "description": "appVersion: user-visible application text."
+  },
+  "networkStatus": "Status Jaringan",
+  "@networkStatus": {
+    "description": "networkStatus: user-visible application text."
+  },
+  "connectionType": "Jenis Koneksi",
+  "@connectionType": {
+    "description": "connectionType: user-visible application text."
+  },
+  "status": "Status",
+  "@status": {
+    "description": "status: user-visible application text."
+  },
+  "refreshNetworkStatus": "Segarkan Status Jaringan",
+  "@refreshNetworkStatus": {
+    "description": "refreshNetworkStatus: user-visible application text."
+  },
+  "streamUrlTester": "Penguji URL Streaming",
+  "@streamUrlTester": {
+    "description": "streamUrlTester: user-visible application text."
+  },
+  "streamUrl": "URL streaming",
+  "@streamUrl": {
+    "description": "streamUrl: user-visible application text."
+  },
+  "streamUrlHint": "Masukkan URL streaming untuk menguji",
+  "@streamUrlHint": {
+    "description": "streamUrlHint: user-visible application text."
+  },
+  "testing": "Menguji...",
+  "@testing": {
+    "description": "testing: user-visible application text."
+  },
+  "testStream": "Aliran Uji",
+  "@testStream": {
+    "description": "testStream: user-visible application text."
+  },
+  "exportFullReport": "Ekspor Laporan Diagnostik Lengkap",
+  "@exportFullReport": {
+    "description": "exportFullReport: user-visible application text."
+  },
+  "supportRequest": "Permintaan Dukungan (v{version})",
+  "@supportRequest": {
+    "description": "supportRequest: user-visible application text.",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "githubOpenFailed": "Tidak dapat membuka Masalah GitHub",
+  "@githubOpenFailed": {
+    "description": "githubOpenFailed: user-visible application text."
+  },
+  "somethingWentWrong": "Ada yang tidak beres. Silakan coba lagi.",
+  "@somethingWentWrong": {
+    "description": "somethingWentWrong: user-visible application text."
+  },
+  "appLogsShareSubject": "Log Aplikasi Penampil TV",
+  "@appLogsShareSubject": {
+    "description": "appLogsShareSubject: user-visible application text."
+  },
+  "appLogsShareText": "Log yang diekspor dari aplikasi Penampil TV",
+  "@appLogsShareText": {
+    "description": "appLogsShareText: user-visible application text."
+  },
+  "logsExported": "Log berhasil diekspor",
+  "@logsExported": {
+    "description": "logsExported: user-visible application text."
+  },
+  "noLogsToExport": "Tidak ada log yang tersedia untuk diekspor",
+  "@noLogsToExport": {
+    "description": "noLogsToExport: user-visible application text."
+  },
+  "logsExportFailed": "Gagal mengekspor log: {value}",
+  "@logsExportFailed": {
+    "description": "logsExportFailed: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "resetOnboarding": "Setel Ulang Orientasi",
+  "@resetOnboarding": {
+    "description": "resetOnboarding: user-visible application text."
+  },
+  "resetOnboardingConfirm": "Ini akan menampilkan kembali tooltip orientasi di layar beranda. Melanjutkan?",
+  "@resetOnboardingConfirm": {
+    "description": "resetOnboardingConfirm: user-visible application text."
+  },
+  "cancel": "Membatalkan",
+  "@cancel": {
+    "description": "cancel: user-visible application text."
+  },
+  "reset": "Mengatur ulang",
+  "@reset": {
+    "description": "reset: user-visible application text."
+  },
+  "onboardingReset": "Penyetelan ulang orientasi. Mulai ulang aplikasi untuk melihat tooltips.",
+  "@onboardingReset": {
+    "description": "onboardingReset: user-visible application text."
+  },
+  "faq": "Pertanyaan yang Sering Diajukan",
+  "@faq": {
+    "description": "faq: user-visible application text."
+  },
+  "troubleshooting": "Pemecahan masalah",
+  "@troubleshooting": {
+    "description": "troubleshooting: user-visible application text."
+  },
+  "noInternetConnection": "Tidak Ada Koneksi Internet",
+  "@noInternetConnection": {
+    "description": "noInternetConnection: user-visible application text."
+  },
+  "videoWontPlay": "Video Tidak Dapat Diputar",
+  "@videoWontPlay": {
+    "description": "videoWontPlay: user-visible application text."
+  },
+  "poorVideoQuality": "Kualitas Video Buruk",
+  "@poorVideoQuality": {
+    "description": "poorVideoQuality: user-visible application text."
+  },
+  "scanTakingTooLong": "Pemindaian Terlalu Lama",
+  "@scanTakingTooLong": {
+    "description": "scanTakingTooLong: user-visible application text."
+  },
+  "appCrashes": "Aplikasi Crash atau Macet",
+  "@appCrashes": {
+    "description": "appCrashes: user-visible application text."
+  },
+  "supportInformation": "Dukungan & Informasi",
+  "@supportInformation": {
+    "description": "supportInformation: user-visible application text."
+  },
+  "feedbackDescription": "Bagikan pemikiran dan saran Anda",
+  "@feedbackDescription": {
+    "description": "feedbackDescription: user-visible application text."
+  },
+  "ratePlayStore": "Nilai kami di Play Store",
+  "@ratePlayStore": {
+    "description": "ratePlayStore: user-visible application text."
+  },
+  "contactSupport": "Hubungi Dukungan",
+  "@contactSupport": {
+    "description": "contactSupport: user-visible application text."
+  },
+  "emailSupport": "Kirimi kami email",
+  "@emailSupport": {
+    "description": "emailSupport: user-visible application text."
+  },
+  "exportLogs": "Ekspor Log",
+  "@exportLogs": {
+    "description": "exportLogs: user-visible application text."
+  },
+  "shareLogsSupport": "Bagikan log dengan tim dukungan",
+  "@shareLogsSupport": {
+    "description": "shareLogsSupport: user-visible application text."
+  },
+  "showWelcomeTooltips": "Tampilkan lagi tooltip selamat datang",
+  "@showWelcomeTooltips": {
+    "description": "showWelcomeTooltips: user-visible application text."
+  },
+  "supportDeveloper": "Dukung Pengembang",
+  "@supportDeveloper": {
+    "description": "supportDeveloper: user-visible application text."
+  },
+  "buyDeveloperBeer": "Suka Penonton TV?\nBelikan bir untuk pengembang!",
+  "@buyDeveloperBeer": {
+    "description": "buyDeveloperBeer: user-visible application text."
+  },
+  "linkOpenFailed": "Tidak dapat membuka tautan",
+  "@linkOpenFailed": {
+    "description": "linkOpenFailed: user-visible application text."
+  },
+  "buyBeer": "Belikan Aku Bir 🍺",
+  "@buyBeer": {
+    "description": "buyBeer: user-visible application text."
+  },
+  "missingCountryChannels": "Saluran hilang dari negara Anda?",
+  "@missingCountryChannels": {
+    "description": "missingCountryChannels: user-visible application text."
+  },
+  "requestChannels": "Minta Saluran",
+  "@requestChannels": {
+    "description": "requestChannels: user-visible application text."
+  },
+  "requestChannelsDescription": "Bot kami akan menemukan dan menambahkannya secara otomatis!",
+  "@requestChannelsDescription": {
+    "description": "requestChannelsDescription: user-visible application text."
+  },
+  "legal": "Legal",
+  "@legal": {
+    "description": "legal: user-visible application text."
+  },
+  "scanTooltip": "Ketuk untuk memeriksa saluran mana yang berfungsi",
+  "@scanTooltip": {
+    "description": "scanTooltip: user-visible application text."
+  },
+  "filterTooltip": "Filter berdasarkan kategori, negara, atau jenis",
+  "@filterTooltip": {
+    "description": "filterTooltip: user-visible application text."
+  },
+  "popularNow": "Populer Sekarang",
+  "@popularNow": {
+    "description": "popularNow: user-visible application text."
+  },
+  "categorySports": "Olahraga",
+  "@categorySports": {
+    "description": "categorySports: user-visible application text."
+  },
+  "categoryMovies": "Film",
+  "@categoryMovies": {
+    "description": "categoryMovies: user-visible application text."
+  },
+  "categoryNews": "Berita",
+  "@categoryNews": {
+    "description": "categoryNews: user-visible application text."
+  },
+  "availabilityWarning": "(beberapa saluran mungkin tidak tersedia)",
+  "@availabilityWarning": {
+    "description": "availabilityWarning: user-visible application text."
+  },
+  "workingFirst": "Bekerja dulu",
+  "@workingFirst": {
+    "description": "workingFirst: user-visible application text."
+  },
+  "loadingChannels": "Memuat saluran...",
+  "@loadingChannels": {
+    "description": "loadingChannels: user-visible application text."
+  },
+  "pleaseWait": "Harap tunggu",
+  "@pleaseWait": {
+    "description": "pleaseWait: user-visible application text."
+  },
+  "adjustFiltersHint": "Coba sesuaikan filter atau segarkan untuk memuat saluran",
+  "@adjustFiltersHint": {
+    "description": "adjustFiltersHint: user-visible application text."
+  },
+  "mediaType": "Jenis",
+  "@mediaType": {
+    "description": "mediaType: user-visible application text."
+  },
+  "category": "Kategori",
+  "@category": {
+    "description": "category: user-visible application text."
+  },
+  "country": "Negara",
+  "@country": {
+    "description": "country: user-visible application text."
+  },
+  "language": "Bahasa",
+  "@language": {
+    "description": "language: user-visible application text."
+  },
+  "favoritesCount": "★ Favorit ({count})",
+  "@favoritesCount": {
+    "description": "favoritesCount: user-visible application text.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "active": "Aktif",
+  "@active": {
+    "description": "active: user-visible application text."
+  },
+  "recentlyPlayedCount": "Baru-baru ini Dimainkan ({count})",
+  "@recentlyPlayedCount": {
+    "description": "recentlyPlayedCount: user-visible application text.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "selectChannelToPlay": "Pilih saluran untuk diputar",
+  "@selectChannelToPlay": {
+    "description": "selectChannelToPlay: user-visible application text."
+  },
+  "tapChannelHint": "Ketuk saluran mana pun dari daftar",
+  "@tapChannelHint": {
+    "description": "tapChannelHint: user-visible application text."
+  },
+  "contentBlocked": "Konten Diblokir",
+  "@contentBlocked": {
+    "description": "contentBlocked: user-visible application text."
+  },
+  "contentBlockedHint": "Saluran ini dibatasi oleh kontrol orang tua.\nMasukkan PIN untuk menonton.",
+  "@contentBlockedHint": {
+    "description": "contentBlockedHint: user-visible application text."
+  },
+  "appDescription": "Aplikasi streaming IPTV gratis yang menemukan dan memvalidasi streaming TV yang tersedia untuk umum dari repositori terbuka.",
+  "@appDescription": {
+    "description": "appDescription: user-visible application text."
+  },
+  "builtWithFlutter": "Dibangun dengan Flutter untuk Android.",
+  "@builtWithFlutter": {
+    "description": "builtWithFlutter: user-visible application text."
+  },
+  "sortNameAscending": "Nama (A→Z)",
+  "@sortNameAscending": {
+    "description": "sortNameAscending: user-visible application text."
+  },
+  "sortNameDescending": "Nama (Z→A)",
+  "@sortNameDescending": {
+    "description": "sortNameDescending: user-visible application text."
+  },
+  "logsLoadFailed": "Kesalahan saat memuat log: {value}",
+  "@logsLoadFailed": {
+    "description": "logsLoadFailed: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "logsShareSubject": "Log Penonton TV",
+  "@logsShareSubject": {
+    "description": "logsShareSubject: user-visible application text."
+  },
+  "logsShareText": "Log aplikasi untuk pemecahan masalah",
+  "@logsShareText": {
+    "description": "logsShareText: user-visible application text."
+  },
+  "exportFailed": "Ekspor gagal: {value}",
+  "@exportFailed": {
+    "description": "exportFailed: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "logsCopied": "Log disalin ke clipboard",
+  "@logsCopied": {
+    "description": "logsCopied: user-visible application text."
+  },
+  "clearLogs": "Hapus Log",
+  "@clearLogs": {
+    "description": "clearLogs: user-visible application text."
+  },
+  "clearLogsConfirm": "Apakah Anda yakin ingin menghapus semua file log?",
+  "@clearLogsConfirm": {
+    "description": "clearLogsConfirm: user-visible application text."
+  },
+  "clear": "Jernih",
+  "@clear": {
+    "description": "clear: user-visible application text."
+  },
+  "logsCleared": "Semua log dihapus",
+  "@logsCleared": {
+    "description": "logsCleared: user-visible application text."
+  },
+  "logLevelChanged": "Level log diubah menjadi: {level}",
+  "@logLevelChanged": {
+    "description": "logLevelChanged: user-visible application text.",
+    "placeholders": {
+      "level": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "applicationLogs": "Log Aplikasi",
+  "@applicationLogs": {
+    "description": "applicationLogs: user-visible application text."
+  },
+  "refresh": "Menyegarkan",
+  "@refresh": {
+    "description": "refresh: user-visible application text."
+  },
+  "copyToClipboard": "Salin ke Papan Klip",
+  "@copyToClipboard": {
+    "description": "copyToClipboard: user-visible application text."
+  },
+  "clearAllLogs": "Hapus Semua Log",
+  "@clearAllLogs": {
+    "description": "clearAllLogs: user-visible application text."
+  },
+  "files": "File",
+  "@files": {
+    "description": "files: user-visible application text."
+  },
+  "size": "Ukuran",
+  "@size": {
+    "description": "size: user-visible application text."
+  },
+  "lines": "Garis",
+  "@lines": {
+    "description": "lines: user-visible application text."
+  },
+  "logLevel": "Tingkat Log:",
+  "@logLevel": {
+    "description": "logLevel: user-visible application text."
+  },
+  "logDebug": "Men-debug",
+  "@logDebug": {
+    "description": "logDebug: user-visible application text."
+  },
+  "logInfo": "Informasi",
+  "@logInfo": {
+    "description": "logInfo: user-visible application text."
+  },
+  "logWarning": "Memperingatkan",
+  "@logWarning": {
+    "description": "logWarning: user-visible application text."
+  },
+  "logError": "Kesalahan",
+  "@logError": {
+    "description": "logError: user-visible application text."
+  },
+  "noLogs": "Tidak ada log yang tersedia",
+  "@noLogs": {
+    "description": "noLogs: user-visible application text."
+  },
+  "export": "Ekspor",
+  "@export": {
+    "description": "export: user-visible application text."
+  },
+  "copy": "Menyalin",
+  "@copy": {
+    "description": "copy: user-visible application text."
+  },
+  "mapUnavailable": "Peta tidak tersedia - periksa koneksi jaringan",
+  "@mapUnavailable": {
+    "description": "mapUnavailable: user-visible application text."
+  },
+  "browseWithoutMap": "Anda dapat terus menelusuri saluran tanpa peta.",
+  "@browseWithoutMap": {
+    "description": "browseWithoutMap: user-visible application text."
+  },
+  "mapTitle": "🗺️ Peta Dunia",
+  "@mapTitle": {
+    "description": "mapTitle: user-visible application text."
+  },
+  "favorites": "Favorit",
+  "@favorites": {
+    "description": "favorites: user-visible application text."
+  },
+  "working": "Bekerja",
+  "@working": {
+    "description": "working: user-visible application text."
+  },
+  "total": "total",
+  "@total": {
+    "description": "total: user-visible application text."
+  },
+  "liveCountLabel": "hidup",
+  "@liveCountLabel": {
+    "description": "liveCountLabel: user-visible application text."
+  },
+  "workingStatus": "Bekerja ✅",
+  "@workingStatus": {
+    "description": "workingStatus: user-visible application text."
+  },
+  "offlineStatus": "Luring ❌",
+  "@offlineStatus": {
+    "description": "offlineStatus: user-visible application text."
+  },
+  "resolution": "Resolusi",
+  "@resolution": {
+    "description": "resolution: user-visible application text."
+  },
+  "unfavorite": "Tidak favorit",
+  "@unfavorite": {
+    "description": "unfavorite: user-visible application text."
+  },
+  "favorite": "Favorit",
+  "@favorite": {
+    "description": "favorite: user-visible application text."
+  },
+  "play": "Bermain",
+  "@play": {
+    "description": "play: user-visible application text."
+  },
+  "countries": "Negara",
+  "@countries": {
+    "description": "countries: user-visible application text."
+  },
+  "channels": "Saluran",
+  "@channels": {
+    "description": "channels: user-visible application text."
+  },
+  "parentalActive": "Kontrol Orang Tua Aktif",
+  "@parentalActive": {
+    "description": "parentalActive: user-visible application text."
+  },
+  "parentalOff": "Kontrol Orang Tua Mati",
+  "@parentalOff": {
+    "description": "parentalOff: user-visible application text."
+  },
+  "parentalStatus": "{count, plural, one{{count} kategori diblokir • Di atas 18 tahun: {ageConfirmed}} other{{count} kategori diblokir • Di atas 18 tahun: {ageConfirmed}}}",
+  "@parentalStatus": {
+    "description": "parentalStatus: user-visible application text.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      },
+      "ageConfirmed": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "setupPinRestrict": "Siapkan PIN untuk membatasi konten",
+  "@setupPinRestrict": {
+    "description": "setupPinRestrict: user-visible application text."
+  },
+  "enableParentalControls": "Aktifkan Kontrol Orang Tua",
+  "@enableParentalControls": {
+    "description": "enableParentalControls: user-visible application text."
+  },
+  "requirePinBlocked": "Memerlukan PIN untuk mengakses konten yang diblokir",
+  "@requirePinBlocked": {
+    "description": "requirePinBlocked: user-visible application text."
+  },
+  "setupPinFirst": "Siapkan PIN terlebih dahulu untuk mengaktifkan",
+  "@setupPinFirst": {
+    "description": "setupPinFirst: user-visible application text."
+  },
+  "verifyPin": "Verifikasi PIN",
+  "@verifyPin": {
+    "description": "verifyPin: user-visible application text."
+  },
+  "disableParentalPin": "Masukkan PIN Anda untuk menonaktifkan kontrol orang tua",
+  "@disableParentalPin": {
+    "description": "disableParentalPin: user-visible application text."
+  },
+  "changePin": "Ganti PIN",
+  "@changePin": {
+    "description": "changePin: user-visible application text."
+  },
+  "setupPin": "Siapkan PIN",
+  "@setupPin": {
+    "description": "setupPin: user-visible application text."
+  },
+  "changePinDescription": "Ubah PIN kontrol orang tua 4 digit Anda",
+  "@changePinDescription": {
+    "description": "changePinDescription: user-visible application text."
+  },
+  "createPinProtect": "Buat PIN 4 digit untuk melindungi pengaturan",
+  "@createPinProtect": {
+    "description": "createPinProtect: user-visible application text."
+  },
+  "blockedCategories": "Kategori yang Diblokir",
+  "@blockedCategories": {
+    "description": "blockedCategories: user-visible application text."
+  },
+  "blockedCategoriesDescription": "Saluran dalam kategori ini akan disembunyikan",
+  "@blockedCategoriesDescription": {
+    "description": "blockedCategoriesDescription: user-visible application text."
+  },
+  "ageVerification": "Verifikasi Usia",
+  "@ageVerification": {
+    "description": "ageVerification: user-visible application text."
+  },
+  "confirmAgeSettings": "Konfirmasikan usia Anda untuk mengakses pengaturan konten dewasa",
+  "@confirmAgeSettings": {
+    "description": "confirmAgeSettings: user-visible application text."
+  },
+  "confirmAdult": "Saya mengonfirmasi bahwa saya berusia 18 tahun ke atas",
+  "@confirmAdult": {
+    "description": "confirmAdult: user-visible application text."
+  },
+  "adultSettingsEnabled": "Ini memungkinkan akses ke pengaturan konten dewasa",
+  "@adultSettingsEnabled": {
+    "description": "adultSettingsEnabled: user-visible application text."
+  },
+  "resetParentalControls": "Setel Ulang Kontrol Orang Tua",
+  "@resetParentalControls": {
+    "description": "resetParentalControls: user-visible application text."
+  },
+  "createPin": "Buat PIN",
+  "@createPin": {
+    "description": "createPin: user-visible application text."
+  },
+  "createPinHint": "Masukkan PIN 4 digit untuk kontrol orang tua",
+  "@createPinHint": {
+    "description": "createPinHint: user-visible application text."
+  },
+  "confirmPin": "Konfirmasi PIN",
+  "@confirmPin": {
+    "description": "confirmPin: user-visible application text."
+  },
+  "confirmPinHint": "Masukkan kembali PIN Anda untuk mengonfirmasi",
+  "@confirmPinHint": {
+    "description": "confirmPinHint: user-visible application text."
+  },
+  "pinSetupSuccess": "PIN kontrol orang tua berhasil disetel",
+  "@pinSetupSuccess": {
+    "description": "pinSetupSuccess: user-visible application text."
+  },
+  "currentPin": "PIN saat ini",
+  "@currentPin": {
+    "description": "currentPin: user-visible application text."
+  },
+  "currentPinHint": "Masukkan PIN Anda saat ini",
+  "@currentPinHint": {
+    "description": "currentPinHint: user-visible application text."
+  },
+  "newPin": "PIN baru",
+  "@newPin": {
+    "description": "newPin: user-visible application text."
+  },
+  "newPinHint": "Masukkan PIN 4 digit baru Anda",
+  "@newPinHint": {
+    "description": "newPinHint: user-visible application text."
+  },
+  "confirmNewPin": "Konfirmasi PIN Baru",
+  "@confirmNewPin": {
+    "description": "confirmNewPin: user-visible application text."
+  },
+  "confirmNewPinHint": "Masukkan kembali PIN baru Anda untuk mengonfirmasi",
+  "@confirmNewPinHint": {
+    "description": "confirmNewPinHint: user-visible application text."
+  },
+  "pinChanged": "PIN berhasil diubah",
+  "@pinChanged": {
+    "description": "pinChanged: user-visible application text."
+  },
+  "resetParentalTitle": "Setel Ulang Kontrol Orang Tua?",
+  "@resetParentalTitle": {
+    "description": "resetParentalTitle: user-visible application text."
+  },
+  "resetParentalConfirm": "Ini akan menghapus PIN Anda dan semua pengaturan pemblokiran. Anda perlu menyiapkan kontrol orang tua lagi.",
+  "@resetParentalConfirm": {
+    "description": "resetParentalConfirm: user-visible application text."
+  },
+  "resetPinHint": "Masukkan PIN Anda untuk mengonfirmasi pengaturan ulang",
+  "@resetPinHint": {
+    "description": "resetPinHint: user-visible application text."
+  },
+  "parentalReset": "Kontrol orang tua telah disetel ulang",
+  "@parentalReset": {
+    "description": "parentalReset: user-visible application text."
+  },
+  "tryingAlternativeSource": "Mencoba sumber alternatif...",
+  "@tryingAlternativeSource": {
+    "description": "tryingAlternativeSource: user-visible application text."
+  },
+  "invalidStreamUrl": "URL streaming tidak valid atau tidak didukung",
+  "@invalidStreamUrl": {
+    "description": "invalidStreamUrl: user-visible application text."
+  },
+  "noExternalPlayer": "Tidak ada pemutar video yang ditemukan. URL disalin ke papan klip. Instal VLC.",
+  "@noExternalPlayer": {
+    "description": "noExternalPlayer: user-visible application text."
+  },
+  "castChannel": "Transmisikan \"{channelName}\"",
+  "@castChannel": {
+    "description": "castChannel: user-visible application text.",
+    "placeholders": {
+      "channelName": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "vlcNotFound": "VLC tidak ditemukan. Instal VLC untuk casting.",
+  "@vlcNotFound": {
+    "description": "vlcNotFound: user-visible application text."
+  },
+  "castViaVlc": "Transmisikan melalui VLC",
+  "@castViaVlc": {
+    "description": "castViaVlc: user-visible application text."
+  },
+  "vlcCastInstructions": "Buka streaming di VLC → ketuk ≡ Menu → Renderer → pilih Chromecast",
+  "@vlcCastInstructions": {
+    "description": "vlcCastInstructions: user-visible application text."
+  },
+  "urlCopiedCast": "URL streaming disalin — tempel di aplikasi transmisi Anda",
+  "@urlCopiedCast": {
+    "description": "urlCopiedCast: user-visible application text."
+  },
+  "openOtherPlayer": "Buka di Pemain Lain",
+  "@openOtherPlayer": {
+    "description": "openOtherPlayer: user-visible application text."
+  },
+  "streamUrlCopied": "URL streaming disalin ke papan klip",
+  "@streamUrlCopied": {
+    "description": "streamUrlCopied: user-visible application text."
+  },
+  "copyStreamUrl": "Salin URL Streaming",
+  "@copyStreamUrl": {
+    "description": "copyStreamUrl: user-visible application text."
+  },
+  "pipUnsupported": "Gambar-dalam-Gambar tidak didukung (membutuhkan Android 8.0+)",
+  "@pipUnsupported": {
+    "description": "pipUnsupported: user-visible application text."
+  },
+  "pipFailed": "Gagal masuk ke mode Gambar-dalam-Gambar",
+  "@pipFailed": {
+    "description": "pipFailed: user-visible application text."
+  },
+  "exitFullscreen": "Keluar dari layar penuh",
+  "@exitFullscreen": {
+    "description": "exitFullscreen: user-visible application text."
+  },
+  "fullscreen": "Layar penuh",
+  "@fullscreen": {
+    "description": "fullscreen: user-visible application text."
+  },
+  "more": "Lagi",
+  "@more": {
+    "description": "more: user-visible application text."
+  },
+  "pictureInPicture": "Gambar dalam Gambar",
+  "@pictureInPicture": {
+    "description": "pictureInPicture: user-visible application text."
+  },
+  "cast": "Pemeran",
+  "@cast": {
+    "description": "cast: user-visible application text."
+  },
+  "reported": "Dilaporkan",
+  "@reported": {
+    "description": "reported: user-visible application text."
+  },
+  "reportBroken": "Laporan rusak",
+  "@reportBroken": {
+    "description": "reportBroken: user-visible application text."
+  },
+  "openExternalApp": "Buka di Aplikasi Eksternal",
+  "@openExternalApp": {
+    "description": "openExternalApp: user-visible application text."
+  },
+  "previousChannel": "Saluran sebelumnya",
+  "@previousChannel": {
+    "description": "previousChannel: user-visible application text."
+  },
+  "pause": "Berhenti sebentar",
+  "@pause": {
+    "description": "pause: user-visible application text."
+  },
+  "nextChannel": "Saluran berikutnya",
+  "@nextChannel": {
+    "description": "nextChannel: user-visible application text."
+  },
+  "sourceLabel": "Sumber:",
+  "@sourceLabel": {
+    "description": "sourceLabel: user-visible application text."
+  },
+  "playerGestureHint": "Ketuk untuk menyembunyikan kontrol • Ketuk dua kali untuk memutar/menjeda",
+  "@playerGestureHint": {
+    "description": "playerGestureHint: user-visible application text."
+  },
+  "loadingStream": "Memuat streaming...",
+  "@loadingStream": {
+    "description": "loadingStream: user-visible application text."
+  },
+  "whatToDo": "Apa yang harus dilakukan:",
+  "@whatToDo": {
+    "description": "whatToDo: user-visible application text."
+  },
+  "errorCodeLabel": "Kode Kesalahan: {code}",
+  "@errorCodeLabel": {
+    "description": "errorCodeLabel: user-visible application text.",
+    "placeholders": {
+      "code": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "tryDifferentSource": "Coba sumber lain:",
+  "@tryDifferentSource": {
+    "description": "tryDifferentSource: user-visible application text."
+  },
+  "sourceNumber": "Sumber {index}",
+  "@sourceNumber": {
+    "description": "sourceNumber: user-visible application text.",
+    "placeholders": {
+      "index": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "externalPlayer": "Pemain Eksternal",
+  "@externalPlayer": {
+    "description": "externalPlayer: user-visible application text."
+  },
+  "playerNotInitialized": "Pemain tidak diinisialisasi",
+  "@playerNotInitialized": {
+    "description": "playerNotInitialized: user-visible application text."
+  },
+  "noStreamUrl": "Tidak ada URL streaming",
+  "@noStreamUrl": {
+    "description": "noStreamUrl: user-visible application text."
+  },
+  "playbackError": "Kesalahan pemutaran",
+  "@playbackError": {
+    "description": "playbackError: user-visible application text."
+  },
+  "stationPlayFailed": "Gagal memutar stasiun",
+  "@stationPlayFailed": {
+    "description": "stationPlayFailed: user-visible application text."
+  },
+  "radioTitle": "📻 Radio",
+  "@radioTitle": {
+    "description": "radioTitle: user-visible application text."
+  },
+  "showAllStations": "Tampilkan semua stasiun",
+  "@showAllStations": {
+    "description": "showAllStations: user-visible application text."
+  },
+  "showFavoritesCount": "Tampilkan favorit ({count})",
+  "@showFavoritesCount": {
+    "description": "showFavoritesCount: user-visible application text.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "filterGenre": "Filter berdasarkan genre",
+  "@filterGenre": {
+    "description": "filterGenre: user-visible application text."
+  },
+  "searchStationsHint": "Cari stasiun radio...",
+  "@searchStationsHint": {
+    "description": "searchStationsHint: user-visible application text."
+  },
+  "noFavoriteStations": "Belum ada stasiun radio favorit.\nKetuk ♥ di stasiun untuk menambahkannya.",
+  "@noFavoriteStations": {
+    "description": "noFavoriteStations: user-visible application text."
+  },
+  "noStations": "Tidak ada stasiun radio yang ditemukan.\nPindai saluran untuk menemukan stasiun.",
+  "@noStations": {
+    "description": "noStations: user-visible application text."
+  },
+  "noStationsMatch": "Tidak ada stasiun yang cocok dengan filter Anda.",
+  "@noStationsMatch": {
+    "description": "noStationsMatch: user-visible application text."
+  },
+  "removeFavorite": "Hapus dari favorit",
+  "@removeFavorite": {
+    "description": "removeFavorite: user-visible application text."
+  },
+  "addFavorite": "Tambahkan ke favorit",
+  "@addFavorite": {
+    "description": "addFavorite: user-visible application text."
+  },
+  "repositoriesReset": "Repositori diatur ulang ke default",
+  "@repositoriesReset": {
+    "description": "repositoriesReset: user-visible application text."
+  },
+  "addRepository": "Tambahkan Repositori",
+  "@addRepository": {
+    "description": "addRepository: user-visible application text."
+  },
+  "repositoryUrl": "URL repositori",
+  "@repositoryUrl": {
+    "description": "repositoryUrl: user-visible application text."
+  },
+  "add": "Menambahkan",
+  "@add": {
+    "description": "add: user-visible application text."
+  },
+  "repositoryExists": "Repositori sudah ada",
+  "@repositoryExists": {
+    "description": "repositoryExists: user-visible application text."
+  },
+  "invalidUrlFormat": "Format URL tidak valid",
+  "@invalidUrlFormat": {
+    "description": "invalidUrlFormat: user-visible application text."
+  },
+  "urlSchemeRequired": "URL harus menggunakan http atau https",
+  "@urlSchemeRequired": {
+    "description": "urlSchemeRequired: user-visible application text."
+  },
+  "urlHostRequired": "URL harus memiliki host yang valid",
+  "@urlHostRequired": {
+    "description": "urlHostRequired: user-visible application text."
+  },
+  "repositoryRemoved": "Repositori yang dihapus",
+  "@repositoryRemoved": {
+    "description": "repositoryRemoved: user-visible application text."
+  },
+  "undo": "Membuka",
+  "@undo": {
+    "description": "undo: user-visible application text."
+  },
+  "manageRepositoriesTitle": "Kelola Repositori",
+  "@manageRepositoriesTitle": {
+    "description": "manageRepositoriesTitle: user-visible application text."
+  },
+  "resetDefaults": "Atur Ulang ke Default",
+  "@resetDefaults": {
+    "description": "resetDefaults: user-visible application text."
+  },
+  "customRepositoriesCount": "{count, plural, one{Repositori khusus ({count})} other{Repositori khusus ({count})}}",
+  "@customRepositoriesCount": {
+    "description": "customRepositoriesCount: user-visible application text.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "defaultRepositoriesCount": "{count, plural, one{Repositori bawaan ({count})} other{Repositori bawaan ({count})}}",
+  "@defaultRepositoriesCount": {
+    "description": "defaultRepositoriesCount: user-visible application text.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "noRepositories": "Tidak ada repositori",
+  "@noRepositories": {
+    "description": "noRepositories: user-visible application text."
+  },
+  "streamCheckTimeout": "Batas waktu pemeriksaan streaming",
+  "@streamCheckTimeout": {
+    "description": "streamCheckTimeout: user-visible application text."
+  },
+  "secondsShort": "{seconds} dtk",
+  "@secondsShort": {
+    "description": "secondsShort: user-visible application text.",
+    "placeholders": {
+      "seconds": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "requestTimeout": "Minta batas waktu",
+  "@requestTimeout": {
+    "description": "requestTimeout: user-visible application text."
+  },
+  "backgroundPlayback": "Pemutaran di latar belakang",
+  "@backgroundPlayback": {
+    "description": "backgroundPlayback: user-visible application text."
+  },
+  "backgroundPlaybackDescription": "Lanjutkan audio saat aplikasi diminimalkan (menampilkan notifikasi)",
+  "@backgroundPlaybackDescription": {
+    "description": "backgroundPlaybackDescription: user-visible application text."
+  },
+  "theme": "Tema",
+  "@theme": {
+    "description": "theme: user-visible application text."
+  },
+  "defaultGroupBy": "Grup default menurut",
+  "@defaultGroupBy": {
+    "description": "defaultGroupBy: user-visible application text."
+  },
+  "analyticsTelemetry": "Analisis & Telemetri",
+  "@analyticsTelemetry": {
+    "description": "analyticsTelemetry: user-visible application text."
+  },
+  "analyticsDescription": "Mati secara default. Berbagi penggunaan, nama saluran dan hash URL, serta laporan kesalahan. Hash dapat cocok dengan aliran yang dikenal.",
+  "@analyticsDescription": {
+    "description": "analyticsDescription: user-visible application text."
+  },
+  "shareCommunityData": "Bagikan data saluran komunitas",
+  "@shareCommunityData": {
+    "description": "shareCommunityData: user-visible application text."
+  },
+  "communityDataDescription": "Mati secara default. Mengirimkan hash URL untuk laporan kesehatan dan dapat membagikan URL mentah untuk saluran daftar putar baru. Hash dapat cocok dengan aliran yang dikenal.",
+  "@communityDataDescription": {
+    "description": "communityDataDescription: user-visible application text."
+  },
+  "enterPin": "Masukkan PIN",
+  "@enterPin": {
+    "description": "enterPin: user-visible application text."
+  },
+  "parentalSettingsPinHint": "Masukkan PIN Anda untuk mengakses pengaturan kontrol orang tua",
+  "@parentalSettingsPinHint": {
+    "description": "parentalSettingsPinHint: user-visible application text."
+  },
+  "themeDark": "Gelap",
+  "@themeDark": {
+    "description": "themeDark: user-visible application text."
+  },
+  "themeLight": "Lampu",
+  "@themeLight": {
+    "description": "themeLight: user-visible application text."
+  },
+  "themeSystem": "Bawaan sistem",
+  "@themeSystem": {
+    "description": "themeSystem: user-visible application text."
+  },
+  "statisticsLoadFailed": "Tidak dapat memuat statistik",
+  "@statisticsLoadFailed": {
+    "description": "statisticsLoadFailed: user-visible application text."
+  },
+  "statisticsWebFallback": "Statistik komunitas tersedia di halaman proyek.\n\nKunjungi https://maden77.github.io/mat_tv/ untuk pembaruan.",
+  "@statisticsWebFallback": {
+    "description": "statisticsWebFallback: user-visible application text."
+  },
+  "unknownChannel": "Saluran tidak dikenal",
+  "@unknownChannel": {
+    "description": "unknownChannel: user-visible application text."
+  },
+  "statisticsWebsiteFailed": "Halaman proyek tidak dapat dibuka",
+  "@statisticsWebsiteFailed": {
+    "description": "statisticsWebsiteFailed: user-visible application text."
+  },
+  "statisticsTitle": "📊 Statistik Komunitas",
+  "@statisticsTitle": {
+    "description": "statisticsTitle: user-visible application text."
+  },
+  "platformsTitle": "📱 Platform",
+  "@platformsTitle": {
+    "description": "platformsTitle: user-visible application text."
+  },
+  "countriesTitle": "🌍 Negara",
+  "@countriesTitle": {
+    "description": "countriesTitle: user-visible application text."
+  },
+  "topChannelsTitle": "🔥 Saluran Teratas",
+  "@topChannelsTitle": {
+    "description": "topChannelsTitle: user-visible application text."
+  },
+  "countryLastAccessTitle": "🕒 Akses Terakhir Negara",
+  "@countryLastAccessTitle": {
+    "description": "countryLastAccessTitle: user-visible application text."
+  },
+  "topChannelsCountryTitle": "🏁 Saluran Teratas per Negara",
+  "@topChannelsCountryTitle": {
+    "description": "topChannelsCountryTitle: user-visible application text."
+  },
+  "statisticsAccessHint": "Statistik komunitas memerlukan akses anonim ke materi tabel. Jika backend belum dikonfigurasi, lihat halaman proyek.",
+  "@statisticsAccessHint": {
+    "description": "statisticsAccessHint: user-visible application text."
+  },
+  "statisticsConnectionHint": "Statistik memerlukan koneksi internet aktif.",
+  "@statisticsConnectionHint": {
+    "description": "statisticsConnectionHint: user-visible application text."
+  },
+  "openStatisticsWebsite": "Buka halaman proyek",
+  "@openStatisticsWebsite": {
+    "description": "openStatisticsWebsite: user-visible application text."
+  },
+  "statisticsPeriod": "30 hari terakhir • Data gabungan anonim",
+  "@statisticsPeriod": {
+    "description": "statisticsPeriod: user-visible application text."
+  },
+  "plays": "Dimainkan",
+  "@plays": {
+    "description": "plays: user-visible application text."
+  },
+  "events": "Acara",
+  "@events": {
+    "description": "events: user-visible application text."
+  },
+  "playsCount": "{count, plural, one{{count} putaran} other{{count} putaran}}",
+  "@playsCount": {
+    "description": "playsCount: user-visible application text.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "statisticsPrivacy": "Semua data bersifat anonim dan agregat.\nTidak ada data pribadi yang dikumpulkan.",
+  "@statisticsPrivacy": {
+    "description": "statisticsPrivacy: user-visible application text."
+  },
+  "liveTv": "siaran langsung",
+  "@liveTv": {
+    "description": "liveTv: user-visible application text."
+  },
+  "playbackNotificationName": "Pemutaran Penonton TV",
+  "@playbackNotificationName": {
+    "description": "playbackNotificationName: user-visible application text."
+  },
+  "playbackNotificationDescription": "Ditampilkan saat TV/Radio diputar",
+  "@playbackNotificationDescription": {
+    "description": "playbackNotificationDescription: user-visible application text."
+  },
+  "enjoyingApp": "Menikmati Penonton TV?",
+  "@enjoyingApp": {
+    "description": "enjoyingApp: user-visible application text."
+  },
+  "ratingPrompt": "Kami harap Anda menikmati aplikasinya! Maukah Anda meluangkan waktu sejenak untuk menilai kami di Play Store? Ini membantu kami meningkatkan dan menjangkau lebih banyak pengguna.",
+  "@ratingPrompt": {
+    "description": "ratingPrompt: user-visible application text."
+  },
+  "noThanks": "Tidak, terima kasih",
+  "@noThanks": {
+    "description": "noThanks: user-visible application text."
+  },
+  "later": "Nanti",
+  "@later": {
+    "description": "later: user-visible application text."
+  },
+  "rateNow": "Nilai Sekarang",
+  "@rateNow": {
+    "description": "rateNow: user-visible application text."
+  },
+  "helpImproveApp": "Bantu kami meningkatkan Penampil TV",
+  "@helpImproveApp": {
+    "description": "helpImproveApp: user-visible application text."
+  },
+  "rateExperience": "Bagaimana Anda menilai pengalaman Anda?",
+  "@rateExperience": {
+    "description": "rateExperience: user-visible application text."
+  },
+  "generalFeedback": "Umpan Balik Umum",
+  "@generalFeedback": {
+    "description": "generalFeedback: user-visible application text."
+  },
+  "bugReport": "Laporan Bug",
+  "@bugReport": {
+    "description": "bugReport: user-visible application text."
+  },
+  "featureRequest": "Permintaan Fitur",
+  "@featureRequest": {
+    "description": "featureRequest: user-visible application text."
+  },
+  "yourFeedback": "Masukan Anda",
+  "@yourFeedback": {
+    "description": "yourFeedback: user-visible application text."
+  },
+  "feedbackHint": "Beritahu kami apa pendapat Anda...",
+  "@feedbackHint": {
+    "description": "feedbackHint: user-visible application text."
+  },
+  "send": "Mengirim",
+  "@send": {
+    "description": "send: user-visible application text."
+  },
+  "feedbackThanks": "Terima kasih atas tanggapan Anda!",
+  "@feedbackThanks": {
+    "description": "feedbackThanks: user-visible application text."
+  },
+  "githubFeedbackFailed": "Tidak dapat membuka Masalah GitHub. Kunjungi https://github.com/maden77/mat_tv/issues",
+  "@githubFeedbackFailed": {
+    "description": "githubFeedbackFailed: user-visible application text."
+  },
+  "reliability": "Keandalan {percent}",
+  "@reliability": {
+    "description": "reliability: user-visible application text.",
+    "placeholders": {
+      "percent": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "noChannelDescription": "{channelName} — tidak ada informasi tambahan yang tersedia.",
+  "@noChannelDescription": {
+    "description": "noChannelDescription: user-visible application text.",
+    "placeholders": {
+      "channelName": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "wrongInfo": "Infonya Salah 🏷️",
+  "@wrongInfo": {
+    "description": "wrongInfo: user-visible application text."
+  },
+  "brokenReportThanks": "Saluran dilaporkan rusak. Terima kasih! 🙏",
+  "@brokenReportThanks": {
+    "description": "brokenReportThanks: user-visible application text."
+  },
+  "reportWrongInfo": "Laporkan Info yang Salah",
+  "@reportWrongInfo": {
+    "description": "reportWrongInfo: user-visible application text."
+  },
+  "whatsWrong": "Ada apa?",
+  "@whatsWrong": {
+    "description": "whatsWrong: user-visible application text."
+  },
+  "currentValue": "Saat ini: {value}",
+  "@currentValue": {
+    "description": "currentValue: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "correctValueOptional": "Nilai yang benar (opsional)",
+  "@correctValueOptional": {
+    "description": "correctValueOptional: user-visible application text."
+  },
+  "countryExample": "misalnya Amerika Serikat",
+  "@countryExample": {
+    "description": "countryExample: user-visible application text."
+  },
+  "categoryExample": "misalnya Olahraga",
+  "@categoryExample": {
+    "description": "categoryExample: user-visible application text."
+  },
+  "leaveBlankCorrection": "Biarkan kosong untuk \"bukan milik\"",
+  "@leaveBlankCorrection": {
+    "description": "leaveBlankCorrection: user-visible application text."
+  },
+  "submit": "Kirim",
+  "@submit": {
+    "description": "submit: user-visible application text."
+  },
+  "notApplicable": "T/A",
+  "@notApplicable": {
+    "description": "notApplicable: user-visible application text."
+  },
+  "doesNotBelong": "bukan milik {value} ini",
+  "@doesNotBelong": {
+    "description": "doesNotBelong: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "channelIssueTitle": "[Saluran] {channelName} — salah {field}",
+  "@channelIssueTitle": {
+    "description": "channelIssueTitle: user-visible application text.",
+    "placeholders": {
+      "channelName": {
+        "type": "String",
+        "example": "value"
+      },
+      "field": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "openingGithubReport": "Membuka GitHub untuk mengirimkan laporan... 📝",
+  "@openingGithubReport": {
+    "description": "openingGithubReport: user-visible application text."
+  },
+  "browserReportFailed": "Tidak dapat membuka browser. Laporkan di github.com/maden77/mat_tv",
+  "@browserReportFailed": {
+    "description": "browserReportFailed: user-visible application text."
+  },
+  "ok": "OKE",
+  "@ok": {
+    "description": "ok: user-visible application text."
+  },
+  "programGuide": "Panduan Program",
+  "@programGuide": {
+    "description": "programGuide: user-visible application text."
+  },
+  "now": "Sekarang",
+  "@now": {
+    "description": "now: user-visible application text."
+  },
+  "next": "Berikutnya",
+  "@next": {
+    "description": "next: user-visible application text."
+  },
+  "noSchedule": "Tidak ada jadwal yang tersedia untuk saluran ini.",
+  "@noSchedule": {
+    "description": "noSchedule: user-visible application text."
+  },
+  "noData": "Tidak ada data yang tersedia",
+  "@noData": {
+    "description": "noData: user-visible application text."
+  },
+  "minutesLeftShort": "sisa {minutes} mnt",
+  "@minutesLeftShort": {
+    "description": "minutesLeftShort: user-visible application text.",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "welcome": "Selamat datang di Penonton TV",
+  "@welcome": {
+    "description": "welcome: user-visible application text."
+  },
+  "contentNotice": "Pemberitahuan Konten",
+  "@contentNotice": {
+    "description": "contentNotice: user-visible application text."
+  },
+  "contentNoticeDescription": "Aplikasi ini mengalirkan saluran IPTV yang tersedia untuk umum. Beberapa konten mungkin ditujukan untuk pemirsa dewasa.",
+  "@contentNoticeDescription": {
+    "description": "contentNoticeDescription: user-visible application text."
+  },
+  "requiredToUseApp": "Diperlukan untuk menggunakan aplikasi ini",
+  "@requiredToUseApp": {
+    "description": "requiredToUseApp: user-visible application text."
+  },
+  "consentAnalyticsDescription": "Bagikan penggunaan, nama saluran dan hash URL, serta laporan kesalahan. Hash dapat cocok dengan aliran yang dikenal. Anda dapat mengubahnya di Pengaturan.",
+  "@consentAnalyticsDescription": {
+    "description": "consentAnalyticsDescription: user-visible application text."
+  },
+  "exit": "KELUAR",
+  "@exit": {
+    "description": "exit: user-visible application text."
+  },
+  "continueAction": "Melanjutkan",
+  "@continueAction": {
+    "description": "continueAction: user-visible application text."
+  },
+  "channelNameRequired": "Nama saluran wajib diisi",
+  "@channelNameRequired": {
+    "description": "channelNameRequired: user-visible application text."
+  },
+  "streamUrlRequired": "URL streaming diperlukan",
+  "@streamUrlRequired": {
+    "description": "streamUrlRequired: user-visible application text."
+  },
+  "validHttpUrl": "Masukkan URL http atau https yang valid",
+  "@validHttpUrl": {
+    "description": "validHttpUrl: user-visible application text."
+  },
+  "channelContributed": "Saluran berkontribusi! Terima kasih telah membantu! 🎉",
+  "@channelContributed": {
+    "description": "channelContributed: user-visible application text."
+  },
+  "contributeFailed": "Gagal menyumbangkan saluran. Silakan coba lagi.",
+  "@contributeFailed": {
+    "description": "contributeFailed: user-visible application text."
+  },
+  "contributeChannelTitle": "Kontribusikan Saluran",
+  "@contributeChannelTitle": {
+    "description": "contributeChannelTitle: user-visible application text."
+  },
+  "channelName": "Nama Saluran",
+  "@channelName": {
+    "description": "channelName: user-visible application text."
+  },
+  "channelNameExample": "misalnya Berita Dunia BBC",
+  "@channelNameExample": {
+    "description": "channelNameExample: user-visible application text."
+  },
+  "countryOptional": "Negara (opsional)",
+  "@countryOptional": {
+    "description": "countryOptional: user-visible application text."
+  },
+  "countryUkExample": "misalnya Inggris Raya",
+  "@countryUkExample": {
+    "description": "countryUkExample: user-visible application text."
+  },
+  "schedule": "JADWAL",
+  "@schedule": {
+    "description": "schedule: user-visible application text."
+  },
+  "nowPlaying": "SEKARANG BERMAIN",
+  "@nowPlaying": {
+    "description": "nowPlaying: user-visible application text."
+  },
+  "nextProgramLabel": "BERIKUTNYA",
+  "@nextProgramLabel": {
+    "description": "nextProgramLabel: user-visible application text."
+  },
+  "minutesRemaining": "{minutes, plural, one{{minutes} menit tersisa} other{{minutes} menit tersisa}}",
+  "@minutesRemaining": {
+    "description": "minutesRemaining: user-visible application text.",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "nowProgram": "SEKARANG: {programTitle}",
+  "@nowProgram": {
+    "description": "nowProgram: user-visible application text.",
+    "placeholders": {
+      "programTitle": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "minutesLeftCompact": "• sisa {minutes} mnt",
+  "@minutesLeftCompact": {
+    "description": "minutesLeftCompact: user-visible application text.",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "live": "HIDUP",
+  "@live": {
+    "description": "live: user-visible application text."
+  },
+  "gotIt": "Mengerti",
+  "@gotIt": {
+    "description": "gotIt: user-visible application text."
+  },
+  "pinLockout": "{seconds, plural, one{Terlalu banyak percobaan. Coba lagi dalam {seconds} detik.} other{Terlalu banyak percobaan. Coba lagi dalam {seconds} detik.}}",
+  "@pinLockout": {
+    "description": "pinLockout: user-visible application text.",
+    "placeholders": {
+      "seconds": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "pinIncorrect": "{attempts, plural, one{PIN salah. Sisa {attempts} percobaan.} other{PIN salah. Sisa {attempts} percobaan.}}",
+  "@pinIncorrect": {
+    "description": "pinIncorrect: user-visible application text.",
+    "placeholders": {
+      "attempts": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "scanProgress": "Pemindaian: {progress}/{total}",
+  "@scanProgress": {
+    "description": "scanProgress: user-visible application text.",
+    "placeholders": {
+      "progress": {
+        "type": "int",
+        "example": "2"
+      },
+      "total": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "durationMinutes": "{minutes} mnt",
+  "@durationMinutes": {
+    "description": "durationMinutes: user-visible application text.",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "durationHoursMinutes": "{hours} jam {minutes} mnt",
+  "@durationHoursMinutes": {
+    "description": "durationHoursMinutes: user-visible application text.",
+    "placeholders": {
+      "hours": {
+        "type": "int",
+        "example": "2"
+      },
+      "minutes": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "durationHours": "{hours} jam",
+  "@durationHours": {
+    "description": "durationHours: user-visible application text.",
+    "placeholders": {
+      "hours": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "unknownProgram": "Program Tidak Diketahui",
+  "@unknownProgram": {
+    "description": "unknownProgram: user-visible application text."
+  },
+  "liveBroadcast": "Siaran langsung",
+  "@liveBroadcast": {
+    "description": "liveBroadcast: user-visible application text."
+  },
+  "scheduledProgram": "Program Terjadwal",
+  "@scheduledProgram": {
+    "description": "scheduledProgram: user-visible application text."
+  },
+  "noEpg": "Data EPG tidak tersedia untuk saluran ini",
+  "@noEpg": {
+    "description": "noEpg: user-visible application text."
+  },
+  "offlineCachedChannels": "Offline — menampilkan saluran yang di-cache",
+  "@offlineCachedChannels": {
+    "description": "offlineCachedChannels: user-visible application text."
+  },
+  "noInternetRetry": "Tidak ada koneksi internet. Hubungkan ke WiFi atau data seluler dan coba lagi.",
+  "@noInternetRetry": {
+    "description": "noInternetRetry: user-visible application text."
+  },
+  "checkNetworkRetry": "Tidak ada koneksi internet. Silakan periksa jaringan Anda dan coba lagi.",
+  "@checkNetworkRetry": {
+    "description": "checkNetworkRetry: user-visible application text."
+  },
+  "channelsLoadCached": "Gagal memuat saluran. Menggunakan data cache jika tersedia.",
+  "@channelsLoadCached": {
+    "description": "channelsLoadCached: user-visible application text."
+  },
+  "networkErrorCached": "Kesalahan jaringan — menampilkan saluran yang di-cache",
+  "@networkErrorCached": {
+    "description": "networkErrorCached: user-visible application text."
+  },
+  "channelsLoadRetry": "Tidak dapat memuat saluran. Periksa koneksi Anda dan coba lagi.",
+  "@channelsLoadRetry": {
+    "description": "channelsLoadRetry: user-visible application text."
+  },
+  "offlineCannotValidate": "Tidak dapat memvalidasi saluran saat offline",
+  "@offlineCannotValidate": {
+    "description": "offlineCannotValidate: user-visible application text."
+  },
+  "unexpectedError": "Terjadi kesalahan yang tidak terduga",
+  "@unexpectedError": {
+    "description": "unexpectedError: user-visible application text."
+  },
+  "unexpectedErrorRecovery": "Silakan coba lagi. Jika masalah terus berlanjut, mulai ulang aplikasi.",
+  "@unexpectedErrorRecovery": {
+    "description": "unexpectedErrorRecovery: user-visible application text."
+  },
+  "noInternetDetected": "Tidak ada koneksi internet yang terdeteksi",
+  "@noInternetDetected": {
+    "description": "noInternetDetected: user-visible application text."
+  },
+  "wifiRecovery": "Periksa koneksi WiFi atau data seluler Anda dan coba lagi.",
+  "@wifiRecovery": {
+    "description": "wifiRecovery: user-visible application text."
+  },
+  "cannotConnectServer": "Tidak dapat terhubung ke server",
+  "@cannotConnectServer": {
+    "description": "cannotConnectServer: user-visible application text."
+  },
+  "serverDownRecovery": "Server mungkin sedang down. Coba lagi nanti atau hubungi dukungan.",
+  "@serverDownRecovery": {
+    "description": "serverDownRecovery: user-visible application text."
+  },
+  "networkProblem": "Masalah koneksi jaringan",
+  "@networkProblem": {
+    "description": "networkProblem: user-visible application text."
+  },
+  "networkProblemRecovery": "Periksa koneksi internet Anda:\n• Pastikan WiFi atau data seluler diaktifkan\n• Coba mulai ulang router Anda\n• Periksa apakah aplikasi lain dapat terhubung",
+  "@networkProblemRecovery": {
+    "description": "networkProblemRecovery: user-visible application text."
+  },
+  "connectionTimedOut": "Waktu koneksi habis",
+  "@connectionTimedOut": {
+    "description": "connectionTimedOut: user-visible application text."
+  },
+  "timeoutRecovery": "Server memerlukan waktu terlalu lama untuk merespons:\n• Periksa kecepatan internet Anda\n• Coba lagi sebentar lagi\n• Server mungkin kelebihan beban",
+  "@timeoutRecovery": {
+    "description": "timeoutRecovery: user-visible application text."
+  },
+  "serverCommunicationFailed": "Gagal berkomunikasi dengan server",
+  "@serverCommunicationFailed": {
+    "description": "serverCommunicationFailed: user-visible application text."
+  },
+  "internetRetryRecovery": "Periksa koneksi internet Anda dan coba lagi.",
+  "@internetRetryRecovery": {
+    "description": "internetRetryRecovery: user-visible application text."
+  },
+  "serverCommunicationError": "Kesalahan komunikasi server",
+  "@serverCommunicationError": {
+    "description": "serverCommunicationError: user-visible application text."
+  },
+  "serverIssueRecovery": "Server mengalami masalah. Coba lagi nanti.",
+  "@serverIssueRecovery": {
+    "description": "serverIssueRecovery: user-visible application text."
+  },
+  "invalidDataFormat": "Format data tidak valid",
+  "@invalidDataFormat": {
+    "description": "invalidDataFormat: user-visible application text."
+  },
+  "dataFormatRecovery": "Daftar putar atau format streaming tidak didukung:\n• Verifikasi URL M3U sudah benar\n• Coba sumber playlist lain",
+  "@dataFormatRecovery": {
+    "description": "dataFormatRecovery: user-visible application text."
+  },
+  "storageAccessFailed": "Akses penyimpanan gagal",
+  "@storageAccessFailed": {
+    "description": "storageAccessFailed: user-visible application text."
+  },
+  "storageAccessRecovery": "Tidak dapat mengakses penyimpanan perangkat:\n• Periksa ruang penyimpanan yang tersedia\n• Verifikasi izin aplikasi\n• Coba bersihkan cache aplikasi",
+  "@storageAccessRecovery": {
+    "description": "storageAccessRecovery: user-visible application text."
+  },
+  "unsupportedStreamFormat": "Format aliran tidak didukung",
+  "@unsupportedStreamFormat": {
+    "description": "unsupportedStreamFormat: user-visible application text."
+  },
+  "codecRecovery": "Format video ini tidak dapat diputar:\n• Coba aliran lain\n• Codec mungkin tidak didukung pada perangkat Anda",
+  "@codecRecovery": {
+    "description": "codecRecovery: user-visible application text."
+  },
+  "streamUnavailable": "Streaming tidak tersedia",
+  "@streamUnavailable": {
+    "description": "streamUnavailable: user-visible application text."
+  },
+  "streamUnavailableRecovery": "Tidak dapat memuat streaming:\n• Streaming mungkin offline\n• Coba saluran lain\n• Periksa koneksi internet Anda",
+  "@streamUnavailableRecovery": {
+    "description": "streamUnavailableRecovery: user-visible application text."
+  },
+  "playbackErrorOccurred": "Terjadi kesalahan pemutaran",
+  "@playbackErrorOccurred": {
+    "description": "playbackErrorOccurred: user-visible application text."
+  },
+  "playbackRecovery": "Streaming tidak dapat diputar:\n• Coba mulai ulang pemutaran\n• Pilih aliran yang berbeda\n• Periksa apakah streaming masih aktif",
+  "@playbackRecovery": {
+    "description": "playbackRecovery: user-visible application text."
+  },
+  "invalidRequest": "Permintaan tidak valid",
+  "@invalidRequest": {
+    "description": "invalidRequest: user-visible application text."
+  },
+  "invalidRequestRecovery": "Format permintaan salah. Harap verifikasi URL-nya.",
+  "@invalidRequestRecovery": {
+    "description": "invalidRequestRecovery: user-visible application text."
+  },
+  "authenticationRequired": "Diperlukan otentikasi",
+  "@authenticationRequired": {
+    "description": "authenticationRequired: user-visible application text."
+  },
+  "authenticationRecovery": "Konten ini memerlukan autentikasi:\n• Periksa apakah kredensial diperlukan\n• Verifikasikan URL sudah benar",
+  "@authenticationRecovery": {
+    "description": "authenticationRecovery: user-visible application text."
+  },
+  "accessDenied": "Akses ditolak",
+  "@accessDenied": {
+    "description": "accessDenied: user-visible application text."
+  },
+  "accessDeniedRecovery": "Anda tidak memiliki izin untuk mengakses konten ini.",
+  "@accessDeniedRecovery": {
+    "description": "accessDeniedRecovery: user-visible application text."
+  },
+  "contentNotFound": "Konten tidak ditemukan",
+  "@contentNotFound": {
+    "description": "contentNotFound: user-visible application text."
+  },
+  "contentNotFoundRecovery": "Konten yang diminta tidak ada:\n• Verifikasikan URL sudah benar\n• Kontennya mungkin telah dihapus",
+  "@contentNotFoundRecovery": {
+    "description": "contentNotFoundRecovery: user-visible application text."
+  },
+  "serverError": "Kesalahan server",
+  "@serverError": {
+    "description": "serverError: user-visible application text."
+  },
+  "serverErrorRecovery": "Server mengalami masalah:\n• Coba lagi dalam beberapa menit\n• Server mungkin sedang dalam pemeliharaan",
+  "@serverErrorRecovery": {
+    "description": "serverErrorRecovery: user-visible application text."
+  },
+  "serverStatusError": "Server mengembalikan kesalahan {statusCode}",
+  "@serverStatusError": {
+    "description": "serverStatusError: user-visible application text.",
+    "placeholders": {
+      "statusCode": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "serverUnexpectedRecovery": "Terjadi kesalahan server yang tidak terduga. Coba lagi nanti.",
+  "@serverUnexpectedRecovery": {
+    "description": "serverUnexpectedRecovery: user-visible application text."
+  },
+  "playlistEmpty": "Daftar putar kosong",
+  "@playlistEmpty": {
+    "description": "playlistEmpty: user-visible application text."
+  },
+  "playlistEmptyRecovery": "Daftar putar M3U tidak berisi saluran:\n• Verifikasi URL daftar putar\n• Coba playlist lain",
+  "@playlistEmptyRecovery": {
+    "description": "playlistEmptyRecovery: user-visible application text."
+  },
+  "invalidPlaylistFormat": "Format daftar putar tidak valid",
+  "@invalidPlaylistFormat": {
+    "description": "invalidPlaylistFormat: user-visible application text."
+  },
+  "playlistFormatRecovery": "Format daftar putar tidak valid:\n• Pastikan itu adalah file M3U yang valid\n• Periksa pengkodean file\n• Coba unduh untuk memverifikasi konten",
+  "@playlistFormatRecovery": {
+    "description": "playlistFormatRecovery: user-visible application text."
+  },
+  "playlistParseFailed": "Gagal menguraikan daftar putar",
+  "@playlistParseFailed": {
+    "description": "playlistParseFailed: user-visible application text."
+  },
+  "playlistParseRecovery": "Tidak dapat membaca daftar putar:\n• File mungkin rusak\n• Coba sumber lain",
+  "@playlistParseRecovery": {
+    "description": "playlistParseRecovery: user-visible application text."
+  },
+  "noValidChannels": "Tidak ditemukan saluran valid",
+  "@noValidChannels": {
+    "description": "noValidChannels: user-visible application text."
+  },
+  "noValidChannelsRecovery": "Tidak ada saluran yang dapat diputar di daftar putar:\n• Semua saluran mungkin offline\n• Coba playlist lain",
+  "@noValidChannelsRecovery": {
+    "description": "noValidChannelsRecovery: user-visible application text."
+  },
+  "playlistError": "Kesalahan daftar putar",
+  "@playlistError": {
+    "description": "playlistError: user-visible application text."
+  },
+  "playlistRecovery": "Tidak dapat memproses daftar putar. Coba lagi.",
+  "@playlistRecovery": {
+    "description": "playlistRecovery: user-visible application text."
+  },
+  "streamAccessRecovery": "Aliran ini tidak dapat diakses:\n• Saluran mungkin offline\n• Coba saluran lain",
+  "@streamAccessRecovery": {
+    "description": "streamAccessRecovery: user-visible application text."
+  },
+  "streamLoadTimeout": "Waktu pemuatan streaming habis",
+  "@streamLoadTimeout": {
+    "description": "streamLoadTimeout: user-visible application text."
+  },
+  "streamTimeoutRecovery": "Streaming memerlukan waktu terlalu lama untuk dimuat:\n• Periksa kecepatan internet Anda\n• Server streaming mungkin lambat\n• Coba lagi nanti",
+  "@streamTimeoutRecovery": {
+    "description": "streamTimeoutRecovery: user-visible application text."
+  },
+  "streamFormatRecovery": "Format streaming ini tidak dapat diputar di perangkat Anda:\n• Coba saluran lain\n• Codec mungkin tidak didukung",
+  "@streamFormatRecovery": {
+    "description": "streamFormatRecovery: user-visible application text."
+  },
+  "streamInitFailed": "Gagal menginisialisasi aliran",
+  "@streamInitFailed": {
+    "description": "streamInitFailed: user-visible application text."
+  },
+  "streamInitRecovery": "Tidak dapat memulai streaming:\n• Coba mulai ulang pemutaran\n• Pilih aliran yang berbeda",
+  "@streamInitRecovery": {
+    "description": "streamInitRecovery: user-visible application text."
+  },
+  "streamPlaybackError": "Kesalahan pemutaran streaming",
+  "@streamPlaybackError": {
+    "description": "streamPlaybackError: user-visible application text."
+  },
+  "streamPlaybackRecovery": "Tidak dapat memutar streaming. Coba saluran lain.",
+  "@streamPlaybackRecovery": {
+    "description": "streamPlaybackRecovery: user-visible application text."
+  },
+  "storageOperationFailed": "Operasi penyimpanan gagal",
+  "@storageOperationFailed": {
+    "description": "storageOperationFailed: user-visible application text."
+  },
+  "storageOperationRecovery": "Tidak dapat mengakses penyimpanan:\n• Periksa ruang penyimpanan yang tersedia\n• Verifikasi izin aplikasi\n• Coba bersihkan cache di pengaturan",
+  "@storageOperationRecovery": {
+    "description": "storageOperationRecovery: user-visible application text."
+  },
+  "logsReadFailed": "Kesalahan saat membaca log: {value}",
+  "@logsReadFailed": {
+    "description": "logsReadFailed: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "faqAddChannelsQuestion": "Bagaimana cara menambahkan saluran ke aplikasi?",
+  "@faqAddChannelsQuestion": {
+    "description": "faqAddChannelsQuestion: user-visible application text."
+  },
+  "faqAddChannelsAnswer": "Aplikasi ini secara otomatis memuat saluran dari sumber IPTV publik. Ketuk tombol \"Pindai\" untuk memeriksa saluran mana yang sedang berfungsi.",
+  "@faqAddChannelsAnswer": {
+    "description": "faqAddChannelsAnswer: user-visible application text."
+  },
+  "faqUnavailableQuestion": "Mengapa beberapa saluran tidak berfungsi?",
+  "@faqUnavailableQuestion": {
+    "description": "faqUnavailableQuestion: user-visible application text."
+  },
+  "faqUnavailableAnswer": "Streaming IPTV dapat offline karena berbagai alasan: pemeliharaan server, tautan kedaluwarsa, atau batasan geografis. Gunakan fitur Pindai untuk memeriksa ketersediaan streaming.",
+  "@faqUnavailableAnswer": {
+    "description": "faqUnavailableAnswer: user-visible application text."
+  },
+  "faqFavoritesQuestion": "Bagaimana cara menyimpan saluran favorit saya?",
+  "@faqFavoritesQuestion": {
+    "description": "faqFavoritesQuestion: user-visible application text."
+  },
+  "faqFavoritesAnswer": "Ketuk ikon hati di samping saluran mana pun untuk menambahkannya ke favorit Anda. Akses favorit dengan mengetuk ikon hati di bilah atas.",
+  "@faqFavoritesAnswer": {
+    "description": "faqFavoritesAnswer: user-visible application text."
+  },
+  "faqExternalQuestion": "Bisakah saya menggunakan pemutar eksternal?",
+  "@faqExternalQuestion": {
+    "description": "faqExternalQuestion: user-visible application text."
+  },
+  "faqExternalAnswer": "Ya! Buka Pengaturan dan aktifkan \"Gunakan Pemutar Eksternal\". Aplikasi ini mendukung VLC, MX Player, MPV, dan Just Player.",
+  "@faqExternalAnswer": {
+    "description": "faqExternalAnswer: user-visible application text."
+  },
+  "faqFilterQuestion": "Bagaimana cara memfilter saluran?",
+  "@faqFilterQuestion": {
+    "description": "faqFilterQuestion: user-visible application text."
+  },
+  "faqFilterAnswer": "Gunakan tiga filter tarik-turun di bagian atas: Jenis Media (TV/Radio), Kategori (Berita, Olahraga, dll.), dan Negara. Anda juga dapat menggunakan bilah pencarian.",
+  "@faqFilterAnswer": {
+    "description": "faqFilterAnswer: user-visible application text."
+  },
+  "faqPipQuestion": "Apakah aplikasi mendukung Gambar-dalam-Gambar (PiP)?",
+  "@faqPipQuestion": {
+    "description": "faqPipQuestion: user-visible application text."
+  },
+  "faqPipAnswer": "Ya, di perangkat Android 8.0+. Saat menonton saluran, tekan tombol beranda atau ketuk ikon PiP untuk mengaktifkan mode jendela mengambang.",
+  "@faqPipAnswer": {
+    "description": "faqPipAnswer: user-visible application text."
+  },
+  "faqNetworkQuestion": "Mengapa aplikasi meminta izin jaringan?",
+  "@faqNetworkQuestion": {
+    "description": "faqNetworkQuestion: user-visible application text."
+  },
+  "faqNetworkAnswer": "Akses jaringan diperlukan untuk mengambil daftar saluran dan streaming konten video. Tidak ada data pribadi yang dikumpulkan atau dikirimkan.",
+  "@faqNetworkAnswer": {
+    "description": "faqNetworkAnswer: user-visible application text."
+  },
+  "faqExportQuestion": "Bisakah saya mengekspor daftar saluran?",
+  "@faqExportQuestion": {
+    "description": "faqExportQuestion: user-visible application text."
+  },
+  "faqExportAnswer": "Ya, gunakan fungsi ekspor (menu tiga titik di layar beranda) untuk menyimpan daftar saluran sebagai file M3U untuk digunakan di aplikasi lain.",
+  "@faqExportAnswer": {
+    "description": "faqExportAnswer: user-visible application text."
+  },
+  "faqBufferingQuestion": "Video mengalami buffering terus-menerus. Apa yang bisa saya lakukan?",
+  "@faqBufferingQuestion": {
+    "description": "faqBufferingQuestion: user-visible application text."
+  },
+  "faqBufferingAnswer": "Buffering biasanya disebabkan oleh internet yang lambat atau server yang kelebihan beban. Coba:\n• Menghubungkan ke jaringan yang lebih cepat\n• Memilih saluran lain\n• Menggunakan pemutar eksternal dengan buffering lebih baik\n• Menurunkan kualitas video di pengaturan",
+  "@faqBufferingAnswer": {
+    "description": "faqBufferingAnswer: user-visible application text."
+  },
+  "faqReportQuestion": "Bagaimana cara melaporkan bug atau meminta fitur?",
+  "@faqReportQuestion": {
+    "description": "faqReportQuestion: user-visible application text."
+  },
+  "faqReportAnswer": "Gunakan opsi \"Hubungi Dukungan\" di bawah untuk mengirim email. Harap sertakan versi aplikasi, model perangkat, dan langkah-langkah untuk mereproduksi masalah tersebut.",
+  "@faqReportAnswer": {
+    "description": "faqReportAnswer: user-visible application text."
+  },
+  "troubleshootNetwork": "Periksa koneksi WiFi atau data seluler Anda. Aplikasi ini membutuhkan internet untuk memuat saluran dan mengalirkan konten.",
+  "@troubleshootNetwork": {
+    "description": "troubleshootNetwork: user-visible application text."
+  },
+  "troubleshootPlayback": "Try these steps:\n1. Periksa apakah saluran ditandai berfungsi (tanda centang hijau)\n2. Jalankan pemindaian untuk memverifikasi status streaming\n3. Coba mainkan di pemutar eksternal\n4. Restart the app",
+  "@troubleshootPlayback": {
+    "description": "troubleshootPlayback: user-visible application text."
+  },
+  "troubleshootQuality": "Hal ini tergantung pada kualitas aliran sumber. Beberapa saluran hanya disiarkan dalam SD. Periksa subtitle saluran untuk info resolusi.",
+  "@troubleshootQuality": {
+    "description": "troubleshootQuality: user-visible application text."
+  },
+  "troubleshootScan": "Memindai 5000+ saluran dapat memakan waktu 5-10 menit. Aplikasi ini memeriksa aliran dalam batch 5. Anda dapat membatalkan kapan saja dan bekerja dengan hasil parsial.",
+  "@troubleshootScan": {
+    "description": "troubleshootScan: user-visible application text."
+  },
+  "troubleshootCrashes": "Coba:\n1. Hapus cache aplikasi di pengaturan perangkat\n2. Perbarui ke versi terbaru\n3. Mulai ulang perangkat Anda\n4. Hubungi dukungan jika masalah terus berlanjut",
+  "@troubleshootCrashes": {
+    "description": "troubleshootCrashes: user-visible application text."
+  },
+  "legalDescription": "TV Viewer adalah aplikasi sumber terbuka gratis yang mengumpulkan aliran IPTV yang tersedia untuk umum. Aplikasi ini tidak menghosting atau menyediakan konten apa pun. Semua aliran bersumber dari repositori publik. Pengguna bertanggung jawab untuk memastikan kepatuhan terhadap hukum dan peraturan setempat.",
+  "@legalDescription": {
+    "description": "legalDescription: user-visible application text."
+  },
+  "physicalScreenSize": "{width}x{height} ({physicalWidth}x{physicalHeight} fisik)",
+  "@physicalScreenSize": {
+    "description": "physicalScreenSize: user-visible application text.",
+    "placeholders": {
+      "width": {
+        "type": "int",
+        "example": "2"
+      },
+      "height": {
+        "type": "int",
+        "example": "2"
+      },
+      "physicalWidth": {
+        "type": "int",
+        "example": "2"
+      },
+      "physicalHeight": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "streamTestSuccess": "✓ Stream dapat diakses\nStatus: {statusCode}\nWaktu respons: {milliseconds}ms\nContent-Type: {contentType}\nContent-Length: {contentLength}",
+  "@streamTestSuccess": {
+    "description": "streamTestSuccess: user-visible application text.",
+    "placeholders": {
+      "statusCode": {
+        "type": "int",
+        "example": "2"
+      },
+      "milliseconds": {
+        "type": "int",
+        "example": "2"
+      },
+      "contentType": {
+        "type": "String",
+        "example": "value"
+      },
+      "contentLength": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "streamTestFailed": "✗ Pengujian stream gagal\nGalat: {error}\n\nKemungkinan penyebab:\n• URL tidak valid\n• Stream sedang offline\n• Masalah koneksi jaringan\n• Firewall memblokir akses",
+  "@streamTestFailed": {
+    "description": "streamTestFailed: user-visible application text.",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "reportHeading": "=== Laporan Diagnostik Penonton TV ===",
+  "@reportHeading": {
+    "description": "reportHeading: user-visible application text."
+  },
+  "reportGenerated": "Dibuat: {value}",
+  "@reportGenerated": {
+    "description": "reportGenerated: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "reportDeviceHeading": "=== Informasi Perangkat ===",
+  "@reportDeviceHeading": {
+    "description": "reportDeviceHeading: user-visible application text."
+  },
+  "reportModel": "Model: {value}",
+  "@reportModel": {
+    "description": "reportModel: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "reportOs": "Sistem operasi: {value}",
+  "@reportOs": {
+    "description": "reportOs: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "reportScreen": "Layar: {value}",
+  "@reportScreen": {
+    "description": "reportScreen: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "reportAppVersion": "Versi Aplikasi: {value}",
+  "@reportAppVersion": {
+    "description": "reportAppVersion: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "reportNetworkHeading": "=== Informasi Jaringan ===",
+  "@reportNetworkHeading": {
+    "description": "reportNetworkHeading: user-visible application text."
+  },
+  "reportConnectionType": "Jenis Koneksi: {value}",
+  "@reportConnectionType": {
+    "description": "reportConnectionType: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "reportStatus": "Status: {value}",
+  "@reportStatus": {
+    "description": "reportStatus: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "reportStreamHeading": "=== Hasil Tes Aliran ===",
+  "@reportStreamHeading": {
+    "description": "reportStreamHeading: user-visible application text."
+  },
+  "reportUrl": "URL: {value}",
+  "@reportUrl": {
+    "description": "reportUrl: user-visible application text.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "reportEnd": "=== Akhir Laporan ===",
+  "@reportEnd": {
+    "description": "reportEnd: user-visible application text."
+  },
+  "feedbackIssueBody": "**Penilaian:** {stars} ({rating}/5)\n**Kategori:** {category}\n**Versi aplikasi:** v{version}\n\n## Masukan\n\n{feedback}\n\n---\n_Dikirim lewat fitur masukan TV Viewer ({time})_\n",
+  "@feedbackIssueBody": {
+    "description": "feedbackIssueBody: user-visible application text.",
+    "placeholders": {
+      "stars": {
+        "type": "String",
+        "example": "value"
+      },
+      "rating": {
+        "type": "int",
+        "example": "2"
+      },
+      "category": {
+        "type": "String",
+        "example": "value"
+      },
+      "version": {
+        "type": "String",
+        "example": "2.10.8"
+      },
+      "feedback": {
+        "type": "String",
+        "example": "value"
+      },
+      "time": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "channelIssueBody": "### Jenis masalah\n\nNama saluran atau kategori salah\n\n### Nama saluran\n\n{channelName}\n\n### Negara / Wilayah\n\n{country}\n\n### Detail tambahan\n\n**Bidang:** {field}\n**Nilai saat ini:** {currentValue}\n**Saran perbaikan:** {correction}\n\n_Dilaporkan dari aplikasi TV Viewer_",
+  "@channelIssueBody": {
+    "description": "channelIssueBody: user-visible application text.",
+    "placeholders": {
+      "channelName": {
+        "type": "String",
+        "example": "value"
+      },
+      "country": {
+        "type": "String",
+        "example": "value"
+      },
+      "field": {
+        "type": "String",
+        "example": "value"
+      },
+      "currentValue": {
+        "type": "String",
+        "example": "value"
+      },
+      "correction": {
+        "type": "String",
+        "example": "value"
+      }
+    }
+  },
+  "yes": "Ya",
+  "@yes": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "no": "TIDAK",
+  "@no": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "all": "Semua",
+  "@all": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "radio": "Radio",
+  "@radio": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "failed": "Gagal",
+  "@failed": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "unchecked": "Tidak dicentang",
+  "@unchecked": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "name": "Nama",
+  "@name": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "other": "Lainnya",
+  "@other": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryAdult": "Dewasa",
+  "@categoryAdult": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryEntertainment": "Hiburan",
+  "@categoryEntertainment": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryMusic": "Musik",
+  "@categoryMusic": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryReligious": "Keagamaan",
+  "@categoryReligious": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryKids": "Anak-anak",
+  "@categoryKids": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryDocumentary": "Dokumenter",
+  "@categoryDocumentary": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryLifestyle": "Gaya hidup",
+  "@categoryLifestyle": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryComedy": "Komedi",
+  "@categoryComedy": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryDrama": "Drama",
+  "@categoryDrama": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryHorror": "Kengerian",
+  "@categoryHorror": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryAnimation": "Animasi",
+  "@categoryAnimation": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryReality": "Realitas",
+  "@categoryReality": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryScience": "Sains",
+  "@categoryScience": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryGaming": "Permainan",
+  "@categoryGaming": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryEducation": "Pendidikan",
+  "@categoryEducation": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryWeather": "Cuaca",
+  "@categoryWeather": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "categoryGeneral": "Umum",
+  "@categoryGeneral": {
+    "description": "Display label only; never use as a stored or submitted value."
+  },
+  "fmstreamDirectoryEmpty": "Direktori FMStream kosong",
+  "@fmstreamDirectoryEmpty": {
+    "description": "FMStream directory error message."
+  },
+  "fmstreamDirectoryEmptyRecovery": "Direktori FMStream.org tidak menghasilkan konten apa pun:\n• Periksa koneksi internet Anda\n• Pastikan FMStream.org dapat diakses\n• Coba lagi nanti",
+  "@fmstreamDirectoryEmptyRecovery": {
+    "description": "FMStream directory error recovery instructions."
+  },
+  "fmstreamNoStations": "Tidak ada stasiun radio yang ditemukan",
+  "@fmstreamNoStations": {
+    "description": "FMStream directory error message."
+  },
+  "fmstreamNoStationsRecovery": "Tidak dapat menemukan stasiun radio apa pun di direktori FMStream:\n• Format direktori mungkin telah berubah\n• Coba segarkan daftar saluran\n• Hubungi dukungan jika masalah terus berlanjut",
+  "@fmstreamNoStationsRecovery": {
+    "description": "FMStream directory error recovery instructions."
+  },
+  "fmstreamParseFailed": "Gagal mengurai direktori FMStream",
+  "@fmstreamParseFailed": {
+    "description": "FMStream directory error message."
+  },
+  "fmstreamParseRecovery": "Tidak dapat mengurai direktori FMStream.org:\n• Format situs mungkin telah berubah\n• Periksa pembaruan aplikasi\n• Coba lagi nanti",
+  "@fmstreamParseRecovery": {
+    "description": "FMStream directory error recovery instructions."
+  },
+  "fmstreamUnknownError": "Kesalahan FMStream tidak diketahui",
+  "@fmstreamUnknownError": {
+    "description": "FMStream directory error message."
+  },
+  "fmstreamUnknownErrorRecovery": "Terjadi kesalahan yang tidak diketahui dengan FMStream:\n• Coba lagi nanti\n• Hubungi dukungan jika masalah terus berlanjut",
+  "@fmstreamUnknownErrorRecovery": {
+    "description": "FMStream directory error recovery instructions."
+  }
+}

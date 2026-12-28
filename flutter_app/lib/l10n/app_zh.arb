@@ -1276,7 +1276,7 @@
   "@statisticsLoadFailed": {
     "description": "statisticsLoadFailed: user-visible application text."
   },
-  "statisticsWebFallback": "社区统计可在网页版查看。\n\n请访问 tvviewer.app 查看完整统计。",
+  "statisticsWebFallback": "社区统计可在网页版查看。\n\n请访问 maden77.github.io/mat_tv 查看完整统计。",
   "@statisticsWebFallback": {
     "description": "statisticsWebFallback: user-visible application text."
   },
@@ -1284,7 +1284,7 @@
   "@unknownChannel": {
     "description": "unknownChannel: user-visible application text."
   },
-  "statisticsWebsiteFailed": "无法打开 tvviewer.app",
+  "statisticsWebsiteFailed": "无法打开 maden77.github.io/mat_tv",
   "@statisticsWebsiteFailed": {
     "description": "statisticsWebsiteFailed: user-visible application text."
   },
@@ -1312,7 +1312,7 @@
   "@topChannelsCountryTitle": {
     "description": "topChannelsCountryTitle: user-visible application text."
   },
-  "statisticsAccessHint": "社区统计需要匿名访问物化视图的权限。若尚未开放，请使用 tvviewer.app。",
+  "statisticsAccessHint": "社区统计需要匿名访问物化视图的权限。若尚未开放，请使用 maden77.github.io/mat_tv。",
   "@statisticsAccessHint": {
     "description": "statisticsAccessHint: user-visible application text."
   },
@@ -1320,7 +1320,7 @@
   "@statisticsConnectionHint": {
     "description": "statisticsConnectionHint: user-visible application text."
   },
-  "openStatisticsWebsite": "打开 tvviewer.app",
+  "openStatisticsWebsite": "打开 maden77.github.io/mat_tv",
   "@openStatisticsWebsite": {
     "description": "openStatisticsWebsite: user-visible application text."
   },

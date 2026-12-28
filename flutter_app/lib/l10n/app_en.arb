@@ -1276,7 +1276,7 @@
   "@statisticsLoadFailed": {
     "description": "statisticsLoadFailed: user-visible application text."
   },
-  "statisticsWebFallback": "Community statistics are available in the web client.\n\nVisit tvviewer.app for full community statistics.",
+  "statisticsWebFallback": "Community statistics are available in the web client.\n\nVisit maden77.github.io/mat_tv for full community statistics.",
   "@statisticsWebFallback": {
     "description": "statisticsWebFallback: user-visible application text."
   },
@@ -1284,7 +1284,7 @@
   "@unknownChannel": {
     "description": "unknownChannel: user-visible application text."
   },
-  "statisticsWebsiteFailed": "Could not open tvviewer.app",
+  "statisticsWebsiteFailed": "Could not open maden77.github.io/mat_tv",
   "@statisticsWebsiteFailed": {
     "description": "statisticsWebsiteFailed: user-visible application text."
   },
@@ -1312,7 +1312,7 @@
   "@topChannelsCountryTitle": {
     "description": "topChannelsCountryTitle: user-visible application text."
   },
-  "statisticsAccessHint": "Community stats require anon access to the materialized views. If access is not granted yet, use tvviewer.app.",
+  "statisticsAccessHint": "Community stats require anon access to the materialized views. If access is not granted yet, use maden77.github.io/mat_tv.",
   "@statisticsAccessHint": {
     "description": "statisticsAccessHint: user-visible application text."
   },
@@ -1320,7 +1320,7 @@
   "@statisticsConnectionHint": {
     "description": "statisticsConnectionHint: user-visible application text."
   },
-  "openStatisticsWebsite": "Open tvviewer.app",
+  "openStatisticsWebsite": "Open maden77.github.io/mat_tv",
   "@openStatisticsWebsite": {
     "description": "openStatisticsWebsite: user-visible application text."
   },

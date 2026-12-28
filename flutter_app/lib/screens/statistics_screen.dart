@@ -32,7 +32,7 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
       Uri.parse('$_supabaseUrl/rest/v1/mv_daily_active_users?order=day.desc&limit=30');
   static Uri get _topChannelsUri =>
       Uri.parse('$_supabaseUrl/rest/v1/mv_top_channels?order=play_count.desc&limit=15');
-  static final Uri _communityStatsUri = Uri.parse('https://tvviewer.app');
+  static final Uri _communityStatsUri = Uri.parse('https://maden77.github.io/mat_tv/');
 
   bool _loading = true;
   LocalizedMessage? _errorText;

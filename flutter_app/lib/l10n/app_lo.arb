@@ -1276,7 +1276,7 @@
   "@statisticsLoadFailed": {
     "description": "statisticsLoadFailed: user-visible application text."
   },
-  "statisticsWebFallback": "ສະຖິຕິຊຸມຊົນມີຢູ່ໃນເວັບ.\n\nເຂົ້າ tvviewer.app ເພື່ອເບິ່ງສະຖິຕິທັງໝົດ.",
+  "statisticsWebFallback": "ສະຖິຕິຊຸມຊົນມີຢູ່ໃນເວັບ.\n\nເຂົ້າ maden77.github.io/mat_tv ເພື່ອເບິ່ງສະຖິຕິທັງໝົດ.",
   "@statisticsWebFallback": {
     "description": "statisticsWebFallback: user-visible application text."
   },
@@ -1284,7 +1284,7 @@
   "@unknownChannel": {
     "description": "unknownChannel: user-visible application text."
   },
-  "statisticsWebsiteFailed": "ເປີດ tvviewer.app ບໍ່ສຳເລັດ",
+  "statisticsWebsiteFailed": "ເປີດ maden77.github.io/mat_tv ບໍ່ສຳເລັດ",
   "@statisticsWebsiteFailed": {
     "description": "statisticsWebsiteFailed: user-visible application text."
   },
@@ -1312,7 +1312,7 @@
   "@topChannelsCountryTitle": {
     "description": "topChannelsCountryTitle: user-visible application text."
   },
-  "statisticsAccessHint": "ສະຖິຕິຊຸມຊົນຕ້ອງການສິດເຂົ້າເຖິງມຸມມອງຂໍ້ມູນແບບບໍ່ລະບຸຕົວຕົນ. ຖ້າຍັງບໍ່ມີສິດ ໃຫ້ໃຊ້ tvviewer.app.",
+  "statisticsAccessHint": "ສະຖິຕິຊຸມຊົນຕ້ອງການສິດເຂົ້າເຖິງມຸມມອງຂໍ້ມູນແບບບໍ່ລະບຸຕົວຕົນ. ຖ້າຍັງບໍ່ມີສິດ ໃຫ້ໃຊ້ maden77.github.io/mat_tv.",
   "@statisticsAccessHint": {
     "description": "statisticsAccessHint: user-visible application text."
   },
@@ -1320,7 +1320,7 @@
   "@statisticsConnectionHint": {
     "description": "statisticsConnectionHint: user-visible application text."
   },
-  "openStatisticsWebsite": "ເປີດ tvviewer.app",
+  "openStatisticsWebsite": "ເປີດ maden77.github.io/mat_tv",
   "@openStatisticsWebsite": {
     "description": "openStatisticsWebsite: user-visible application text."
   },

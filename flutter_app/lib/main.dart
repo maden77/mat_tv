@@ -34,7 +34,7 @@ void main() async {
   // Initialize background audio service (foreground notification for playback)
   try {
     await initAudioService(
-      localizationsForLocale(WidgetsBinding.instance.platformDispatcher.locale),
+      localizationsForLocale(const Locale('id')),
     );
     logger.info('Background audio service initialized');
   } catch (e) {
@@ -264,6 +264,7 @@ class TVViewerApp extends StatelessWidget {
         },
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
+        locale: const Locale('id'),
         debugShowCheckedModeBanner: false,
         theme: _buildLightTheme(),
         darkTheme: _buildDarkTheme(),
