@@ -172,7 +172,7 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
     return Positioned(
       left: 12,
       right: 12,
-      bottom: 96,
+      bottom: _showControls ? 140 : 20,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         decoration: BoxDecoration(
@@ -231,7 +231,7 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
                 ),
               ),
             ],
-            if (service.isActive) ...[
+            if (_showControls && service.isActive) ...[
               const SizedBox(height: 8),
               Row(
                 children: [
