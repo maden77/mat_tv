@@ -82,7 +82,9 @@ class FlutterWhisperPlugin : FlutterPlugin, MethodCallHandler {
         } catch (e: UnsatisfiedLinkError) {
             Log.e("FlutterWhisper", "Native whisper library missing", e)
             result.error("NATIVE_NOT_BUILT", "whisper.cpp native library not bundled yet", null)
-        } catch (e: Exception) {
+        } catch (e: Throwable) {
+            // UnsatisfiedLinkError/NoClassDefFoundError are Errors, not Exceptions;
+            // let the Dart layer show a graceful error instead of crashing the app.
             Log.e("FlutterWhisper", "Initialize failed", e)
             result.error("INITIALIZATION_FAILED", e.message, null)
         }
@@ -119,7 +121,9 @@ class FlutterWhisperPlugin : FlutterPlugin, MethodCallHandler {
                 mainHandler.post { result.success(resultMap) }
             } catch (e: CancellationException) {
                 mainHandler.post { result.error("TRANSCRIPTION_CANCELLED", "cancelled", null) }
-            } catch (e: Exception) {
+            } catch (e: Throwable) {
+                // UnsatisfiedLinkError/SEGV-adjacent native failures must be reported
+                // to Dart; an uncaught Throwable on this executor kills the process.
                 Log.e("FlutterWhisper", "Transcription failed", e)
                 mainHandler.post { result.error("TRANSCRIPTION_FAILED", e.message, null) }
             }

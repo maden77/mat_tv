@@ -5,6 +5,16 @@ import 'package:flutter/services.dart';
 import 'package:flutter_whisper/flutter_whisper.dart';
 import 'package:google_mlkit_translation/google_mlkit_translation.dart';
 
+/// Thrown when ML Kit language models cannot be downloaded/ready, so the
+/// pipeline reports a user-visible error instead of crashing the player.
+class VoiceModelDownloadException implements Exception {
+  final String message;
+  VoiceModelDownloadException(this.message);
+
+  @override
+  String toString() => message;
+}
+
 /// Lifecycle/status for the optional internal-audio translation pipeline.
 enum VoiceTranslationStatus {
   idle,
@@ -102,11 +112,40 @@ class VoiceTranslationService extends ChangeNotifier {
     notifyListeners();
   }
 
+  @override
+  void dispose() {
+    try {
+      stop();
+      _translator?.close();
+    } catch (_) {
+      // Best-effort teardown; never let dispose() crash the player route.
+    }
+    _translator = null;
+    try {
+      _whisper.dispose();
+    } catch (_) {}
+    super.dispose();
+  }
+
   Future<void> _ensureModels() async {
     _setStatus(VoiceTranslationStatus.preparingModels, 'Mengunduh model bahasa Inggris–Indonesia...');
-    await _modelManager.downloadModel(TranslateLanguage.english.bcpCode, isWifiRequired: false);
-    await _modelManager.downloadModel(TranslateLanguage.indonesian.bcpCode, isWifiRequired: false);
-    _translator?.close();
+    final enDownloaded = await _modelManager.downloadModel(
+      TranslateLanguage.english.bcpCode,
+      isWifiRequired: false,
+    );
+    final idDownloaded = await _modelManager.downloadModel(
+      TranslateLanguage.indonesian.bcpCode,
+      isWifiRequired: false,
+    );
+    if (!enDownloaded || !idDownloaded) {
+      throw VoiceModelDownloadException(
+        'Model terjemahan ML Kit tidak siap (en=$enDownloaded, id=$idDownloaded). '
+        'Periksa koneksi internet dan layanan Google Play perangkat.',
+      );
+    }
+    try {
+      _translator?.close();
+    } catch (_) {}
     _translator = OnDeviceTranslator(
       sourceLanguage: TranslateLanguage.english,
       targetLanguage: TranslateLanguage.indonesian,
@@ -194,14 +233,5 @@ class VoiceTranslationService extends ChangeNotifier {
     _status = status;
     _statusMessage = message;
     notifyListeners();
-  }
-
-  @override
-  void dispose() {
-    stop();
-    _translator?.close();
-    _translator = null;
-    _whisper.dispose();
-    super.dispose();
   }
 }

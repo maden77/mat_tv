@@ -164,8 +164,18 @@ class MainActivity : FlutterActivity() {
                 putExtra(TranslationCaptureService.EXTRA_RESULT_CODE, resultCode)
                 putExtra(TranslationCaptureService.EXTRA_DATA, data)
             }
-            ContextCompat.startForegroundService(this, serviceIntent)
-            pendingTranslationResult?.success(true)
+            try {
+                ContextCompat.startForegroundService(this, serviceIntent)
+                pendingTranslationResult?.success(true)
+            } catch (e: Throwable) {
+                // e.g. SecurityException when the mediaProjection foreground
+                // service type is unavailable on this ROM/Android version.
+                pendingTranslationResult?.error(
+                    "PROJECTION_START_FAILED",
+                    "Layanan capture audio tidak dapat dimulai: ${e.message}",
+                    null
+                )
+            }
         } else {
             pendingTranslationResult?.error(
                 "PROJECTION_DENIED",

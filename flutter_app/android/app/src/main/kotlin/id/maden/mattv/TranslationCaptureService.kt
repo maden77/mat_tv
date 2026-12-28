@@ -76,16 +76,25 @@ class TranslationCaptureService : Service() {
 
     @Suppress("DEPRECATION")
     private fun startProjection(resultCode: Int, data: Intent) {
-        val manager = getSystemService(MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
-        projection = manager.getMediaProjection(resultCode, data)
-        projection?.registerCallback(object : MediaProjection.Callback() {
-            override fun onStop() {
-                stopCapture()
-                stopSelf()
-            }
-        }, Handler(Looper.getMainLooper()))
+        try {
+            val manager = getSystemService(MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
+            projection = manager.getMediaProjection(resultCode, data)
+            projection?.registerCallback(object : MediaProjection.Callback() {
+                override fun onStop() {
+                    stopCapture()
+                    stopSelf()
+                }
+            }, Handler(Looper.getMainLooper()))
 
-        startAudioCapture()
+            startAudioCapture()
+        } catch (e: Throwable) {
+            // SecurityException on Android 14+ (missing foreground type),
+            // IllegalStateException on restricted ROMs — report and stop cleanly
+            // instead of crashing the host process.
+            methodChannel?.invokeMethod("captureError", e.message ?: "Gagal memulai MediaProjection.")
+            stopCapture()
+            stopSelf()
+        }
     }
 
     private fun startAudioCapture() {
@@ -119,11 +128,20 @@ class TranslationCaptureService : Service() {
             .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
             .build()
 
-        audioRecord = AudioRecord.Builder()
-            .setAudioFormat(audioFormat)
-            .setBufferSizeInBytes(minBuffer * 4)
-            .setAudioPlaybackCaptureConfig(captureConfig)
-            .build()
+        try {
+            audioRecord = AudioRecord.Builder()
+                .setAudioFormat(audioFormat)
+                .setBufferSizeInBytes(minBuffer * 4)
+                .setAudioPlaybackCaptureConfig(captureConfig)
+                .build()
+        } catch (e: Throwable) {
+            methodChannel?.invokeMethod(
+                "captureError",
+                "AudioRecord tidak didukung di perangkat ini: ${e.message}",
+            )
+            stopSelf()
+            return
+        }
 
         capturing = true
         captureThread = Thread({
@@ -137,7 +155,7 @@ class TranslationCaptureService : Service() {
                         methodChannel?.invokeMethod("pcmChunk", chunk.copyOf(read))
                     }
                 }
-            } catch (e: Exception) {
+            } catch (e: Throwable) {
                 methodChannel?.invokeMethod("captureError", e.message ?: "Gagal membuka AudioRecord.")
                 stopSelf()
             }
@@ -152,9 +170,15 @@ class TranslationCaptureService : Service() {
             audioRecord?.stop()
         } catch (_: Exception) {
         }
-        audioRecord?.release()
+        try {
+            audioRecord?.release()
+        } catch (_: Exception) {
+        }
         audioRecord = null
-        projection?.stop()
+        try {
+            projection?.stop()
+        } catch (_: Exception) {
+        }
         projection = null
     }
 
