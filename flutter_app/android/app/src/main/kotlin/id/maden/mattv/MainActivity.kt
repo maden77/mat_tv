@@ -165,22 +165,26 @@ class MainActivity : FlutterActivity() {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode != REQUEST_RECORD_AUDIO) return
 
+        val pending = pendingTranslationResult
+        val useMic = pendingUseMic
+        pendingTranslationResult = null
+        pendingUseMic = false
+
         if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-            val pending = pendingTranslationResult
-            if (pendingUseMic && pending != null) {
-                startMicService(pending)
-            } else if (pending != null) {
-                launchProjectionConsent(pending)
+            if (pending != null) {
+                if (useMic) {
+                    startMicService(pending)
+                } else {
+                    launchProjectionConsent(pending)
+                }
             }
         } else {
-            pendingTranslationResult?.error(
+            pending?.error(
                 "RECORD_AUDIO_DENIED",
                 "Izin mikrofon tidak diberikan; terjemahan suara tidak dapat dimulai.",
                 null
             )
         }
-        pendingTranslationResult = null
-        pendingUseMic = false
     }
 
     @Deprecated("Required for MediaProjection consent result")
@@ -199,8 +203,6 @@ class MainActivity : FlutterActivity() {
                 ContextCompat.startForegroundService(this, serviceIntent)
                 pendingTranslationResult?.success(true)
             } catch (e: Throwable) {
-                // e.g. SecurityException when the mediaProjection foreground
-                // service type is unavailable on this ROM/Android version.
                 pendingTranslationResult?.error(
                     "PROJECTION_START_FAILED",
                     "Layanan capture audio tidak dapat dimulai: ${e.message}",
