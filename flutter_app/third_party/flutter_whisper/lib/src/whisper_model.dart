@@ -21,7 +21,7 @@ enum WhisperModel {
   int get fileSizeBytes => switch (this) {
         WhisperModel.tiny => 77691713,
         WhisperModel.base => 149544538,
-        WhisperModel.small => 483789920,
+        WhisperModel.small => 487601967,
         WhisperModel.medium => 1537379430,
         WhisperModel.large => 3093265266,
       };
@@ -30,7 +30,7 @@ enum WhisperModel {
   String get fileSizeHuman => switch (this) {
         WhisperModel.tiny => '74 MB',
         WhisperModel.base => '143 MB',
-        WhisperModel.small => '461 MB',
+        WhisperModel.small => '465 MB',
         WhisperModel.medium => '1.4 GB',
         WhisperModel.large => '2.9 GB',
       };
@@ -83,11 +83,17 @@ enum WhisperModel {
   /// URL utama (HuggingFace resmi).
   String get downloadUrl => downloadUrls.first;
 
-  /// Daftar URL unduhan: sumber resmi HuggingFace lebih dulu, lalu mirror
-  /// yang tetap terjangkau ketika DNS `huggingface.co` gagal di jaringan
-  /// lokal (error `Failed host lookup` / errno 7 pada perangkat seluler).
+  /// Daftar URL unduhan berurutan:
+  /// 1. HuggingFace resmi (kecepatan terbaik saat DNS normal).
+  /// 2. Aset GitHub Releases repo ini — dipakai saat DNS `huggingface.co`
+  ///    gagal di jaringan HP (error `Failed host lookup` / errno 7);
+  ///    `github.com` umumnya tetap terjangkau.
+  /// 3. Mirror hf-mirror.com sebagai cadangan tambahan.
+  /// Downloader rotasi ke URL berikutnya tiap kegagalan dan melanjutkan
+  /// file `.part` (resume), jadi tidak mengulang unduhan dari nol.
   List<String> get downloadUrls => [
         'https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-$name.bin',
+        'https://github.com/maden77/mat_tv/releases/download/model-ggml-small/ggml-$name.bin',
         'https://hf-mirror.com/ggerganov/whisper.cpp/resolve/main/ggml-$name.bin',
       ];
 }

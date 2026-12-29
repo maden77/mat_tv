@@ -154,19 +154,6 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
     }
   }
 
-  String _voiceDiagnosticLine() {
-    final s = _voiceTranslationService;
-    final mode = s.useMic ? 'mikrofon' : 'internal';
-    final kb = (s.pcmBytes / 1024).toStringAsFixed(0);
-    final whisper = s.whisperReady ? 'siap' : 'unduh';
-    final ml = s.mlReady ? 'siap' : 'unduh';
-    final tl = s.translatorReady ? 'siap' : 'unduh';
-    final lang = s.detectedLanguageCode?.isNotEmpty == true
-        ? s.detectedLanguageCode!
-        : '?';
-    return '$mode • PCM $kb KB • lang=$lang • Whisper $whisper • MLKit $ml • TL $tl';
-  }
-
   Widget _buildVoiceTranslationOverlay() {
     final service = _voiceTranslationService;
     // Tampilkan overlay sejak persiapan model (progress unduhan terlihat),
@@ -255,40 +242,6 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
               Text(
                 context.l10n.voiceTranslationPending,
                 style: const TextStyle(color: Colors.orangeAccent, fontSize: 11),
-              ),
-            ],
-            if (_showControls && service.isActive) ...[
-              const SizedBox(height: 8),
-              Row(
-                children: [
-                  Switch(
-                    value: service.useMic,
-                    onChanged: (value) =>
-                        _voiceTranslationService.setUseMic(value),
-                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      context.l10n.voiceMicMode,
-                      style: const TextStyle(color: Colors.white70, fontSize: 12),
-                    ),
-                  ),
-                ],
-              ),
-            ],
-            if (service.isActive && !service.useMic && service.pcmBytes == 0) ...[
-              const SizedBox(height: 4),
-              Text(
-                context.l10n.voiceNoInternalAudio,
-                style: const TextStyle(color: Colors.orangeAccent, fontSize: 11),
-              ),
-            ],
-            if (service.isActive) ...[
-              const SizedBox(height: 4),
-              Text(
-                _voiceDiagnosticLine(),
-                style: const TextStyle(color: Colors.white38, fontSize: 10),
               ),
             ],
             if (error != null && error.isNotEmpty) ...[

@@ -179,20 +179,11 @@ class VoiceTranslationService extends ChangeNotifier {
     await start(useMic: value);
   }
 
-  /// Most ROMs block internal playback capture of this app; after ~9 seconds
-  /// of zero PCM in internal mode, switch once to the microphone fallback.
+  /// Subtitle-only mode: hanya capture audio internal siaran untuk ditulis
+  /// sebagai teks subtitle Bahasa Indonesia. Tidak ada perekam mikrofon dan
+  /// tidak ada keluaran suara terjemahan; mode ini sengaja dimatikan.
   void _watchSilence() {
-    if (!_active || _useMic || _autoFellBack) return;
-    if (_pcmBytes == 0) {
-      _silentTicks++;
-      if (_silentTicks >= 3) {
-        _autoFellBack = true;
-        notifyListeners();
-        unawaited(setUseMic(true));
-      }
-    } else {
-      _silentTicks = 0;
-    }
+    // intentionally empty — microphone fallback dihapus sesuai permintaan.
   }
 
   @override
