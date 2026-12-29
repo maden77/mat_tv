@@ -2517,5 +2517,13 @@
   "voiceTranslatePermissionDenied": "Audio permission was denied. Enable microphone/audio access in system settings, then retry.",
   "@voiceTranslatePermissionDenied": {
     "description": "On-device voice translation UI label."
+  },
+  "voiceMicMode": "Microphone fallback (hears phone speaker)",
+  "@voiceMicMode": {
+    "description": "Toggle for microphone-based subtitle capture when internal audio capture is blocked."
+  },
+  "voiceNoInternalAudio": "Internal audio was not captured on this ROM. Turn on microphone fallback to get subtitles.",
+  "@voiceNoInternalAudio": {
+    "description": "Hint shown when no internal PCM arrives during internal capture mode."
   }
 }

@@ -44,6 +44,22 @@
 -keep class com.ryanheise.wakelock_plus.** { *; }
 -keep class androidx.core.app.NotificationCompat { *; }
 
+# Google ML Kit On-Device Translation (+ its required Firebase component runtime
+# and datatransport backend). Reflection/native lookup must not be stripped in
+# minified release builds; stripping these classes crashes the translation path.
+-keep class com.google.mlkit.** { *; }
+-keep interface com.google.mlkit.** { *; }
+-keep class com.google.firebase.components.** { *; }
+-keep class com.google.firebase.encoders.** { *; }
+-keep class com.google.android.datatransport.** { *; }
+-dontwarn com.google.mlkit.**
+-dontwarn com.google.firebase.components.**
+-dontwarn com.google.firebase.encoders.**
+-dontwarn com.google.android.datatransport.**
+
+# flutter_whisper JNI bridge: native methods reference the Kotlin model classes.
+-keep class io.github.govindtank.flutter_whisper.** { *; }
+
 # Floating (PiP)
 -keep class floating.** { *; }
 -keep class io.flutter.plugins.floating.** { *; }

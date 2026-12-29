@@ -1,5 +1,7 @@
-name: Build development APKs (arm64 + x86_64)
+name: Build universal debug APK
 
+# Satu APK universal yang memuat ABI arm64-v8a/armeabi-v7a/x86_64,
+# sehingga cukup satu file untuk HP maupun emulator.
 # Debug variants use a separate application ID and are never release assets.
 
 on:
@@ -10,7 +12,7 @@ permissions:
 
 jobs:
   build:
-    name: Build arm64 + x86_64 APKs
+    name: Build universal debug APK
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -26,30 +28,32 @@ jobs:
       - name: Setup Flutter
         uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2
         with:
-          flutter-version: "3.44.4"
+          flutter-version: "3.44.5"
           channel: stable
 
       - name: Install dependencies
         run: cd flutter_app && flutter pub get
 
-      - name: Build development APKs (arm64-v8a + x86_64)
+      - name: Build universal debug APK
         run: >-
           cd flutter_app &&
-          flutter build apk --debug --split-per-abi
-          --target-platform android-arm64,android-x64
+          flutter build apk --debug
           --no-tree-shake-icons
 
-      - name: Rename APKs
+      - name: Rename APK
         run: |
           mkdir -p dist
-          cp flutter_app/build/app/outputs/flutter-apk/app-arm64-v8a-debug.apk \
-             dist/mattv-debug-arm64-v8a.apk
-          cp flutter_app/build/app/outputs/flutter-apk/app-x86_64-debug.apk \
-             dist/mattv-debug-x86_64.apk
+          cp flutter_app/build/app/outputs/flutter-apk/app-debug.apk \
+             dist/mattv-debug-universal.apk
           ls -lh dist
 
+      - name: Verify native whisper libraries inside APK
+        run: |
+          echo "=== File .so di dalam APK ==="
+          unzip -l dist/mattv-debug-universal.apk | grep -E "whisper|ggml" || echo "TIDAK ADA libwhisper/libggml di dalam APK!"
+
       - name: Upload artifacts
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7.0.1
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7.0.2
         with:
-          name: mattv-development-apks
+          name: mattv-debug-universal-apk
           path: dist/*.apk

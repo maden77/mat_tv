@@ -9,6 +9,7 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE"/>
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
 
     
@@ -55,10 +56,11 @@
             </intent-filter>
         </service>
 
-        <!-- Internal audio capture used only by the optional on-device translation tool. -->
+        <!-- Audio capture used only by the optional on-device translation tool:
+             mediaProjection = internal playback; microphone = speaker fallback. -->
         <service
             android:name=".TranslationCaptureService"
-            android:foregroundServiceType="mediaProjection"
+            android:foregroundServiceType="mediaProjection|microphone"
             android:exported="false" />
         
         <activity

@@ -154,6 +154,15 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
     }
   }
 
+  String _voiceDiagnosticLine() {
+    final s = _voiceTranslationService;
+    final mode = s.useMic ? 'mikrofon' : 'internal';
+    final kb = (s.pcmBytes / 1024).toStringAsFixed(0);
+    final whisper = s.whisperReady ? 'siap' : 'unduh';
+    final ml = s.mlReady ? 'siap' : 'unduh';
+    return '$mode • PCM $kb KB • Whisper $whisper • MLKit $ml';
+  }
+
   Widget _buildVoiceTranslationOverlay() {
     final service = _voiceTranslationService;
     final show = service.isActive || service.status == VoiceTranslationStatus.error;
@@ -163,7 +172,7 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
     return Positioned(
       left: 12,
       right: 12,
-      bottom: 96,
+      bottom: _showControls ? 140 : 20,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         decoration: BoxDecoration(
@@ -208,23 +217,53 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
                   ),
               ],
             ),
-            if (service.originalText.isNotEmpty) ...[
-              const SizedBox(height: 8),
-              Text(
-                '${context.l10n.voiceTranslateOriginal}: ${service.originalText}',
-                style: const TextStyle(color: Colors.white70, fontSize: 12),
-              ),
-            ],
+            // UI menampilkan subtitle Bahasa Indonesia saja; teks asli
+            // tetap dipakai internal sebagai sumber terjemahan.
             if (service.translatedText.isNotEmpty) ...[
               const SizedBox(height: 6),
               Text(
-                '${context.l10n.voiceTranslateIndonesian}: ${service.translatedText}',
+                service.translatedText,
                 style: const TextStyle(
                   color: Colors.white,
                   fontSize: 15,
                   fontWeight: FontWeight.w600,
                   height: 1.35,
                 ),
+              ),
+            ],
+            if (_showControls && service.isActive) ...[
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  Switch(
+                    value: service.useMic,
+                    onChanged: (value) =>
+                        _voiceTranslationService.setUseMic(value),
+                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      context.l10n.voiceMicMode,
+                      style: const TextStyle(color: Colors.white70, fontSize: 12),
+                    ),
+                  ),
+                ],
+              ),
+              if (!service.useMic && service.pcmBytes == 0) ...[
+                const SizedBox(height: 4),
+                Text(
+                  context.l10n.voiceNoInternalAudio,
+                  style: const TextStyle(
+                    color: Colors.orangeAccent,
+                    fontSize: 11,
+                  ),
+                ),
+              ],
+              const SizedBox(height: 4),
+              Text(
+                _voiceDiagnosticLine(),
+                style: const TextStyle(color: Colors.white38, fontSize: 10),
               ),
             ],
             if (error != null && error.isNotEmpty) ...[

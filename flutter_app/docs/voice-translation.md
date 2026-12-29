@@ -51,3 +51,13 @@ flutter build apk --debug --target-platform android-arm64 --no-tree-shake-icons
 ```
 
 Pada VM RAM terbatas, Gradle mungkin perlu `org.gradle.jvmargs` yang lebih kecil dan satu worker; pengaturan itu tidak disimpan sebagai komit jika hanya tuning lingkungan lokal.
+
+## Cakupan: teks/subtitle, bukan dubbing suara
+
+Fitur ini **tidak mengubah audio siaran**. Outputnya adalah transkripsi asli + subtitle Bahasa Indonesia di overlay pemutar; stream audio tetap berbahasa asing.
+
+### Mode mikrofon (fallback)
+
+Android `AudioPlaybackCapture` umumnya tidak dapat merekam audio milik aplikasi itu sendiri, sehingga pada sebagian ROM aliran internal bisa kosong (PCM 0 byte) dan subtitle tidak pernah muncul. Toggle **Mode mikrofon** di overlay mengalihkan `AudioRecord` ke `MediaRecorder.AudioSource.MIC`: mikrofon mendengar suara speaker HP, lebih berisik, tetapi jalurnya berfungsi di ROM yang memblokir capture internal. Model Whisper dan ML Kit yang sudah diunduh tetap dipakai; hanya sumber PCM yang berhenti/ulang.
+
+Indikator yang dipakai: jika mode internal aktif dan `pcmBytes == 0`, overlay menampilkan saran mengaktifkan mode mikrofon. Ambang transkripsi diturunkan ke sekitar 1 detik PCM (32 000 byte) agar segmen pendek segera diterjemahkan; VAD dan `suppressBlank` membuang segmen hening.

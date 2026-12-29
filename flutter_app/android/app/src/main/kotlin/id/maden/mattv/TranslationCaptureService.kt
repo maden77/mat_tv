@@ -8,6 +8,7 @@ import android.media.AudioAttributes
 import android.media.AudioFormat
 import android.media.AudioPlaybackCaptureConfiguration
 import android.media.AudioRecord
+import android.media.MediaRecorder
 import android.media.projection.MediaProjection
 import android.media.projection.MediaProjectionManager
 import android.os.Build
@@ -20,19 +21,25 @@ import io.flutter.plugin.common.MethodChannel
 
 /**
  * Captures media playback as 16 kHz mono PCM for the on-device Whisper pipeline.
- *
- * Android's AudioPlaybackCapture API targets another playback app in the same
- * user profile. If the current player's capture policy prevents access, the
- * service emits `captureError` and stops; the Dart layer keeps this limitation
- * visible instead of pretending a microphone was used.
  */
 class TranslationCaptureService : Service() {
+    private val mainHandler = Handler(Looper.getMainLooper())
     private var projection: MediaProjection? = null
     private var audioRecord: AudioRecord? = null
     private var captureThread: Thread? = null
     @Volatile private var capturing = false
 
     override fun onBind(intent: Intent?): IBinder? = null
+
+    private fun invokeOnMain(method: String, arguments: Any?) {
+        mainHandler.post {
+            try {
+                methodChannel?.invokeMethod(method, arguments)
+            } catch (_: Throwable) {
+                // Ignore if engine was detached during teardown
+            }
+        }
+    }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (intent?.action == ACTION_STOP) {
@@ -41,19 +48,28 @@ class TranslationCaptureService : Service() {
             return START_NOT_STICKY
         }
 
+        val useMic = intent?.getBooleanExtra(EXTRA_USE_MIC, false) ?: false
+
+        if (useMic) {
+            startForegroundCapture(useMic = true)
+            startAudioCapture(useMic = true)
+            return START_NOT_STICKY
+        }
+
         val resultCode = intent?.getIntExtra(EXTRA_RESULT_CODE, 0) ?: 0
+        @Suppress("DEPRECATION")
         val data = intent?.getParcelableExtra<Intent>(EXTRA_DATA)
         if (resultCode == 0 || data == null) {
             stopSelf()
             return START_NOT_STICKY
         }
 
-        startForegroundCapture()
+        startForegroundCapture(useMic = false)
         startProjection(resultCode, data)
         return START_NOT_STICKY
     }
 
-    private fun startForegroundCapture() {
+    private fun startForegroundCapture(useMic: Boolean) {
         val notification: Notification = NotificationCompat.Builder(this, NOTIFICATION_CHANNEL_ID)
             .setContentTitle("Mat TV — Terjemahan suara aktif")
             .setContentText("Memproses audio siaran menjadi subtitle Bahasa Indonesia")
@@ -63,12 +79,12 @@ class TranslationCaptureService : Service() {
             .build()
 
         if (Build.VERSION.SDK_INT >= 34) {
-            ServiceCompat.startForeground(
-                this,
-                NOTIFICATION_ID,
-                notification,
+            val flags = if (useMic) {
+                ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE
+            } else {
                 ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION
-            )
+            }
+            ServiceCompat.startForeground(this, NOTIFICATION_ID, notification, flags)
         } else {
             ServiceCompat.startForeground(this, NOTIFICATION_ID, notification, 0)
         }
@@ -76,22 +92,28 @@ class TranslationCaptureService : Service() {
 
     @Suppress("DEPRECATION")
     private fun startProjection(resultCode: Int, data: Intent) {
-        val manager = getSystemService(MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
-        projection = manager.getMediaProjection(resultCode, data)
-        projection?.registerCallback(object : MediaProjection.Callback() {
-            override fun onStop() {
-                stopCapture()
-                stopSelf()
-            }
-        }, Handler(Looper.getMainLooper()))
+        try {
+            val manager = getSystemService(MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
+            projection = manager.getMediaProjection(resultCode, data)
+            projection?.registerCallback(object : MediaProjection.Callback() {
+                override fun onStop() {
+                    stopCapture()
+                    stopSelf()
+                }
+            }, mainHandler)
 
-        startAudioCapture()
+            startAudioCapture(useMic = false)
+        } catch (e: Throwable) {
+            invokeOnMain("captureError", e.message ?: "Gagal memulai MediaProjection.")
+            stopCapture()
+            stopSelf()
+        }
     }
 
-    private fun startAudioCapture() {
+    private fun startAudioCapture(useMic: Boolean) {
         val projection = projection
-        if (projection == null) {
-            methodChannel?.invokeMethod("captureError", "MediaProjection tidak tersedia.")
+        if (!useMic && projection == null) {
+            invokeOnMain("captureError", "MediaProjection tidak tersedia.")
             stopSelf()
             return
         }
@@ -103,15 +125,10 @@ class TranslationCaptureService : Service() {
             AudioFormat.ENCODING_PCM_16BIT
         )
         if (minBuffer <= 0) {
-            methodChannel?.invokeMethod("captureError", "Buffer audio tidak didukung di perangkat ini.")
+            invokeOnMain("captureError", "Buffer audio tidak didukung di perangkat ini.")
             stopSelf()
             return
         }
-
-        val captureConfig = AudioPlaybackCaptureConfiguration.Builder(projection)
-            .addMatchingUsage(AudioAttributes.USAGE_MEDIA)
-            .addMatchingUsage(AudioAttributes.USAGE_UNKNOWN)
-            .build()
 
         val audioFormat = AudioFormat.Builder()
             .setSampleRate(sampleRate)
@@ -119,11 +136,28 @@ class TranslationCaptureService : Service() {
             .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
             .build()
 
-        audioRecord = AudioRecord.Builder()
-            .setAudioFormat(audioFormat)
-            .setBufferSizeInBytes(minBuffer * 4)
-            .setAudioPlaybackCaptureConfig(captureConfig)
-            .build()
+        try {
+            val builder = AudioRecord.Builder()
+                .setAudioFormat(audioFormat)
+                .setBufferSizeInBytes(minBuffer * 4)
+            if (useMic) {
+                builder.setAudioSource(MediaRecorder.AudioSource.MIC)
+            } else {
+                val captureConfig = AudioPlaybackCaptureConfiguration.Builder(projection!!)
+                    .addMatchingUsage(AudioAttributes.USAGE_MEDIA)
+                    .addMatchingUsage(AudioAttributes.USAGE_UNKNOWN)
+                    .build()
+                builder.setAudioPlaybackCaptureConfig(captureConfig)
+            }
+            audioRecord = builder.build()
+        } catch (e: Throwable) {
+            invokeOnMain(
+                "captureError",
+                "AudioRecord tidak didukung di perangkat ini: ${e.message}"
+            )
+            stopSelf()
+            return
+        }
 
         capturing = true
         captureThread = Thread({
@@ -134,11 +168,12 @@ class TranslationCaptureService : Service() {
                 while (capturing) {
                     val read = record.read(chunk, 0, chunk.size, AudioRecord.READ_BLOCKING)
                     if (read > 0) {
-                        methodChannel?.invokeMethod("pcmChunk", chunk.copyOf(read))
+                        val copy = chunk.copyOf(read)
+                        invokeOnMain("pcmChunk", copy)
                     }
                 }
-            } catch (e: Exception) {
-                methodChannel?.invokeMethod("captureError", e.message ?: "Gagal membuka AudioRecord.")
+            } catch (e: Throwable) {
+                invokeOnMain("captureError", e.message ?: "Gagal membuka AudioRecord.")
                 stopSelf()
             }
         }, "mat-tv-translation-capture").apply { start() }
@@ -152,9 +187,15 @@ class TranslationCaptureService : Service() {
             audioRecord?.stop()
         } catch (_: Exception) {
         }
-        audioRecord?.release()
+        try {
+            audioRecord?.release()
+        } catch (_: Exception) {
+        }
         audioRecord = null
-        projection?.stop()
+        try {
+            projection?.stop()
+        } catch (_: Exception) {
+        }
         projection = null
     }
 
@@ -168,6 +209,7 @@ class TranslationCaptureService : Service() {
         const val ACTION_STOP = "id.maden.mattv.action.STOP_TRANSLATION_CAPTURE"
         const val EXTRA_RESULT_CODE = "extra_result_code"
         const val EXTRA_DATA = "extra_data"
+        const val EXTRA_USE_MIC = "extra_use_mic"
         const val NOTIFICATION_CHANNEL_ID = "mattv_translation_capture"
         const val NOTIFICATION_ID = 4217
 
