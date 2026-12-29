@@ -71,7 +71,7 @@ class TranslationCaptureService : Service() {
 
     private fun startForegroundCapture(useMic: Boolean) {
         val notification: Notification = NotificationCompat.Builder(this, NOTIFICATION_CHANNEL_ID)
-            .setContentTitle("Mat TV — Terjemahan suara aktif")
+            .setContentTitle("Mat TV — Subtitle Bahasa Indonesia aktif")
             .setContentText("Memproses audio siaran menjadi subtitle Bahasa Indonesia")
             .setSmallIcon(android.R.drawable.ic_btn_speak_now)
             .setOngoing(true)

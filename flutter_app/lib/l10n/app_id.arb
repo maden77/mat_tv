@@ -2474,15 +2474,15 @@
   "@fmstreamUnknownErrorRecovery": {
     "description": "FMStream directory error recovery instructions."
   },
-  "voiceTranslate": "Terjemahkan suara",
+  "voiceTranslate": "Subtitle Bahasa Indonesia",
   "@voiceTranslate": {
     "description": "On-device voice translation UI label."
   },
-  "voiceTranslateActive": "Terjemahan suara aktif",
+  "voiceTranslateActive": "Subtitle Bahasa Indonesia aktif",
   "@voiceTranslateActive": {
     "description": "On-device voice translation UI label."
   },
-  "voiceTranslatePreparingModels": "Menyiapkan model terjemahan offline...",
+  "voiceTranslatePreparingModels": "Menyiapkan model subtitle offline...",
   "@voiceTranslatePreparingModels": {
     "description": "On-device voice translation UI label."
   },
@@ -2494,7 +2494,7 @@
   "@voiceTranslateListening": {
     "description": "On-device voice translation UI label."
   },
-  "voiceTranslateTranscribing": "Mengubah suara menjadi teks...",
+  "voiceTranslateTranscribing": "Mengenali ucapan siaran...",
   "@voiceTranslateTranscribing": {
     "description": "On-device voice translation UI label."
   },
@@ -2502,7 +2502,7 @@
   "@voiceTranslateTranslating": {
     "description": "On-device voice translation UI label."
   },
-  "voiceTranslateError": "Terjadi kesalahan pada terjemahan suara",
+  "voiceTranslateError": "Gagal pada subtitle Bahasa Indonesia",
   "@voiceTranslateError": {
     "description": "On-device voice translation UI label."
   },

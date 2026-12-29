@@ -86,7 +86,7 @@ class MainActivity : FlutterActivity() {
             }
         }
 
-        // Internal audio capture for on-device voice translation.
+        // Internal audio capture for on-device Indonesian subtitles.
         TranslationCaptureService.methodChannel =
             MethodChannel(flutterEngine.dartExecutor.binaryMessenger, TRANSLATION_CHANNEL)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, TRANSLATION_CHANNEL).setMethodCallHandler(
@@ -181,7 +181,7 @@ class MainActivity : FlutterActivity() {
         } else {
             pending?.error(
                 "RECORD_AUDIO_DENIED",
-                "Izin mikrofon tidak diberikan; terjemahan suara tidak dapat dimulai.",
+                "Izin mikrofon tidak diberikan; subtitle Bahasa Indonesia tidak dapat dimulai.",
                 null
             )
         }
@@ -224,10 +224,10 @@ class MainActivity : FlutterActivity() {
         val manager = getSystemService(NotificationManager::class.java)
         val channel = NotificationChannel(
             TranslationCaptureService.NOTIFICATION_CHANNEL_ID,
-            "Terjemahan suara TV",
+            "Subtitle Bahasa Indonesia TV",
             NotificationManager.IMPORTANCE_LOW
         ).apply {
-            description = "Status layanan terjemahan audio ke subtitle Bahasa Indonesia"
+            description = "Status layanan subtitle Bahasa Indonesia dari audio siaran"
             setShowBadge(false)
         }
         manager.createNotificationChannel(channel)

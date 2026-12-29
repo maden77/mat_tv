@@ -1,6 +1,6 @@
-# Terjemahan suara internal (beta)
+# Subtitle Bahasa Indonesia dari audio siaran (beta)
 
-Fitur ini mencoba mengubah audio siaran TV luar negeri menjadi subtitle Bahasa Indonesia langsung di dalam aplikasi, tanpa mengunggah audio ke server.
+Fitur ini mengubah audio siaran TV luar negeri menjadi subtitle Bahasa Indonesia langsung di dalam aplikasi, tanpa mengunggah audio ke server (mode internal; mikrofon sebagai fallback bila ROM memblokir capture internal).
 
 ## Alur kerja
 

@@ -2474,15 +2474,15 @@
   "@fmstreamUnknownErrorRecovery": {
     "description": "FMStream directory error recovery instructions."
   },
-  "voiceTranslate": "Translate voice",
+  "voiceTranslate": "Indonesian subtitle",
   "@voiceTranslate": {
     "description": "On-device voice translation UI label."
   },
-  "voiceTranslateActive": "Voice translation active",
+  "voiceTranslateActive": "Indonesian subtitle active",
   "@voiceTranslateActive": {
     "description": "On-device voice translation UI label."
   },
-  "voiceTranslatePreparingModels": "Preparing on-device translation models...",
+  "voiceTranslatePreparingModels": "Preparing offline subtitle models...",
   "@voiceTranslatePreparingModels": {
     "description": "On-device voice translation UI label."
   },
@@ -2494,7 +2494,7 @@
   "@voiceTranslateListening": {
     "description": "On-device voice translation UI label."
   },
-  "voiceTranslateTranscribing": "Converting voice to text...",
+  "voiceTranslateTranscribing": "Recognizing broadcast speech...",
   "@voiceTranslateTranscribing": {
     "description": "On-device voice translation UI label."
   },
@@ -2502,7 +2502,7 @@
   "@voiceTranslateTranslating": {
     "description": "On-device voice translation UI label."
   },
-  "voiceTranslateError": "Voice translation error",
+  "voiceTranslateError": "Indonesian subtitle error",
   "@voiceTranslateError": {
     "description": "On-device voice translation UI label."
   },

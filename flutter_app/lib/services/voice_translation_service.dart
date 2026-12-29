@@ -91,7 +91,7 @@ class VoiceTranslationService extends ChangeNotifier {
     if (_active) return;
     _useMic = useMic;
     _errorText = null;
-    _setStatus(VoiceTranslationStatus.preparingModels, 'Menyiapkan model terjemahan...');
+    _setStatus(VoiceTranslationStatus.preparingModels, 'Menyiapkan model subtitle...');
 
     try {
       await _ensureModels();
@@ -119,7 +119,7 @@ class VoiceTranslationService extends ChangeNotifier {
     } catch (e) {
       _active = false;
       _errorText = e.toString();
-      _setStatus(VoiceTranslationStatus.error, 'Gagal memulai terjemahan suara.');
+      _setStatus(VoiceTranslationStatus.error, 'Gagal memulai subtitle Bahasa Indonesia.');
     }
   }
 

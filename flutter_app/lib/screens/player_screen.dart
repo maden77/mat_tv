@@ -196,7 +196,7 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
                 Icon(
                   service.status == VoiceTranslationStatus.error
                       ? Icons.error_outline
-                      : Icons.translate,
+                      : Icons.subtitles,
                   color: service.status == VoiceTranslationStatus.error
                       ? Colors.redAccent
                       : Colors.lightGreenAccent,
@@ -1484,7 +1484,7 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
                           // on narrow phones (#209).
                           IconButton(
                             icon: Icon(
-                              Icons.translate,
+                              Icons.subtitles,
                               color: _voiceTranslationService.isActive
                                   ? Colors.lightGreenAccent
                                   : Colors.white,
