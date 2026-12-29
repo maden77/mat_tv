@@ -260,7 +260,7 @@ class VoiceTranslationService extends ChangeNotifier {
   Future<OnDeviceTranslator?> _ensureTranslatorFor(String bcpCode) async {
     if (bcpCode == TranslateLanguage.indonesian.bcpCode) return null;
 
-    final source = TranslateLanguage.fromRawValue(bcpCode);
+    final source = BCP47Code.fromRawValue(bcpCode);
     if (source == null) return null;
 
     if (_translator != null && _translatorSourceCode == bcpCode) {
@@ -280,7 +280,7 @@ class VoiceTranslationService extends ChangeNotifier {
   }
 
   Future<void> _rebuildTranslator(String bcpCode) async {
-    final source = TranslateLanguage.fromRawValue(bcpCode);
+    final source = BCP47Code.fromRawValue(bcpCode);
     if (source == null) return;
     try {
       _translator?.close();
