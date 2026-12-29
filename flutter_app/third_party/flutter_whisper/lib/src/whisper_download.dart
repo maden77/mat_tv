@@ -72,10 +72,10 @@ class WhisperDownloader {
     if (file.existsSync() && file.lengthSync() > 0) return file.path;
     final part = File('${file.path}.part');
 
-    final urls = [
-      model.downloadUrl,
+    final urls = <String>{
+      ...model.downloadUrls,
       if (config.mirrorUrl != null) config.mirrorUrl!,
-    ];
+    }.toList();
     final stopwatch = Stopwatch()..start();
     var attempts = 0;
 
@@ -124,12 +124,17 @@ class WhisperDownloader {
         await sink.close();
         attempts++;
         if (attempts >= config.maxRetries) {
+          final reason = e.toString().split('\n').first;
           throw WhisperError(
-            'Download failed: $e',
+            'Unduhan model gagal setelah ${config.maxRetries} percobaan '
+            '(${urls.length} sumber: HuggingFace + mirror). Periksa koneksi '
+            'internet / DNS lalu ulangi — unduhan parsial dilanjutkan otomatis. '
+            'Detail: $reason',
             WhisperErrorCode.modelDownloadFailed,
           );
         }
-        // Backoff: 2s, 4s, 8s… then retry, resuming from saved partial.
+        // Rotasi ke mirror berikutnya, lalu backoff 2s, 4s, 8s…;
+        // resume dari file .part yang sudah ada.
         await Future.delayed(Duration(seconds: 2 * attempts));
       }
     }

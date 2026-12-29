@@ -80,7 +80,14 @@ enum WhisperModel {
           'Studio audio, complex domain terminology, and professional subtitling.',
       };
 
-  /// Official HuggingFace download URL for the quantized model binary.
-  String get downloadUrl =>
-      'https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-$name.bin';
+  /// URL utama (HuggingFace resmi).
+  String get downloadUrl => downloadUrls.first;
+
+  /// Daftar URL unduhan: sumber resmi HuggingFace lebih dulu, lalu mirror
+  /// yang tetap terjangkau ketika DNS `huggingface.co` gagal di jaringan
+  /// lokal (error `Failed host lookup` / errno 7 pada perangkat seluler).
+  List<String> get downloadUrls => [
+        'https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-$name.bin',
+        'https://hf-mirror.com/ggerganov/whisper.cpp/resolve/main/ggml-$name.bin',
+      ];
 }

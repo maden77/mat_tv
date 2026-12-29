@@ -131,7 +131,19 @@ class VoiceTranslationService extends ChangeNotifier {
       notifyListeners();
     } catch (e) {
       _active = false;
-      _errorText = e.toString();
+      final raw = e.toString();
+      if (raw.contains('Failed host lookup') ||
+          raw.contains('SocketException') ||
+          raw.contains('modelDownloadFailed') ||
+          raw.contains('Unduhan model gagal')) {
+        _errorText =
+            'Model subtitle (~461 MB) belum selesai diunduh karena koneksi/DNS '
+            'ke server model terputus. Hubungkan WiFi/kuota stabil lalu ulangi '
+            'tombol subtitle; unduhan yang sudah ada dilanjutkan otomatis. '
+            'Sumber: HuggingFace + mirror hf-mirror.com.';
+      } else {
+        _errorText = raw;
+      }
       _setStatus(VoiceTranslationStatus.error, 'Gagal memulai subtitle Bahasa Indonesia.');
     }
   }
@@ -236,6 +248,13 @@ class VoiceTranslationService extends ChangeNotifier {
           VoiceTranslationStatus.preparingModels, 'Menyiapkan model Whisper multibahasa...');
       await _whisper.initialize(
         model: WhisperModel.small,
+        downloadConfig: const WhisperDownloadConfig(
+          // Rotasi HuggingFace -> hf-mirror.com saat DNS utama gagal;
+          // part file dilanjutkan (resume) tiap percobaan.
+          stallTimeout: Duration(seconds: 30),
+          maxRetries: 6,
+          verifyIntegrity: true,
+        ),
         options: const WhisperOptions(
           language: '',
           translate: false,
