@@ -24,6 +24,7 @@ class WhisperContext(
     init {
         System.loadLibrary("ggml-cpu")
         System.loadLibrary("whisper")
+        System.loadLibrary("whisper_jni")
         handle = nativeInit(modelPath)
         if (handle == 0L) {
             throw RuntimeException("Failed to initialize whisper context: $modelPath")
