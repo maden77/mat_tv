@@ -89,3 +89,29 @@
 -checkdiscard class com.google.android.play.core.splitinstall.** { *; }
 -checkdiscard class com.google.android.play.core.splitcompat.** { *; }
 -checkdiscard class io.flutter.embedding.engine.deferredcomponents.PlayStoreDeferredComponentManager** { *; }
+
+# Vendored Whisper plugin (JNI native methods + Kotlin facade)
+-keep class io.github.govindtank.flutter_whisper.** { *; }
+-dontwarn io.github.govindtank.flutter_whisper.**
+
+# ML Kit on-device translation
+-keep class com.google.mlkit.** { *; }
+-dontwarn com.google.mlkit.**
+
+# Firebase components/encoders/inject pulled transitively by ML Kit translate
+-dontwarn com.google.firebase.components.**
+-dontwarn com.google.firebase.encoders.**
+-dontwarn com.google.firebase.inject.**
+-dontwarn com.google.android.datatransport.**
+-keep class com.google.firebase.components.** { *; }
+-keep class com.google.firebase.encoders.** { *; }
+-keep class com.google.firebase.inject.** { *; }
+-keep class com.google.android.datatransport.** { *; }
+
+# audio_service / just_audio media session bridge
+-keep class com.ryanheise.** { *; }
+-dontwarn com.ryanheise.**
+
+# Device / connectivity / info plugins
+-keep class dev.fluttercommunity.plus.** { *; }
+-keep class io.flutter.plugins.** { *; }
