@@ -32,17 +32,14 @@ jobs:
           flutter-version: '3.44.4'
           channel: stable
 
-      - name: Decode signing keystore
+      - name: Decode signing keystore (optional)
+        if: env.KEYSTORE_BASE64 != ''
         env:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
           KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
         run: |
-          if [ -z "$KEYSTORE_BASE64" ]; then
-            echo "::error::ANDROID_KEYSTORE_BASE64 secret is missing — release would be signed with debug key"
-            exit 1
-          fi
           echo "$KEYSTORE_BASE64" | base64 -d > flutter_app/android/app/upload-keystore.jks
           cat > flutter_app/android/key.properties <<EOF
           storePassword=$KEYSTORE_PASSWORD
@@ -54,6 +51,15 @@ jobs:
           keytool -list -keystore flutter_app/android/app/upload-keystore.jks \
                   -alias "$KEY_ALIAS" -storepass "$KEYSTORE_PASSWORD" 2>/dev/null | head -5 || true
           echo "✅ Keystore decoded"
+
+      - name: No release keystore — fall back to debug signing
+        if: env.KEYSTORE_BASE64 == ''
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          echo "⚠️ ANDROID_KEYSTORE_BASE64 secret belum diset."
+          echo "Release APK akan ditandatangani dengan debug key (build uji-coba/sideload)."
+          echo "Untuk rilis resmi, set secret ANDROID_KEYSTORE_BASE64 / _PASSWORD / _KEY_PASSWORD / _KEY_ALIAS."
 
       - name: Install dependencies
         run: cd flutter_app && flutter pub get
