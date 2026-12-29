@@ -92,7 +92,7 @@ class FlutterWhisperPlugin : FlutterPlugin, MethodCallHandler {
 
     private fun transcribeFile(call: MethodCall, result: Result) {
         val audioPath = call.argument<String>("audioPath") ?: return result.error("INVALID_ARGS", "audioPath required", null)
-        val options = call.argument>("options") ?: mutableMapOf()
+        val options = call.argument>("options") ?: emptyMap()
         val language = options["language"] as? String ?: ""
 
         val ctx = whisperContext ?: return result.error("NOT_INITIALIZED", "Call initialize first", null)
