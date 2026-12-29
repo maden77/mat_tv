@@ -61,7 +61,9 @@ class VoiceTranslationService extends ChangeNotifier {
   String _statusMessage = '';
   String? _errorText;
 
-  static const int _sampleRate = 16000;
+  // Capture internal AudioRecord jalan di 48 kHz mono 16-bit (laju paling
+  // didukung di perangkat); native Whisper meresampling ke 16 kHz.
+  static const int _sampleRate = 48000;
   static const int _bytesPerSecond = _sampleRate * 2; // 16-bit PCM mono
   static const Duration _segmentDuration = Duration(seconds: 3);
 
@@ -333,9 +335,12 @@ class VoiceTranslationService extends ChangeNotifier {
 
     try {
       _setStatus(VoiceTranslationStatus.transcribing, 'Mengubah suara menjadi teks...');
-      final result = await _whisper.transcribeBytes(
+      // PCM16 mono dari capture 48 kHz dikirim langsung ke Whisper; tidak
+      // dibungkus WAV sementara dan tidak lewat decoder file (sumber
+      // kegagalan TRANSCRIPTION_FAILED).
+      final result = await _whisper.transcribePcm(
         audio,
-        isRawPcm: true,
+        sampleRate: _sampleRate,
         options: const WhisperOptions(
           language: '',
           translate: false,

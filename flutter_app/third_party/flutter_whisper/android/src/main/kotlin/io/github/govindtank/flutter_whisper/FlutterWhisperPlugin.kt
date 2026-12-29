@@ -130,7 +130,48 @@ class FlutterWhisperPlugin : FlutterPlugin, MethodCallHandler {
     }
 
     private fun transcribePcm(call: MethodCall, result: Result) {
-        result.error("NOT_IMPLEMENTED", "PCM transcription not yet implemented — use startRecording/stopRecording", null)
+        val pcm = call.argument<ByteArray>("pcm")
+        if (pcm == null || pcm.size < 2) {
+            return result.error("INVALID_ARGS", "pcm (mono 16-bit PCM) required", null)
+        }
+        val options = call.argument<Any>("options") as? Map<*, *> ?: emptyMap<String, Any>()
+        val language = options["language"] as? String ?: ""
+        val sampleRate = call.argument<Int>("sampleRate")
+            ?: (options["sampleRate"] as? Int ?: 48000)
+
+        val ctx = whisperContext ?: return result.error("NOT_INITIALIZED", "Call initialize first", null)
+
+        transcribeExecutor.execute {
+            try {
+                val transcriptionResult = ctx.transcribePcm(pcm, language, sampleRate)
+                val resultMap = toResultMap(transcriptionResult)
+                mainHandler.post { result.success(resultMap) }
+            } catch (e: CancellationException) {
+                mainHandler.post { result.error("TRANSCRIPTION_CANCELLED", "cancelled", null) }
+            } catch (e: Throwable) {
+                Log.e("FlutterWhisper", "PCM transcription failed", e)
+                mainHandler.post { result.error("TRANSCRIPTION_FAILED", e.message, null) }
+            }
+        }
+    }
+
+    private fun toResultMap(transcriptionResult: WhisperContext.TranscriptionResult): HashMap<String, Any> {
+        val segmentsList = ArrayList<Any>()
+        for (segment in transcriptionResult.segments) {
+            segmentsList.add(
+                mapOf(
+                    "text" to segment.text,
+                    "start" to segment.start,
+                    "end" to segment.end
+                )
+            )
+        }
+        return HashMap<String, Any>().apply {
+            put("text", transcriptionResult.fullText)
+            put("segments", segmentsList)
+            put("language", transcriptionResult.language)
+            put("duration", transcriptionResult.duration)
+        }
     }
 
     private fun startRecording(result: Result) {

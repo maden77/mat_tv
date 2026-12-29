@@ -19,6 +19,7 @@
 #include <vector>
 #include <sstream>
 #include <cmath>
+#include <cstdio>
 #include <cstring>
 
 #include "whisper.h"
@@ -51,11 +52,12 @@ void progress_cb(whisper_context* /*ctx*/, whisper_state* /*state*/, int progres
     }
 }
 
-// ---- audio decode: any format -> 16 kHz mono f32 (miniaudio resamples) ----
-static bool load_audio_16k(const std::string& path, std::vector<float>& out) {
+// ---- audio decode: any file format -> 16 kHz mono f32 (miniaudio resamples) ----
+static bool load_audio_16k(const std::string& path, std::vector<float>& out, ma_result& decodeResult) {
     ma_decoder_config cfg = ma_decoder_config_init(ma_format_f32, 1, 16000);
     ma_decoder decoder;
-    if (ma_decoder_init_file(path.c_str(), &cfg, &decoder) != MA_SUCCESS) return false;
+    decodeResult = ma_decoder_init_file(path.c_str(), &cfg, &decoder);
+    if (decodeResult != MA_SUCCESS) return false;
     std::vector<float> pcm;
     float buf[4096];
     for (;;) {
@@ -86,10 +88,9 @@ static std::string json_escape(const std::string& s) {
     return out;
 }
 
-static std::string transcribe_json(whisper_context* ctx, const std::string& path, const std::string& language) {
-    std::vector<float> pcm;
-    if (!load_audio_16k(path, pcm)) {
-        return "{\"error\":\"cannot decode audio (wav/mp3/flac/ogg supported)\"}";
+static std::string transcribe_pcm_json(whisper_context* ctx, const std::vector<float>& pcm, const std::string& language) {
+    if (pcm.empty()) {
+        return "{\"error\":\"empty audio segment\"}";
     }
 
     whisper_full_params params = whisper_full_default_params(WHISPER_SAMPLING_GREEDY);
@@ -142,6 +143,20 @@ static std::string transcribe_json(whisper_context* ctx, const std::string& path
     return out.str();
 }
 
+static std::string transcribe_json(whisper_context* ctx, const std::string& path, const std::string& language) {
+    std::vector<float> pcm;
+    ma_result decodeResult = MA_SUCCESS;
+    if (!load_audio_16k(path, pcm, decodeResult)) {
+        char detail[160];
+        snprintf(detail, sizeof(detail),
+                 "cannot decode audio (wav/mp3/flac/ogg supported; ma_result=%d)",
+                 static_cast<int>(decodeResult));
+        std::string escaped = json_escape(detail);
+        return "{\"error\":\"" + escaped + "\"}";
+    }
+    return transcribe_pcm_json(ctx, pcm, language);
+}
+
 // ---- JNI exports (perhatikan flutter_1whisper) ----
 extern "C" JNIEXPORT jlong JNICALL
 Java_io_github_govindtank_flutter_1whisper_WhisperContext_nativeInit(
@@ -179,6 +194,65 @@ Java_io_github_govindtank_flutter_1whisper_WhisperContext_nativeTranscribe(
     }
 
     std::string result = transcribe_json(ctx, path, language);
+    return env->NewStringUTF(result.c_str());
+}
+
+// Direct mono 16-bit PCM path: the streaming capture service sends Int16
+// chunks; converting them to a temp WAV file and letting miniaudio re-decode
+// adds a failure point, so feed whisper.cpp with f32 samples directly and
+// resample to 16 kHz here.
+extern "C" JNIEXPORT jstring JNICALL
+Java_io_github_govindtank_flutter_1whisper_WhisperContext_nativeTranscribePcm(
+    JNIEnv* env, jobject /*thiz*/, jlong handle, jbyteArray jpcm, jstring jlang, jint sampleRate) {
+    whisper_context* ctx = reinterpret_cast<whisper_context*>(handle);
+    if (!ctx) return env->NewStringUTF("{\"error\":\"whisper not initialized\"}");
+    if (jpcm == nullptr) return env->NewStringUTF("{\"error\":\"empty audio segment\"}");
+
+    const jsize byteCount = env->GetArrayLength(jpcm);
+    if (byteCount < 2) return env->NewStringUTF("{\"error\":\"empty audio segment\"}");
+
+    jboolean isCopy = JNI_FALSE;
+    jbyte* raw = env->GetByteArrayElements(jpcm, &isCopy);
+    if (raw == nullptr) return env->NewStringUTF("{\"error\":\"pcm buffer unavailable\"}");
+
+    std::vector<float> rawPcm;
+    rawPcm.reserve(static_cast<size_t>(byteCount / 2));
+    for (jsize i = 0; i + 1 < byteCount; i += 2) {
+        const int low = static_cast<unsigned char>(raw[i]);
+        const int high = static_cast<unsigned char>(raw[i + 1]);
+        const short sample = static_cast<short>((high << 8) | low);
+        rawPcm.push_back(sample / 32768.0f);
+    }
+    env->ReleaseByteArrayElements(jpcm, raw, JNI_ABORT);
+
+    // Whisper.cpp always consumes 16 kHz mono f32. Capture hardware commonly
+    // delivers 48 kHz; do a simple linear resample instead of assuming the
+    // requested record rate was honored.
+    std::vector<float> pcm;
+    const int targetRate = 16000;
+    if (sampleRate <= 0 || sampleRate == targetRate) {
+        pcm = std::move(rawPcm);
+    } else {
+        const double step = static_cast<double>(sampleRate) / targetRate;
+        const size_t n = rawPcm.size();
+        for (size_t k = 0;; ++k) {
+            const double pos = k * step;
+            const size_t i0 = static_cast<size_t>(pos);
+            if (i0 + 1 >= n) break;
+            const double frac = pos - static_cast<double>(i0);
+            pcm.push_back(static_cast<float>(
+                rawPcm[i0] * (1.0 - frac) + rawPcm[i0 + 1] * frac));
+        }
+    }
+
+    std::string language;
+    if (jlang && env->GetStringUTFLength(jlang) > 0) {
+        const char* clang = env->GetStringUTFChars(jlang, nullptr);
+        language = clang;
+        env->ReleaseStringUTFChars(jlang, clang);
+    }
+
+    std::string result = transcribe_pcm_json(ctx, pcm, language);
     return env->NewStringUTF(result.c_str());
 }
 

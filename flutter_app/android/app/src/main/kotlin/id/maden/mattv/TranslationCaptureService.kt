@@ -118,7 +118,9 @@ class TranslationCaptureService : Service() {
             return
         }
 
-        val sampleRate = 16000
+        // 48 kHz adalah laju sampel yang paling didukung AudioRecord pada
+        // capture pemutaran; sisi Whisper meresampling ke 16 kHz mono secara native.
+        val sampleRate = 48000
         val minBuffer = AudioRecord.getMinBufferSize(
             sampleRate,
             AudioFormat.CHANNEL_IN_MONO,

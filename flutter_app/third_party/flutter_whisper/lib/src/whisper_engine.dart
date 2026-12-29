@@ -14,6 +14,15 @@ abstract class WhisperEngine {
     void Function(int)? onProgress,
   });
 
+  /// Transcribes raw mono 16-bit PCM [pcm] without a temp file.
+  /// [sampleRate] is resampled to 16 kHz by the native engine.
+  Future<TranscriptionResult> transcribePcm(
+    Uint8List pcm, {
+    int sampleRate = 48000,
+    WhisperOptions? options,
+    void Function(int)? onProgress,
+  });
+
   /// Starts mic recording to a WAV file.
   Future<void> startRecording();
 
@@ -60,6 +69,23 @@ class MethodChannelWhisperEngine implements WhisperEngine {
     _onTranscribeProgress = onProgress;
     final result = await _channel.invokeMethod('transcribeFile', {
       'audioPath': audioPath,
+      'options': options?.toMap(),
+    });
+    _onTranscribeProgress = null;
+    return TranscriptionResult.fromMap(Map<String, dynamic>.from(result));
+  }
+
+  @override
+  Future<TranscriptionResult> transcribePcm(
+    Uint8List pcm, {
+    int sampleRate = 48000,
+    WhisperOptions? options,
+    void Function(int)? onProgress,
+  }) async {
+    _onTranscribeProgress = onProgress;
+    final result = await _channel.invokeMethod('transcribePcm', {
+      'pcm': pcm,
+      'sampleRate': sampleRate,
       'options': options?.toMap(),
     });
     _onTranscribeProgress = null;

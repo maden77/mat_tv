@@ -40,6 +40,12 @@ class WhisperContext(
 
     private external fun nativeInit(modelPath: String): Long
     private external fun nativeTranscribe(handle: Long, audioPath: String, language: String): String
+    private external fun nativeTranscribePcm(
+        handle: Long,
+        pcm: ByteArray,
+        language: String,
+        sampleRate: Int
+    )
     private external fun nativeCancel(handle: Long)
     private external fun nativeFree(handle: Long)
 
@@ -49,7 +55,19 @@ class WhisperContext(
      * @throws CancellationException if [cancel] was called mid-transcription.
      */
     fun transcribe(audioPath: String, language: String = ""): TranscriptionResult {
-        val json = nativeTranscribe(handle, audioPath, language)
+        return parseResult(nativeTranscribe(handle, audioPath, language))
+    }
+
+    /**
+     * Transcribes in-memory mono 16-bit PCM bytes directly (no file
+     * decode/round-trip). Native side resamples [sampleRate] to 16 kHz.
+     * Blocking — call off the main thread.
+     */
+    fun transcribePcm(pcm: ByteArray, language: String = "", sampleRate: Int = 48000): TranscriptionResult {
+        return parseResult(nativeTranscribePcm(handle, pcm, language, sampleRate))
+    }
+
+    private fun parseResult(json: String): TranscriptionResult {
         val obj = JSONObject(json)
         val err = obj.optString("error")
         if (err.isNotEmpty()) {

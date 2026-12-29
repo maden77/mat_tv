@@ -118,9 +118,30 @@ class Whisper {
         .transcribeFile(audioPath, options: options, onProgress: onProgress);
   }
 
+  /// Transcribes raw mono 16-bit PCM bytes directly.
+  ///
+  /// Streaming subtitle pipelines use this path; no temporary WAV file and no
+  /// platform audio-file decoder are involved. [sampleRate] (default 48 kHz)
+  /// is resampled to 16 kHz in the native engine.
+  Future<TranscriptionResult> transcribePcm(
+    Uint8List pcm, {
+    int sampleRate = 48000,
+    WhisperOptions? options,
+    void Function(int)? onProgress,
+  }) async {
+    _assertInitialized();
+    return _engine!.transcribePcm(
+      pcm,
+      sampleRate: sampleRate,
+      options: options,
+      onProgress: onProgress,
+    );
+  }
+
   /// Transcribes in-memory audio bytes directly (WAV or raw PCM).
   ///
-  /// If [isRawPcm] is true, wraps the PCM bytes with a standard 16kHz WAV header.
+  /// If [isRawPcm] is true, the bytes are sent as 16 kHz mono PCM; otherwise
+  /// they are wrapped with a standard 16 kHz WAV header and decoded as a file.
   Future<TranscriptionResult> transcribeBytes(
     Uint8List audioBytes, {
     bool isRawPcm = false,
@@ -128,7 +149,13 @@ class Whisper {
     void Function(int)? onProgress,
   }) async {
     _assertInitialized();
-    final bytes = isRawPcm ? AudioUtils.pcmToWav(audioBytes) : audioBytes;
+    if (isRawPcm) {
+      return transcribePcm(audioBytes, options: options, onProgress: onProgress);
+    }
+
+    // Non-raw bytes are assumed to be an already-decodable container/WAV;
+    // only raw PCM goes through the direct native PCM channel above.
+    final bytes = audioBytes;
     final tempDir = await getTemporaryDirectory();
     final tempFile = File(
       '${tempDir.path}/whisper_buf_${DateTime.now().microsecondsSinceEpoch}.wav',
