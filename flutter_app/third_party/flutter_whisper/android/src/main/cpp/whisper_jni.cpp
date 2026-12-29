@@ -145,7 +145,7 @@ static std::string transcribe_json(whisper_context* ctx, const std::string& path
 
 // ---- JNI exports ----
 extern "C" JNIEXPORT jlong JNICALL
-Java_io_github_govindtank_flutter_whisper_WhisperContext_nativeInit(
+Java_io_github_govindtank_flutter_1whisper_WhisperContext_nativeInit(
     JNIEnv* env, jobject thiz, jstring jmodel) {
     const char* cpath = env->GetStringUTFChars(jmodel, nullptr);
     std::string model(cpath);
@@ -163,7 +163,7 @@ Java_io_github_govindtank_flutter_whisper_WhisperContext_nativeInit(
 }
 
 extern "C" JNIEXPORT jstring JNICALL
-Java_io_github_govindtank_flutter_whisper_WhisperContext_nativeTranscribe(
+Java_io_github_govindtank_flutter_1whisper_WhisperContext_nativeTranscribe(
     JNIEnv* env, jobject /*thiz*/, jlong handle, jstring jpath, jstring jlang) {
     whisper_context* ctx = reinterpret_cast<whisper_context*>(handle);
     if (!ctx) return env->NewStringUTF("{\"error\":\"whisper not initialized\"}");
@@ -184,13 +184,13 @@ Java_io_github_govindtank_flutter_whisper_WhisperContext_nativeTranscribe(
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_io_github_govindtank_flutter_whisper_WhisperContext_nativeCancel(
+Java_io_github_govindtank_flutter_1whisper_WhisperContext_nativeCancel(
     JNIEnv* /*env*/, jobject /*thiz*/, jlong /*handle*/) {
     g_abort = true;
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_io_github_govindtank_flutter_whisper_WhisperContext_nativeFree(
+Java_io_github_govindtank_flutter_1whisper_WhisperContext_nativeFree(
     JNIEnv* env, jobject /*thiz*/, jlong handle) {
     whisper_context* ctx = reinterpret_cast<whisper_context*>(handle);
     if (ctx) whisper_free(ctx);
