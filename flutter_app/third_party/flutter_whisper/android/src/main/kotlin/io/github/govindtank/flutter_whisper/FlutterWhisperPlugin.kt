@@ -17,7 +17,6 @@ import kotlin.coroutines.cancellation.CancellationException
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
-import java.io.InputStream
 import java.io.RandomAccessFile
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
@@ -92,7 +91,7 @@ class FlutterWhisperPlugin : FlutterPlugin, MethodCallHandler {
 
     private fun transcribeFile(call: MethodCall, result: Result) {
         val audioPath = call.argument<String>("audioPath") ?: return result.error("INVALID_ARGS", "audioPath required", null)
-        val options = call.argument>("options") ?: emptyMap()
+        val options = call.argument<Any>("options") as? Map<*, *> ?: emptyMap<String, Any>()
         val language = options["language"] as? String ?: ""
 
         val ctx = whisperContext ?: return result.error("NOT_INITIALIZED", "Call initialize first", null)
@@ -101,7 +100,7 @@ class FlutterWhisperPlugin : FlutterPlugin, MethodCallHandler {
             try {
                 val transcriptionResult = ctx.transcribe(audioPath, language)
 
-                val segmentsList = mutableListOf>()
+                val segmentsList = ArrayList<Any>()
                 for (segment in transcriptionResult.segments) {
                     segmentsList.add(
                         mapOf(
@@ -112,7 +111,7 @@ class FlutterWhisperPlugin : FlutterPlugin, MethodCallHandler {
                     )
                 }
 
-                val resultMap = mutableMapOf<String, Any>()
+                val resultMap = HashMap<String, Any>()
                 resultMap["text"] = transcriptionResult.fullText
                 resultMap["segments"] = segmentsList
                 resultMap["language"] = transcriptionResult.language
