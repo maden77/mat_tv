@@ -69,6 +69,15 @@ jobs:
           cd flutter_app &&
           flutter build apk --release --split-per-abi --no-tree-shake-icons
 
+      - name: Build universal release APK (semua ABI dalam satu file)
+        # Tanpa --split-per-abi: satu app-release.apk berisi arm64-v8a,
+        # armeabi-v7a dan x86_64, sehingga tidak salah pilih file ABI saat
+        # instalasi di HP mana pun.
+        run: >-
+          cd flutter_app &&
+          flutter build apk --release
+          --no-tree-shake-icons
+
       - name: Build release App Bundle (AAB) for Play Store
         run: cd flutter_app && flutter build appbundle --release
 
@@ -84,6 +93,8 @@ jobs:
           done
           cp flutter_app/build/app/outputs/bundle/release/app-release.aab \
              "flutter_app/build/app/outputs/bundle/release/mattv-${TAG_NAME}.aab"
+          cp flutter_app/build/app/outputs/flutter-apk/app-release.apk \
+             "flutter_app/build/app/outputs/flutter-apk/mattv-${TAG_NAME}-universal.apk"
 
       - name: Create GitHub Release
         if: startsWith(github.ref, 'refs/tags/v')
@@ -102,8 +113,15 @@ jobs:
         if: github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7.0.1
         with:
-          name: mattv-apk
+          name: mattv-apk-split-abi
           path: flutter_app/build/app/outputs/flutter-apk/app-*-release.apk
+
+      - name: Upload universal APK artifact (paling aman untuk sideload)
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7.0.1
+        with:
+          name: mattv-universal-release-apk
+          path: flutter_app/build/app/outputs/flutter-apk/app-release.apk
 
       - name: Upload AAB artifact (Play Store)
         if: github.event_name == 'workflow_dispatch'
