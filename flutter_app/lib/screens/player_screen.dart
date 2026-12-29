@@ -160,7 +160,10 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
     final kb = (s.pcmBytes / 1024).toStringAsFixed(0);
     final whisper = s.whisperReady ? 'siap' : 'unduh';
     final ml = s.mlReady ? 'siap' : 'unduh';
-    return '$mode • PCM $kb KB • Whisper $whisper • MLKit $ml';
+    final lang = s.detectedLanguageCode?.isNotEmpty == true
+        ? s.detectedLanguageCode!
+        : '?';
+    return '$mode • PCM $kb KB • lang=$lang • Whisper $whisper • MLKit $ml';
   }
 
   Widget _buildVoiceTranslationOverlay() {
@@ -217,8 +220,9 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
                   ),
               ],
             ),
-            // UI menampilkan subtitle Bahasa Indonesia saja; teks asli
-            // tetap dipakai internal sebagai sumber terjemahan.
+            // Subtitle menampilkan hasil terjemahan Bahasa Indonesia. Untuk
+            // bahasa tanpa model ML Kit offline, teks asli transkripsi yang
+            // ditampilkan (lihat hint `voiceUnsupportedLanguage`).
             if (service.translatedText.isNotEmpty) ...[
               const SizedBox(height: 6),
               Text(
@@ -254,6 +258,16 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
                 const SizedBox(height: 4),
                 Text(
                   context.l10n.voiceNoInternalAudio,
+                  style: const TextStyle(
+                    color: Colors.orangeAccent,
+                    fontSize: 11,
+                  ),
+                ),
+              ],
+              if (service.sourceUnsupported) ...[
+                const SizedBox(height: 4),
+                Text(
+                  context.l10n.voiceUnsupportedLanguage,
                   style: const TextStyle(
                     color: Colors.orangeAccent,
                     fontSize: 11,

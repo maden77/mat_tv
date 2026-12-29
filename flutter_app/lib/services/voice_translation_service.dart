@@ -5,6 +5,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_whisper/flutter_whisper.dart';
 import 'package:google_mlkit_translation/google_mlkit_translation.dart';
 
+import 'translation_language_mapper.dart';
+
 /// Thrown when ML Kit language models cannot be downloaded/ready, so the
 /// pipeline reports a user-visible error instead of crashing the player.
 class VoiceModelDownloadException implements Exception {
@@ -27,7 +29,9 @@ enum VoiceTranslationStatus {
 }
 
 /// Captures the player's internal PCM stream, transcribes it with Whisper,
-/// and translates the English Whisper output into Bahasa Indonesia on-device.
+/// detects the spoken language on-device, and translates supported source
+/// languages (English, Arabic, Hebrew, Russian, Mandarin, …) into Bahasa
+/// Indonesia with ML Kit on-device translation.
 class VoiceTranslationService extends ChangeNotifier {
   static const MethodChannel _channel = MethodChannel('mattv/translation_capture');
 
@@ -42,6 +46,9 @@ class VoiceTranslationService extends ChangeNotifier {
   bool _useMic = false;
   int _pcmBytes = 0;
   bool _mlReady = false;
+  String? _translatorSourceCode;
+  String? _detectedLanguageCode;
+  bool _sourceUnsupported = false;
   int _silentTicks = 0;
   bool _autoFellBack = false;
 
@@ -60,6 +67,14 @@ class VoiceTranslationService extends ChangeNotifier {
   bool get useMic => _useMic;
   int get pcmBytes => _pcmBytes;
   bool get mlReady => _mlReady;
+
+  /// BCP-47 code of the language detected by Whisper on the latest segment.
+  String? get detectedLanguageCode => _detectedLanguageCode;
+
+  /// True when the latest segment's language has no offline ML Kit model, so
+  /// the subtitle shows the original transcript instead of a translation.
+  bool get sourceUnsupported => _sourceUnsupported;
+
   bool get whisperReady => _whisper.isInitialized;
   String get originalText => _originalText;
   String get translatedText => _translatedText;
@@ -93,6 +108,8 @@ class VoiceTranslationService extends ChangeNotifier {
       _active = true;
       _silentTicks = 0;
       _autoFellBack = false;
+      _detectedLanguageCode = null;
+      _sourceUnsupported = false;
       _setStatus(VoiceTranslationStatus.listening, 'Mendengarkan audio siaran...');
       _flushTimer = Timer.periodic(_segmentDuration, (_) {
         _flushSegment();
@@ -113,6 +130,8 @@ class VoiceTranslationService extends ChangeNotifier {
     _pcmBuffer.clear();
     _pcmBytes = 0;
     _silentTicks = 0;
+    _detectedLanguageCode = null;
+    _sourceUnsupported = false;
     _active = false;
     try {
       await _channel.invokeMethod<bool>('stop');
@@ -164,52 +183,62 @@ class VoiceTranslationService extends ChangeNotifier {
   }
 
   Future<void> _ensureModels() async {
-    _setStatus(VoiceTranslationStatus.preparingModels, 'Memeriksa model bahasa Inggris–Indonesia...');
-    bool enDownloaded = false;
+    _setStatus(VoiceTranslationStatus.preparingModels, 'Memeriksa model bahasa...');
+
+    // Target (Bahasa Indonesia) wajib ada: setiap segmen diterjemahkan ke ID.
     bool idDownloaded = false;
     try {
-      enDownloaded = await _modelManager.isModelDownloaded(TranslateLanguage.english.bcpCode);
-      if (!enDownloaded) {
-        enDownloaded = await _modelManager
-            .downloadModel(TranslateLanguage.english.bcpCode, isWifiRequired: false)
-            .timeout(const Duration(seconds: 120), onTimeout: () => false);
-      }
-
-      idDownloaded = await _modelManager.isModelDownloaded(TranslateLanguage.indonesian.bcpCode);
+      idDownloaded =
+          await _modelManager.isModelDownloaded(TranslateLanguage.indonesian.bcpCode);
       if (!idDownloaded) {
         idDownloaded = await _modelManager
             .downloadModel(TranslateLanguage.indonesian.bcpCode, isWifiRequired: false)
             .timeout(const Duration(seconds: 120), onTimeout: () => false);
       }
     } catch (_) {
-      enDownloaded = false;
       idDownloaded = false;
     }
 
-    if (!enDownloaded || !idDownloaded) {
+    if (!idDownloaded) {
       throw VoiceModelDownloadException(
-        'Model terjemahan ML Kit tidak siap (en=$enDownloaded, id=$idDownloaded). '
+        'Model Bahasa Indonesia (ML Kit) tidak siap (id=$idDownloaded). '
         'Periksa koneksi internet dan layanan Google Play perangkat.',
       );
     }
 
+    // Inggris adalah sumber siaran paling umum; modelnya best-effort dan
+    // translator en->id dipakai ulang. Model bahasa lain diunduh lazily saat
+    // bahasa tersebut terdeteksi pada segmen pertama.
+    bool enDownloaded = false;
     try {
-      _translator?.close();
-    } catch (_) {}
-    _translator = OnDeviceTranslator(
-      sourceLanguage: TranslateLanguage.english,
-      targetLanguage: TranslateLanguage.indonesian,
-    );
+      enDownloaded =
+          await _modelManager.isModelDownloaded(TranslateLanguage.english.bcpCode);
+      if (!enDownloaded) {
+        enDownloaded = await _modelManager
+            .downloadModel(TranslateLanguage.english.bcpCode, isWifiRequired: false)
+            .timeout(const Duration(seconds: 120), onTimeout: () => false);
+      }
+    } catch (_) {
+      enDownloaded = false;
+    }
+
+    if (enDownloaded) {
+      await _rebuildTranslator(TranslateLanguage.english.bcpCode);
+    }
     _mlReady = true;
 
     if (!_whisper.isInitialized) {
-      // Gunakan WhisperModel.base (~142 MB) agar ringan & cepat di HP
-      _setStatus(VoiceTranslationStatus.preparingModels, 'Menyiapkan model Whisper (ringan)...');
+      // Model `small` multibahasa (~461 MB) karena `base`/`tiny` hanya
+      // Inggris: tanpa model multibahasa, Arab/Ibrani/Rusia/Mandarin gagal
+      // ditranskripsi. Auto-deteksi bahasa (language: '') menggantikan
+      // pemaksaan 'en'.
+      _setStatus(
+          VoiceTranslationStatus.preparingModels, 'Menyiapkan model Whisper multibahasa...');
       await _whisper.initialize(
-        model: WhisperModel.base,
+        model: WhisperModel.small,
         options: const WhisperOptions(
-          language: 'en',
-          translate: true,
+          language: '',
+          translate: false,
           vad: true,
           maxSegmentLength: 8.0,
           suppressBlank: true,
@@ -221,6 +250,46 @@ class VoiceTranslationService extends ChangeNotifier {
         },
       );
     }
+  }
+
+  /// Builds (or reuses) the ML Kit translator for [bcpCode] -> Indonesian.
+  ///
+  /// Returns null when ML Kit has no model for [bcpCode] or the model cannot
+  /// be downloaded; callers then keep the original transcript visible instead
+  /// of crashing the pipeline.
+  Future<OnDeviceTranslator?> _ensureTranslatorFor(String bcpCode) async {
+    if (bcpCode == TranslateLanguage.indonesian.bcpCode) return null;
+
+    final source = TranslateLanguage.fromRawValue(bcpCode);
+    if (source == null) return null;
+
+    if (_translator != null && _translatorSourceCode == bcpCode) {
+      return _translator;
+    }
+
+    var ready = await _modelManager.isModelDownloaded(source.bcpCode);
+    if (!ready) {
+      ready = await _modelManager
+          .downloadModel(source.bcpCode, isWifiRequired: false)
+          .timeout(const Duration(seconds: 120), onTimeout: () => false);
+    }
+    if (!ready) return null;
+
+    await _rebuildTranslator(bcpCode);
+    return _translator;
+  }
+
+  Future<void> _rebuildTranslator(String bcpCode) async {
+    final source = TranslateLanguage.fromRawValue(bcpCode);
+    if (source == null) return;
+    try {
+      _translator?.close();
+    } catch (_) {}
+    _translator = OnDeviceTranslator(
+      sourceLanguage: source,
+      targetLanguage: TranslateLanguage.indonesian,
+    );
+    _translatorSourceCode = bcpCode;
   }
 
   Future<void> _onNativeCall(MethodCall call) async {
@@ -253,8 +322,8 @@ class VoiceTranslationService extends ChangeNotifier {
         audio,
         isRawPcm: true,
         options: const WhisperOptions(
-          language: 'en',
-          translate: true,
+          language: '',
+          translate: false,
           vad: true,
           maxSegmentLength: 8.0,
           suppressBlank: true,
@@ -267,10 +336,44 @@ class VoiceTranslationService extends ChangeNotifier {
         return;
       }
 
+      final detected = result.language.trim();
+      _detectedLanguageCode = detected;
       _originalText = source;
+
+      final bcp = TranslationLanguageMapper.normalize(detected);
+      if (bcp == null) {
+        // Tidak ada model ML Kit offline untuk bahasa ini: tampilkan teks
+        // transkripsi asli alih-alih menggagalkan seluruh pipeline.
+        _sourceUnsupported = true;
+        _translatedText = source;
+        _setStatus(VoiceTranslationStatus.listening, 'Mendengarkan audio siaran...');
+        return;
+      }
+
+      if (bcp == 'id') {
+        // Sudah Bahasa Indonesia; tidak perlu tahap terjemahan.
+        _sourceUnsupported = false;
+        _translatedText = source;
+        _setStatus(VoiceTranslationStatus.listening, 'Mendengarkan audio siaran...');
+        return;
+      }
+
+      _sourceUnsupported = false;
       _setStatus(VoiceTranslationStatus.translating, 'Menerjemahkan ke Bahasa Indonesia...');
-      final translated = await _translator?.translateText(source) ?? '';
-      _translatedText = translated.trim();
+      final translator = await _ensureTranslatorFor(bcp);
+      if (translator == null) {
+        // Model sumber tidak tersedia offline saat ini; jatuh ke teks asli.
+        _sourceUnsupported = true;
+        _translatedText = source;
+      } else {
+        final translated = (await translator.translateText(source)).trim();
+        if (translated.isEmpty) {
+          _sourceUnsupported = true;
+          _translatedText = source;
+        } else {
+          _translatedText = translated;
+        }
+      }
       _setStatus(VoiceTranslationStatus.listening, 'Mendengarkan audio siaran...');
     } catch (e) {
       _errorText = e.toString();

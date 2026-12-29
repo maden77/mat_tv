@@ -2525,5 +2525,9 @@
   "voiceNoInternalAudio": "Internal audio was not captured on this ROM. Turn on microphone fallback to get subtitles.",
   "@voiceNoInternalAudio": {
     "description": "Hint shown when no internal PCM arrives during internal capture mode."
+  },
+  "voiceUnsupportedLanguage": "This source language has no offline model; showing the original transcript instead of the Indonesian subtitle.",
+  "@voiceUnsupportedLanguage": {
+    "description": "Hint shown when Whisper detects a language ML Kit cannot translate on-device."
   }
 }

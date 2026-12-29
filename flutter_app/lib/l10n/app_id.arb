@@ -2525,5 +2525,9 @@
   "voiceNoInternalAudio": "Audio internal tidak tertangkap di ROM ini. Aktifkan mode mikrofon untuk mendapat subtitle.",
   "@voiceNoInternalAudio": {
     "description": "Peringatan saat capture internal tidak menghasilkan PCM."
+  },
+  "voiceUnsupportedLanguage": "Bahasa sumber ini belum punya model offline; teks asli transkripsi ditampilkan menggantikan subtitle Indonesia.",
+  "@voiceUnsupportedLanguage": {
+    "description": "Peringatan saat Whisper mendeteksi bahasa yang tidak bisa diterjemahkan ML Kit secara offline."
   }
 }

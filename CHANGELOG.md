@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+### Added
+- **Multilingual voice subtitles in Bahasa Indonesia:** the on-device voice
+  translation pipeline now uses the multilingual Whisper `small` model with
+  automatic language detection; ML Kit translates supported source languages
+  (Arabic, Hebrew, Russian, Mandarin, Persian, Turkish, Thai, Vietnamese,
+  Hindi, Urdu, …) directly to Indonesian. Languages without an offline ML Kit
+  model fall back to showing the original transcript instead of stopping the
+  pipeline, and the diagnostic line reports the detected language code.
+
 ### Fixed
 - Saved custom Android playlist repositories participate in refresh; explicitly
   empty lists are preserved and duplicate URLs are fetched once (#342).
