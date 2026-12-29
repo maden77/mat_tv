@@ -32,7 +32,7 @@ class FlutterWhisperPlugin : FlutterPlugin, MethodCallHandler {
     private val transcribeExecutor = Executors.newSingleThreadExecutor()
     private val mainHandler = Handler(Looper.getMainLooper())
 
-    // Recording state (AudioRecord → 16 kHz mono PCM16 WAV).
+    // Recording state (AudioRecord -> 16 kHz mono PCM16 WAV).
     private val recordExecutor = Executors.newSingleThreadExecutor()
     @Volatile private var recording = false
     private var recordFile: File? = null
@@ -81,7 +81,7 @@ class FlutterWhisperPlugin : FlutterPlugin, MethodCallHandler {
             result.success(true)
         } catch (e: UnsatisfiedLinkError) {
             Log.e("FlutterWhisper", "Native whisper library missing", e)
-            result.error("NATIVE_NOT_BUILT", "whisper.cpp native library not bundled yet", null)
+            result.error("NATIVE_NOT_BUILT", "Detail: ${e.message}", null)
         } catch (e: Throwable) {
             // UnsatisfiedLinkError/NoClassDefFoundError are Errors, not Exceptions;
             // let the Dart layer show a graceful error instead of crashing the app.
@@ -92,7 +92,7 @@ class FlutterWhisperPlugin : FlutterPlugin, MethodCallHandler {
 
     private fun transcribeFile(call: MethodCall, result: Result) {
         val audioPath = call.argument<String>("audioPath") ?: return result.error("INVALID_ARGS", "audioPath required", null)
-        val options = call.argument<Map<String, Any>>("options") ?: mutableMapOf()
+        val options = call.argument>("options") ?: mutableMapOf()
         val language = options["language"] as? String ?: ""
 
         val ctx = whisperContext ?: return result.error("NOT_INITIALIZED", "Call initialize first", null)
@@ -101,7 +101,7 @@ class FlutterWhisperPlugin : FlutterPlugin, MethodCallHandler {
             try {
                 val transcriptionResult = ctx.transcribe(audioPath, language)
 
-                val segmentsList = mutableListOf<Map<String, Any>>()
+                val segmentsList = mutableListOf>()
                 for (segment in transcriptionResult.segments) {
                     segmentsList.add(
                         mapOf(
