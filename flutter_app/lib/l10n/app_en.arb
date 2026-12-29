@@ -2474,15 +2474,15 @@
   "@fmstreamUnknownErrorRecovery": {
     "description": "FMStream directory error recovery instructions."
   },
-  "voiceTranslate": "Translate voice",
+  "voiceTranslate": "Indonesian subtitle",
   "@voiceTranslate": {
     "description": "On-device voice translation UI label."
   },
-  "voiceTranslateActive": "Voice translation active",
+  "voiceTranslateActive": "Indonesian subtitle active",
   "@voiceTranslateActive": {
     "description": "On-device voice translation UI label."
   },
-  "voiceTranslatePreparingModels": "Preparing on-device translation models...",
+  "voiceTranslatePreparingModels": "Preparing offline subtitle models...",
   "@voiceTranslatePreparingModels": {
     "description": "On-device voice translation UI label."
   },
@@ -2494,7 +2494,7 @@
   "@voiceTranslateListening": {
     "description": "On-device voice translation UI label."
   },
-  "voiceTranslateTranscribing": "Converting voice to text...",
+  "voiceTranslateTranscribing": "Recognizing broadcast speech...",
   "@voiceTranslateTranscribing": {
     "description": "On-device voice translation UI label."
   },
@@ -2502,7 +2502,7 @@
   "@voiceTranslateTranslating": {
     "description": "On-device voice translation UI label."
   },
-  "voiceTranslateError": "Voice translation error",
+  "voiceTranslateError": "Indonesian subtitle error",
   "@voiceTranslateError": {
     "description": "On-device voice translation UI label."
   },
@@ -2517,5 +2517,21 @@
   "voiceTranslatePermissionDenied": "Audio permission was denied. Enable microphone/audio access in system settings, then retry.",
   "@voiceTranslatePermissionDenied": {
     "description": "On-device voice translation UI label."
+  },
+  "voiceMicMode": "Microphone fallback (hears phone speaker)",
+  "@voiceMicMode": {
+    "description": "Toggle for microphone-based subtitle capture when internal audio capture is blocked."
+  },
+  "voiceNoInternalAudio": "Internal audio was not captured on this ROM. Turn on microphone fallback to get subtitles.",
+  "@voiceNoInternalAudio": {
+    "description": "Hint shown when no internal PCM arrives during internal capture mode."
+  },
+  "voiceUnsupportedLanguage": "This source language has no offline model; showing the original transcript instead of the Indonesian subtitle.",
+  "@voiceUnsupportedLanguage": {
+    "description": "Hint shown when Whisper detects a language ML Kit cannot translate on-device."
+  },
+  "voiceTranslationPending": "Translation model is still downloading or unavailable; the original transcript is shown until the Indonesian subtitle is ready.",
+  "@voiceTranslationPending": {
+    "description": "Hint shown when the ML Kit source-language model has not finished downloading yet."
   }
 }

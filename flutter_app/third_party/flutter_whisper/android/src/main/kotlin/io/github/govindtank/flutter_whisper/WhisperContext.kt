@@ -4,6 +4,17 @@ import android.util.Log
 import kotlin.coroutines.cancellation.CancellationException
 import org.json.JSONObject
 
+/**
+ * Android wrapper for whisper.cpp via JNI.
+ *
+ * Native side is compiled from third_party/whisper.cpp (see
+ * src/main/cpp/CMakeLists.txt). Model must be a ggml-*.bin file;
+ * audio can be wav/mp3/flac/ogg — decoded + resampled to 16 kHz mono natively.
+ *
+ * [onProgress] receives 0..100 during transcription (called from native
+ * thread). [cancel] aborts an in-flight transcription at the next segment
+ * boundary.
+ */
 class WhisperContext(
     modelPath: String,
     private val onProgress: (Int) -> Unit,
@@ -21,6 +32,7 @@ class WhisperContext(
         Log.i(TAG, "whisper context initialized")
     }
 
+    /** Called from native (transcribe worker thread). */
     @Suppress("unused")
     fun onNativeProgress(percent: Int) {
         onProgress(percent)
@@ -31,6 +43,11 @@ class WhisperContext(
     private external fun nativeCancel(handle: Long)
     private external fun nativeFree(handle: Long)
 
+    /**
+     * Transcribes [audioPath] (blocking — call off the main thread).
+     *
+     * @throws CancellationException if [cancel] was called mid-transcription.
+     */
     fun transcribe(audioPath: String, language: String = ""): TranscriptionResult {
         val json = nativeTranscribe(handle, audioPath, language)
         val obj = JSONObject(json)
@@ -59,6 +76,7 @@ class WhisperContext(
         )
     }
 
+    /** Aborts an in-flight transcription. Safe to call from any thread. */
     fun cancel() {
         if (handle != 0L) nativeCancel(handle)
     }

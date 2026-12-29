@@ -1,30 +1,34 @@
 cmake_minimum_required(VERSION 3.18.1)
-project("flutter_whisper_jni" C CXX)
+project(whisper_jni LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# Path ke third_party/whisper.cpp dari android/src/main/cpp/
-set(WHISPER_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../third_party/whisper.cpp")
+set(WHISPER_CPP ${CMAKE_CURRENT_SOURCE_DIR}/../../../../third_party/whisper.cpp)
 
-set(WHISPER_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+# whisper.cpp build options for Android (CPU only).
 set(WHISPER_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+set(WHISPER_BUILD_TESTS OFF CACHE BOOL "" FORCE)
 set(WHISPER_BUILD_SERVER OFF CACHE BOOL "" FORCE)
 set(BUILD_SHARED_LIBS ON CACHE BOOL "" FORCE)
+set(GGML_NATIVE OFF CACHE BOOL "" FORCE)
+set(GGML_OPENMP OFF CACHE BOOL "" FORCE)
+set(GGML_METAL OFF CACHE BOOL "" FORCE)
+set(GGML_ACCELERATE OFF CACHE BOOL "" FORCE)
 
-add_subdirectory("${WHISPER_DIR}" "${CMAKE_CURRENT_BINARY_DIR}/whisper_build")
+add_subdirectory(${WHISPER_CPP} whisper_cpp)
 
-add_library(whisper_jni SHARED
-    whisper_jni.cpp
-)
+# libwhisper_jni.so — JANGAN pakai OUTPUT_NAME whisper agar tidak bentrok dengan libwhisper.so asli.
+add_library(whisper_jni SHARED whisper_jni.cpp)
 
 target_include_directories(whisper_jni PRIVATE
-    "${WHISPER_DIR}/include"
-    "${WHISPER_DIR}/ggml/include"
-    "${CMAKE_CURRENT_SOURCE_DIR}"
+    ${WHISPER_CPP}/include
+    ${WHISPER_CPP}/ggml/include
+    ${WHISPER_CPP}/examples
+    ${CMAKE_CURRENT_SOURCE_DIR}
 )
 
-target_link_libraries(whisper_jni
+target_link_libraries(whisper_jni PRIVATE
     whisper
     ggml
     ggml-cpu

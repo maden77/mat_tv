@@ -5,6 +5,18 @@ import 'package:flutter/services.dart';
 import 'package:flutter_whisper/flutter_whisper.dart';
 import 'package:google_mlkit_translation/google_mlkit_translation.dart';
 
+import 'translation_language_mapper.dart';
+
+/// Thrown when ML Kit language models cannot be downloaded/ready, so the
+/// pipeline reports a user-visible error instead of crashing the player.
+class VoiceModelDownloadException implements Exception {
+  final String message;
+  VoiceModelDownloadException(this.message);
+
+  @override
+  String toString() => message;
+}
+
 /// Lifecycle/status for the optional internal-audio translation pipeline.
 enum VoiceTranslationStatus {
   idle,
@@ -17,12 +29,9 @@ enum VoiceTranslationStatus {
 }
 
 /// Captures the player's internal PCM stream, transcribes it with Whisper,
-/// and translates the English Whisper output into Bahasa Indonesia on-device.
-///
-/// The first run downloads:
-/// * Whisper `small` multilingual model (~461 MB);
-/// * ML Kit English + Indonesian translation models.
-/// All inference runs locally after those models are available.
+/// detects the spoken language on-device, and translates supported source
+/// languages (English, Arabic, Hebrew, Russian, Mandarin, …) into Bahasa
+/// Indonesia with ML Kit on-device translation.
 class VoiceTranslationService extends ChangeNotifier {
   static const MethodChannel _channel = MethodChannel('mattv/translation_capture');
 
@@ -34,6 +43,17 @@ class VoiceTranslationService extends ChangeNotifier {
   final List<int> _pcmBuffer = [];
   bool _processingAudio = false;
   bool _active = false;
+  bool _useMic = false;
+  int _pcmBytes = 0;
+  bool _mlReady = false;
+  bool _translatorReady = false;
+  bool _translationPending = false;
+  String? _lastTranslateError;
+  String? _translatorSourceCode;
+  String? _detectedLanguageCode;
+  bool _sourceUnsupported = false;
+  int _silentTicks = 0;
+  bool _autoFellBack = false;
 
   VoiceTranslationStatus _status = VoiceTranslationStatus.idle;
   String _originalText = '';
@@ -47,6 +67,28 @@ class VoiceTranslationService extends ChangeNotifier {
 
   VoiceTranslationStatus get status => _status;
   bool get isActive => _active;
+  bool get useMic => _useMic;
+  int get pcmBytes => _pcmBytes;
+  bool get mlReady => _mlReady;
+
+  /// BCP-47 code of the language detected by Whisper on the latest segment.
+  String? get detectedLanguageCode => _detectedLanguageCode;
+
+  /// True when the latest segment's language has no offline ML Kit model, so
+  /// the subtitle shows the original transcript instead of a translation.
+  bool get sourceUnsupported => _sourceUnsupported;
+
+  bool get whisperReady => _whisper.isInitialized;
+
+  /// True only when the current source language model is present and the last
+  /// segment was translated rather than shown as the raw transcript.
+  bool get translatorReady => _translatorReady;
+
+  /// True when the latest segment could not be translated yet (model still
+  /// downloading or translation call failed); [translatedText] then holds the
+  /// original transcript temporarily.
+  bool get translationPending => _translationPending;
+  String? get lastTranslateError => _lastTranslateError;
   String get originalText => _originalText;
   String get translatedText => _translatedText;
   String get statusMessage => _statusMessage;
@@ -58,30 +100,39 @@ class VoiceTranslationService extends ChangeNotifier {
       _status == VoiceTranslationStatus.transcribing ||
       _status == VoiceTranslationStatus.translating;
 
-  Future<void> start() async {
+  Future<void> start({bool useMic = false}) async {
     if (_active) return;
+    _useMic = useMic;
     _errorText = null;
-    _setStatus(VoiceTranslationStatus.preparingModels, 'Menyiapkan model terjemahan...');
+    _setStatus(VoiceTranslationStatus.preparingModels, 'Menyiapkan model subtitle...');
 
     try {
       await _ensureModels();
 
       _channel.setMethodCallHandler(_onNativeCall);
       _setStatus(VoiceTranslationStatus.startingCapture, 'Meminta izin capture audio...');
-      final started = await _channel.invokeMethod<bool>('start') ?? false;
+      final started =
+          await _channel.invokeMethod<bool>('start', {'useMic': _useMic}) ?? false;
       if (!started) {
         _setStatus(VoiceTranslationStatus.error, 'Capture audio tidak dapat dimulai.');
         return;
       }
 
       _active = true;
+      _silentTicks = 0;
+      _autoFellBack = false;
+      _detectedLanguageCode = null;
+      _sourceUnsupported = false;
       _setStatus(VoiceTranslationStatus.listening, 'Mendengarkan audio siaran...');
-      _flushTimer = Timer.periodic(_segmentDuration, (_) => _flushSegment());
+      _flushTimer = Timer.periodic(_segmentDuration, (_) {
+        _flushSegment();
+        _watchSilence();
+      });
       notifyListeners();
     } catch (e) {
       _active = false;
       _errorText = e.toString();
-      _setStatus(VoiceTranslationStatus.error, 'Gagal memulai terjemahan suara.');
+      _setStatus(VoiceTranslationStatus.error, 'Gagal memulai subtitle Bahasa Indonesia.');
     }
   }
 
@@ -90,6 +141,13 @@ class VoiceTranslationService extends ChangeNotifier {
     _flushTimer = null;
     _processingAudio = false;
     _pcmBuffer.clear();
+    _pcmBytes = 0;
+    _silentTicks = 0;
+    _detectedLanguageCode = null;
+    _sourceUnsupported = false;
+    _translationPending = false;
+    _translatorReady = false;
+    _lastTranslateError = null;
     _active = false;
     try {
       await _channel.invokeMethod<bool>('stop');
@@ -102,23 +160,85 @@ class VoiceTranslationService extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Switch between internal playback capture and the microphone fallback.
+  Future<void> setUseMic(bool value) async {
+    if (_useMic == value) return;
+    await stop();
+    await start(useMic: value);
+  }
+
+  /// Most ROMs block internal playback capture of this app; after ~9 seconds
+  /// of zero PCM in internal mode, switch once to the microphone fallback.
+  void _watchSilence() {
+    if (!_active || _useMic || _autoFellBack) return;
+    if (_pcmBytes == 0) {
+      _silentTicks++;
+      if (_silentTicks >= 3) {
+        _autoFellBack = true;
+        notifyListeners();
+        unawaited(setUseMic(true));
+      }
+    } else {
+      _silentTicks = 0;
+    }
+  }
+
+  @override
+  void dispose() {
+    try {
+      stop();
+      _translator?.close();
+    } catch (_) {
+      // Best-effort teardown; never let dispose() crash the player route.
+    }
+    _translator = null;
+    try {
+      _whisper.dispose();
+    } catch (_) {}
+    super.dispose();
+  }
+
   Future<void> _ensureModels() async {
-    _setStatus(VoiceTranslationStatus.preparingModels, 'Mengunduh model bahasa Inggris–Indonesia...');
-    await _modelManager.downloadModel(TranslateLanguage.english.bcpCode, isWifiRequired: false);
-    await _modelManager.downloadModel(TranslateLanguage.indonesian.bcpCode, isWifiRequired: false);
-    _translator?.close();
-    _translator = OnDeviceTranslator(
-      sourceLanguage: TranslateLanguage.english,
-      targetLanguage: TranslateLanguage.indonesian,
-    );
+    _setStatus(VoiceTranslationStatus.preparingModels, 'Memeriksa model bahasa...');
+
+    // Target (Bahasa Indonesia) wajib ada: setiap segmen diterjemahkan ke ID.
+    bool idDownloaded = false;
+    try {
+      idDownloaded =
+          await _modelManager.isModelDownloaded(TranslateLanguage.indonesian.bcpCode);
+      if (!idDownloaded) {
+        idDownloaded = await _modelManager
+            .downloadModel(TranslateLanguage.indonesian.bcpCode, isWifiRequired: false)
+            .timeout(const Duration(seconds: 120), onTimeout: () => false);
+      }
+    } catch (_) {
+      idDownloaded = false;
+    }
+
+    if (!idDownloaded) {
+      throw VoiceModelDownloadException(
+        'Model Bahasa Indonesia (ML Kit) tidak siap (id=$idDownloaded). '
+        'Periksa koneksi internet dan layanan Google Play perangkat.',
+      );
+    }
+
+    // Model bahasa sumber (Inggris, Arab, Rusia, dll.) diunduh lazy pada
+    // segmen pertama bahasa tersebut terdeteksi (lihat _ensureTranslatorFor),
+    // supaya startup tidak menunggu unduhan tambahan sebelum capture jalan.
+    _mlReady = true;
 
     if (!_whisper.isInitialized) {
-      _setStatus(VoiceTranslationStatus.preparingModels, 'Mengunduh model Whisper (~461 MB sekali saja)...');
+      // Model `small` multibahasa (~461 MB) karena `base`/`tiny` hanya
+      // Inggris: tanpa model multibahasa, Arab/Ibrani/Rusia/Mandarin gagal
+      // ditranskripsi. Auto-deteksi bahasa (language: '') menggantikan
+      // pemaksaan 'en'.
+      _setStatus(
+          VoiceTranslationStatus.preparingModels, 'Menyiapkan model Whisper multibahasa...');
       await _whisper.initialize(
         model: WhisperModel.small,
         options: const WhisperOptions(
           language: '',
-          translate: true,
+          translate: false,
           vad: true,
           maxSegmentLength: 8.0,
           suppressBlank: true,
@@ -132,12 +252,58 @@ class VoiceTranslationService extends ChangeNotifier {
     }
   }
 
+  /// Builds (or reuses) the ML Kit translator for [bcpCode] -> Indonesian.
+  ///
+  /// Returns null when ML Kit has no model for [bcpCode] or the model cannot
+  /// be downloaded; callers then keep the original transcript visible instead
+  /// of crashing the pipeline.
+  Future<OnDeviceTranslator?> _ensureTranslatorFor(String bcpCode) async {
+    if (bcpCode == TranslateLanguage.indonesian.bcpCode) return null;
+
+    final source = BCP47Code.fromRawValue(bcpCode);
+    if (source == null) return null;
+
+    // Bangun translator untuk bahasa apa pun yang dikenal. ML Kit Android
+    // memanggil downloadModelIfNeeded() pada translateText pertama, jadi
+    // translator tetap dipakai walaupun pengunduhan via ModelManager belum
+    // selesai; segmen berikutnya otomatis diterjemahkan begitu model siap.
+    if (_translator == null || _translatorSourceCode != bcpCode) {
+      await _rebuildTranslator(bcpCode);
+    }
+
+    var ready = await _modelManager
+        .isModelDownloaded(source.bcpCode)
+        .catchError((_) => false);
+    if (!ready) {
+      ready = await _modelManager
+          .downloadModel(source.bcpCode, isWifiRequired: false)
+          .timeout(const Duration(seconds: 180), onTimeout: () => false)
+          .catchError((_) => false);
+    }
+    _translatorReady = ready;
+    return _translator;
+  }
+
+  Future<void> _rebuildTranslator(String bcpCode) async {
+    final source = BCP47Code.fromRawValue(bcpCode);
+    if (source == null) return;
+    try {
+      _translator?.close();
+    } catch (_) {}
+    _translator = OnDeviceTranslator(
+      sourceLanguage: source,
+      targetLanguage: TranslateLanguage.indonesian,
+    );
+    _translatorSourceCode = bcpCode;
+  }
+
   Future<void> _onNativeCall(MethodCall call) async {
     switch (call.method) {
       case 'pcmChunk':
         final bytes = call.arguments;
         if (bytes is Uint8List && bytes.isNotEmpty) {
           _pcmBuffer.addAll(bytes);
+          _pcmBytes += bytes.length;
         }
         break;
       case 'captureError':
@@ -149,8 +315,7 @@ class VoiceTranslationService extends ChangeNotifier {
 
   Future<void> _flushSegment() async {
     if (_processingAudio || !_active || _pcmBuffer.isEmpty) return;
-    final expectedBytes = _bytesPerSecond * _segmentDuration.inSeconds;
-    if (_pcmBuffer.length < expectedBytes ~/ 2) return;
+    if (_pcmBuffer.length < _bytesPerSecond) return;
 
     _processingAudio = true;
     final Uint8List audio = Uint8List.fromList(_pcmBuffer);
@@ -163,7 +328,7 @@ class VoiceTranslationService extends ChangeNotifier {
         isRawPcm: true,
         options: const WhisperOptions(
           language: '',
-          translate: true,
+          translate: false,
           vad: true,
           maxSegmentLength: 8.0,
           suppressBlank: true,
@@ -176,10 +341,62 @@ class VoiceTranslationService extends ChangeNotifier {
         return;
       }
 
+      final detected = result.language.trim();
+      _detectedLanguageCode = detected;
       _originalText = source;
+
+      final bcp = TranslationLanguageMapper.normalize(detected);
+      if (bcp == null) {
+        // Tidak ada model ML Kit offline untuk bahasa ini: tampilkan teks
+        // transkripsi asli alih-alih menggagalkan seluruh pipeline.
+        _sourceUnsupported = true;
+        _translationPending = false;
+        _translatorReady = false;
+        _translatedText = source;
+        _setStatus(VoiceTranslationStatus.listening, 'Mendengarkan audio siaran...');
+        return;
+      }
+
+      if (bcp == 'id') {
+        // Sudah Bahasa Indonesia; tidak perlu tahap terjemahan.
+        _sourceUnsupported = false;
+        _translationPending = false;
+        _translatorReady = true;
+        _translatedText = source;
+        _setStatus(VoiceTranslationStatus.listening, 'Mendengarkan audio siaran...');
+        return;
+      }
+
+      _sourceUnsupported = false;
+      _translationPending = false;
+      _lastTranslateError = null;
       _setStatus(VoiceTranslationStatus.translating, 'Menerjemahkan ke Bahasa Indonesia...');
-      final translated = await _translator?.translateText(source) ?? '';
-      _translatedText = translated.trim();
+      final translator = await _ensureTranslatorFor(bcp);
+      if (translator == null) {
+        // Tidak ada model ML Kit yang dikenal untuk kode ini; tampilkan asli.
+        _sourceUnsupported = true;
+        _translatedText = source;
+      } else {
+        try {
+          final translated = (await translator.translateText(source)).trim();
+          if (translated.isEmpty) {
+            _translationPending = true;
+            _translatedText = source;
+          } else {
+            _translatorReady = true;
+            _translationPending = false;
+            _translatedText = translated;
+          }
+        } catch (e) {
+          // Model sumber belum siap / unduhan gagal: jangan tampilkan error
+          // merah yang mematikan seluruh pipeline; segmen berikutnya mencoba
+          // lagi setelah ML Kit menyelesaikan unduhan di latar belakang.
+          _translationPending = true;
+          _translatorReady = false;
+          _lastTranslateError = e.toString();
+          _translatedText = source;
+        }
+      }
       _setStatus(VoiceTranslationStatus.listening, 'Mendengarkan audio siaran...');
     } catch (e) {
       _errorText = e.toString();
@@ -194,14 +411,5 @@ class VoiceTranslationService extends ChangeNotifier {
     _status = status;
     _statusMessage = message;
     notifyListeners();
-  }
-
-  @override
-  void dispose() {
-    stop();
-    _translator?.close();
-    _translator = null;
-    _whisper.dispose();
-    super.dispose();
   }
 }

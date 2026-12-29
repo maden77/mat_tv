@@ -1,18 +1,8 @@
 group = "io.github.govindtank.flutter_whisper"
 version = "0.1.0"
 
-buildscript {
-    ext.kotlin_version = "1.9.22"
-    repositories {
-        google()
-        mavenCentral()
-    }
-    dependencies {
-        classpath "com.android.tools.build:gradle:7.3.0"
-        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
-    }
-}
-
+// AGP and Kotlin plugin versions come from the root project (flutter_app/android/settings.gradle).
+// A legacy buildscript classpath here pins AGP 7.3.0 / Kotlin 1.9.22 and breaks Gradle 9 / AGP 9.5.
 allprojects {
     repositories {
         google()
@@ -24,20 +14,18 @@ apply plugin: "com.android.library"
 apply plugin: "kotlin-android"
 
 android {
-    if (project.android.hasProperty("namespace")) {
-        namespace = "io.github.govindtank.flutter_whisper"
-    }
+    namespace = "io.github.govindtank.flutter_whisper"
+    compileSdk = 36
 
-    compileSdk = 34
     ndkVersion = "26.1.10909125"
 
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_1_8
-        targetCompatibility = JavaVersion.VERSION_1_8
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
     }
 
     kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_1_8
+        jvmTarget = JavaVersion.VERSION_17
     }
 
     sourceSets {
@@ -52,6 +40,7 @@ android {
         externalNativeBuild {
             cmake {
                 cppFlags "-std=c++17"
+                arguments "-DANDROID_STL=c++_shared"
             }
         }
     }
@@ -59,6 +48,7 @@ android {
     externalNativeBuild {
         cmake {
             path "src/main/cpp/CMakeLists.txt"
+            version "3.22.1"
         }
     }
 }
