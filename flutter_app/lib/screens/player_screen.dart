@@ -160,15 +160,18 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
     final kb = (s.pcmBytes / 1024).toStringAsFixed(0);
     final whisper = s.whisperReady ? 'siap' : 'unduh';
     final ml = s.mlReady ? 'siap' : 'unduh';
+    final tl = s.translatorReady ? 'siap' : 'unduh';
     final lang = s.detectedLanguageCode?.isNotEmpty == true
         ? s.detectedLanguageCode!
         : '?';
-    return '$mode • PCM $kb KB • lang=$lang • Whisper $whisper • MLKit $ml';
+    return '$mode • PCM $kb KB • lang=$lang • Whisper $whisper • MLKit $ml • TL $tl';
   }
 
   Widget _buildVoiceTranslationOverlay() {
     final service = _voiceTranslationService;
-    final show = service.isActive || service.status == VoiceTranslationStatus.error;
+    // Tampilkan overlay sejak persiapan model (progress unduhan terlihat),
+    // bukan hanya setelah capture aktif.
+    final show = service.status != VoiceTranslationStatus.idle;
     if (!show) return const SizedBox.shrink();
 
     final error = service.errorText ?? service.statusMessage;
@@ -220,19 +223,38 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
                   ),
               ],
             ),
-            // Subtitle menampilkan hasil terjemahan Bahasa Indonesia. Untuk
-            // bahasa tanpa model ML Kit offline, teks asli transkripsi yang
-            // ditampilkan (lihat hint `voiceUnsupportedLanguage`).
+            // Subtitle menampilkan hasil terjemahan Bahasa Indonesia. Saat
+            // model sumber belum siap atau bahasa tak didukung, teks asli
+            // transkripsi tampil lebih pudar disertai penjelasan, supaya tidak
+            // dikira subtitle bawaan siaran.
             if (service.translatedText.isNotEmpty) ...[
               const SizedBox(height: 6),
               Text(
                 service.translatedText,
-                style: const TextStyle(
-                  color: Colors.white,
+                style: TextStyle(
+                  color: (service.sourceUnsupported || service.translationPending)
+                      ? Colors.white70
+                      : Colors.white,
                   fontSize: 15,
                   fontWeight: FontWeight.w600,
                   height: 1.35,
                 ),
+              ),
+            ],
+            if (service.isActive && service.sourceUnsupported) ...[
+              const SizedBox(height: 4),
+              Text(
+                context.l10n.voiceUnsupportedLanguage,
+                style: const TextStyle(color: Colors.orangeAccent, fontSize: 11),
+              ),
+            ],
+            if (service.isActive &&
+                !service.sourceUnsupported &&
+                service.translationPending) ...[
+              const SizedBox(height: 4),
+              Text(
+                context.l10n.voiceTranslationPending,
+                style: const TextStyle(color: Colors.orangeAccent, fontSize: 11),
               ),
             ],
             if (_showControls && service.isActive) ...[
@@ -254,26 +276,15 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
                   ),
                 ],
               ),
-              if (!service.useMic && service.pcmBytes == 0) ...[
-                const SizedBox(height: 4),
-                Text(
-                  context.l10n.voiceNoInternalAudio,
-                  style: const TextStyle(
-                    color: Colors.orangeAccent,
-                    fontSize: 11,
-                  ),
-                ),
-              ],
-              if (service.sourceUnsupported) ...[
-                const SizedBox(height: 4),
-                Text(
-                  context.l10n.voiceUnsupportedLanguage,
-                  style: const TextStyle(
-                    color: Colors.orangeAccent,
-                    fontSize: 11,
-                  ),
-                ),
-              ],
+            ],
+            if (service.isActive && !service.useMic && service.pcmBytes == 0) ...[
+              const SizedBox(height: 4),
+              Text(
+                context.l10n.voiceNoInternalAudio,
+                style: const TextStyle(color: Colors.orangeAccent, fontSize: 11),
+              ),
+            ],
+            if (service.isActive) ...[
               const SizedBox(height: 4),
               Text(
                 _voiceDiagnosticLine(),

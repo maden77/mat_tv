@@ -46,6 +46,9 @@ class VoiceTranslationService extends ChangeNotifier {
   bool _useMic = false;
   int _pcmBytes = 0;
   bool _mlReady = false;
+  bool _translatorReady = false;
+  bool _translationPending = false;
+  String? _lastTranslateError;
   String? _translatorSourceCode;
   String? _detectedLanguageCode;
   bool _sourceUnsupported = false;
@@ -76,6 +79,16 @@ class VoiceTranslationService extends ChangeNotifier {
   bool get sourceUnsupported => _sourceUnsupported;
 
   bool get whisperReady => _whisper.isInitialized;
+
+  /// True only when the current source language model is present and the last
+  /// segment was translated rather than shown as the raw transcript.
+  bool get translatorReady => _translatorReady;
+
+  /// True when the latest segment could not be translated yet (model still
+  /// downloading or translation call failed); [translatedText] then holds the
+  /// original transcript temporarily.
+  bool get translationPending => _translationPending;
+  String? get lastTranslateError => _lastTranslateError;
   String get originalText => _originalText;
   String get translatedText => _translatedText;
   String get statusMessage => _statusMessage;
@@ -132,6 +145,9 @@ class VoiceTranslationService extends ChangeNotifier {
     _silentTicks = 0;
     _detectedLanguageCode = null;
     _sourceUnsupported = false;
+    _translationPending = false;
+    _translatorReady = false;
+    _lastTranslateError = null;
     _active = false;
     try {
       await _channel.invokeMethod<bool>('stop');
@@ -206,25 +222,9 @@ class VoiceTranslationService extends ChangeNotifier {
       );
     }
 
-    // Inggris adalah sumber siaran paling umum; modelnya best-effort dan
-    // translator en->id dipakai ulang. Model bahasa lain diunduh lazily saat
-    // bahasa tersebut terdeteksi pada segmen pertama.
-    bool enDownloaded = false;
-    try {
-      enDownloaded =
-          await _modelManager.isModelDownloaded(TranslateLanguage.english.bcpCode);
-      if (!enDownloaded) {
-        enDownloaded = await _modelManager
-            .downloadModel(TranslateLanguage.english.bcpCode, isWifiRequired: false)
-            .timeout(const Duration(seconds: 120), onTimeout: () => false);
-      }
-    } catch (_) {
-      enDownloaded = false;
-    }
-
-    if (enDownloaded) {
-      await _rebuildTranslator(TranslateLanguage.english.bcpCode);
-    }
+    // Model bahasa sumber (Inggris, Arab, Rusia, dll.) diunduh lazy pada
+    // segmen pertama bahasa tersebut terdeteksi (lihat _ensureTranslatorFor),
+    // supaya startup tidak menunggu unduhan tambahan sebelum capture jalan.
     _mlReady = true;
 
     if (!_whisper.isInitialized) {
@@ -263,19 +263,24 @@ class VoiceTranslationService extends ChangeNotifier {
     final source = BCP47Code.fromRawValue(bcpCode);
     if (source == null) return null;
 
-    if (_translator != null && _translatorSourceCode == bcpCode) {
-      return _translator;
+    // Bangun translator untuk bahasa apa pun yang dikenal. ML Kit Android
+    // memanggil downloadModelIfNeeded() pada translateText pertama, jadi
+    // translator tetap dipakai walaupun pengunduhan via ModelManager belum
+    // selesai; segmen berikutnya otomatis diterjemahkan begitu model siap.
+    if (_translator == null || _translatorSourceCode != bcpCode) {
+      await _rebuildTranslator(bcpCode);
     }
 
-    var ready = await _modelManager.isModelDownloaded(source.bcpCode);
+    var ready = await _modelManager
+        .isModelDownloaded(source.bcpCode)
+        .catchError((_) => false);
     if (!ready) {
       ready = await _modelManager
           .downloadModel(source.bcpCode, isWifiRequired: false)
-          .timeout(const Duration(seconds: 120), onTimeout: () => false);
+          .timeout(const Duration(seconds: 180), onTimeout: () => false)
+          .catchError((_) => false);
     }
-    if (!ready) return null;
-
-    await _rebuildTranslator(bcpCode);
+    _translatorReady = ready;
     return _translator;
   }
 
@@ -345,6 +350,8 @@ class VoiceTranslationService extends ChangeNotifier {
         // Tidak ada model ML Kit offline untuk bahasa ini: tampilkan teks
         // transkripsi asli alih-alih menggagalkan seluruh pipeline.
         _sourceUnsupported = true;
+        _translationPending = false;
+        _translatorReady = false;
         _translatedText = source;
         _setStatus(VoiceTranslationStatus.listening, 'Mendengarkan audio siaran...');
         return;
@@ -353,25 +360,41 @@ class VoiceTranslationService extends ChangeNotifier {
       if (bcp == 'id') {
         // Sudah Bahasa Indonesia; tidak perlu tahap terjemahan.
         _sourceUnsupported = false;
+        _translationPending = false;
+        _translatorReady = true;
         _translatedText = source;
         _setStatus(VoiceTranslationStatus.listening, 'Mendengarkan audio siaran...');
         return;
       }
 
       _sourceUnsupported = false;
+      _translationPending = false;
+      _lastTranslateError = null;
       _setStatus(VoiceTranslationStatus.translating, 'Menerjemahkan ke Bahasa Indonesia...');
       final translator = await _ensureTranslatorFor(bcp);
       if (translator == null) {
-        // Model sumber tidak tersedia offline saat ini; jatuh ke teks asli.
+        // Tidak ada model ML Kit yang dikenal untuk kode ini; tampilkan asli.
         _sourceUnsupported = true;
         _translatedText = source;
       } else {
-        final translated = (await translator.translateText(source)).trim();
-        if (translated.isEmpty) {
-          _sourceUnsupported = true;
+        try {
+          final translated = (await translator.translateText(source)).trim();
+          if (translated.isEmpty) {
+            _translationPending = true;
+            _translatedText = source;
+          } else {
+            _translatorReady = true;
+            _translationPending = false;
+            _translatedText = translated;
+          }
+        } catch (e) {
+          // Model sumber belum siap / unduhan gagal: jangan tampilkan error
+          // merah yang mematikan seluruh pipeline; segmen berikutnya mencoba
+          // lagi setelah ML Kit menyelesaikan unduhan di latar belakang.
+          _translationPending = true;
+          _translatorReady = false;
+          _lastTranslateError = e.toString();
           _translatedText = source;
-        } else {
-          _translatedText = translated;
         }
       }
       _setStatus(VoiceTranslationStatus.listening, 'Mendengarkan audio siaran...');

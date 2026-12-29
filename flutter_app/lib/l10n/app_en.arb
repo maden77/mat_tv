@@ -2529,5 +2529,9 @@
   "voiceUnsupportedLanguage": "This source language has no offline model; showing the original transcript instead of the Indonesian subtitle.",
   "@voiceUnsupportedLanguage": {
     "description": "Hint shown when Whisper detects a language ML Kit cannot translate on-device."
+  },
+  "voiceTranslationPending": "Translation model is still downloading or unavailable; the original transcript is shown until the Indonesian subtitle is ready.",
+  "@voiceTranslationPending": {
+    "description": "Hint shown when the ML Kit source-language model has not finished downloading yet."
   }
 }
