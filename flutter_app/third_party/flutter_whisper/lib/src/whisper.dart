@@ -72,10 +72,27 @@ class Whisper {
       await _engine!.initialize(modelPath: modelPath, options: options);
       _loadedModel = model;
       _isInitialized = true;
+      _cleanupUnusedLargeModel(model);
     } catch (e) {
       _isInitialized = false;
       _loadedModel = null;
       rethrow;
+    }
+  }
+
+  /// Hapus model `small` F32 (~488 MB) yang mungkin terpasang dari build lama
+  /// saat pengguna kini memakai model yang lebih ringan, agar tidak memenuhi
+  /// penyimpanan. Bukan kegagalan bila file tidak ada / tidak bisa dihapus.
+  void _cleanupUnusedLargeModel(WhisperModel active) {
+    if (active == WhisperModel.small || _downloadDir == null) return;
+    try {
+      final modelDir = Directory('${_downloadDir!}/models');
+      for (final name in ['small.bin', 'small.bin.part']) {
+        final file = File('${modelDir.path}/$name');
+        if (file.existsSync()) file.deleteSync();
+      }
+    } catch (_) {
+      // Best-effort cleanup; tidak boleh menggagalkan inisialisasi model.
     }
   }
 
