@@ -984,6 +984,9 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
       return;
     }
 
+    // Hentikan capture/subtitle lama sebelum saluran berubah; bahasa yang
+    // terkunci tidak terbawa ke program dengan bahasa lain.
+    unawaited(_voiceTranslationService.stop());
     _disposeController();
     Navigator.pushReplacement(
       context,
