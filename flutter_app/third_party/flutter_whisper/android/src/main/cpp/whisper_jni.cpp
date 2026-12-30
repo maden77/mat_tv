@@ -88,7 +88,11 @@ static std::string json_escape(const std::string& s) {
     return out;
 }
 
-static std::string transcribe_pcm_json(whisper_context* ctx, const std::vector<float>& pcm, const std::string& language) {
+static std::string transcribe_pcm_json(
+    whisper_context* ctx,
+    const std::vector<float>& pcm,
+    const std::string& language,
+    bool streaming) {
     if (pcm.empty()) {
         return "{\"error\":\"empty audio segment\"}";
     }
@@ -99,7 +103,15 @@ static std::string transcribe_pcm_json(whisper_context* ctx, const std::vector<f
     params.print_special = false;
     params.print_timestamps = false;
     params.n_threads = 4;
-    params.single_segment = false;
+    // Segment pendek untuk subtitle langsung diproses terpisah: jangan pakai
+    // konteks teks sebelumnya (mencegah pengulangan halusinasi) dan batasi
+    // panjang segmen agar tidak muncul satu paragraf panjang di layar.
+    params.no_context = streaming;
+    params.single_segment = streaming;
+    params.max_len = streaming ? 96 : 0;
+    params.split_on_word = streaming;
+    params.suppress_blank = true;
+    params.temperature = 0.0f;
     params.progress_callback = progress_cb;
     params.abort_callback = abort_cb;
     if (language.empty()) {
@@ -154,7 +166,7 @@ static std::string transcribe_json(whisper_context* ctx, const std::string& path
         std::string escaped = json_escape(detail);
         return "{\"error\":\"" + escaped + "\"}";
     }
-    return transcribe_pcm_json(ctx, pcm, language);
+    return transcribe_pcm_json(ctx, pcm, language, false);
 }
 
 // ---- JNI exports (perhatikan flutter_1whisper) ----
@@ -252,7 +264,7 @@ Java_io_github_govindtank_flutter_1whisper_WhisperContext_nativeTranscribePcm(
         env->ReleaseStringUTFChars(jlang, clang);
     }
 
-    std::string result = transcribe_pcm_json(ctx, pcm, language);
+    std::string result = transcribe_pcm_json(ctx, pcm, language, true);
     return env->NewStringUTF(result.c_str());
 }
 

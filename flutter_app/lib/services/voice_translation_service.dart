@@ -40,6 +40,7 @@ class VoiceTranslationService extends ChangeNotifier {
   OnDeviceTranslator? _translator;
 
   Timer? _flushTimer;
+  Timer? _captionTimer;
   final List<int> _pcmBuffer = [];
   bool _processingAudio = false;
   bool _active = false;
@@ -51,6 +52,9 @@ class VoiceTranslationService extends ChangeNotifier {
   String? _lastTranslateError;
   String? _translatorSourceCode;
   String? _detectedLanguageCode;
+  String? _lockedLanguageCode;
+  final Map<String, int> _languageVotes = {};
+  DateTime? _captionUpdatedAt;
   bool _sourceUnsupported = false;
   int _silentTicks = 0;
   bool _autoFellBack = false;
@@ -62,10 +66,14 @@ class VoiceTranslationService extends ChangeNotifier {
   String? _errorText;
 
   // Capture internal AudioRecord jalan di 48 kHz mono 16-bit (laju paling
-  // didukung di perangkat); native Whisper meresampling ke 16 kHz.
+  // didukung di perangkat); native Whisper meresampling ke 16 kHz. Buffer
+  // sengaja dibatasi agar HP tidak tertinggi menumpuk audio saat prosesor
+  // Whisper masih sibuk; yang lama dibuang dan yang terbaru yang diproses.
   static const int _sampleRate = 48000;
   static const int _bytesPerSecond = _sampleRate * 2; // 16-bit PCM mono
-  static const Duration _segmentDuration = Duration(seconds: 3);
+  static const int _maxBufferBytes = _bytesPerSecond * 4;
+  static const int _processBytes = _bytesPerSecond * 2;
+  static const Duration _segmentDuration = Duration(milliseconds: 1800);
 
   VoiceTranslationStatus get status => _status;
   bool get isActive => _active;
@@ -124,7 +132,12 @@ class VoiceTranslationService extends ChangeNotifier {
       _silentTicks = 0;
       _autoFellBack = false;
       _detectedLanguageCode = null;
+      _lockedLanguageCode = null;
+      _languageVotes.clear();
       _sourceUnsupported = false;
+      _captionUpdatedAt = null;
+      _captionTimer?.cancel();
+      _captionTimer = Timer.periodic(const Duration(seconds: 1), (_) => _expireCaption());
       _setStatus(VoiceTranslationStatus.listening, 'Mendengarkan audio siaran...');
       _flushTimer = Timer.periodic(_segmentDuration, (_) {
         _flushSegment();
@@ -153,15 +166,20 @@ class VoiceTranslationService extends ChangeNotifier {
   Future<void> stop() async {
     _flushTimer?.cancel();
     _flushTimer = null;
+    _captionTimer?.cancel();
+    _captionTimer = null;
     _processingAudio = false;
     _pcmBuffer.clear();
     _pcmBytes = 0;
     _silentTicks = 0;
     _detectedLanguageCode = null;
+    _lockedLanguageCode = null;
+    _languageVotes.clear();
     _sourceUnsupported = false;
     _translationPending = false;
     _translatorReady = false;
     _lastTranslateError = null;
+    _captionUpdatedAt = null;
     _active = false;
     try {
       await _channel.invokeMethod<bool>('stop');
@@ -201,6 +219,80 @@ class VoiceTranslationService extends ChangeNotifier {
       _whisper.dispose();
     } catch (_) {}
     super.dispose();
+  }
+
+  void _appendPcm(Uint8List bytes) {
+    _pcmBuffer.addAll(bytes);
+    // Buang audio lama bila pemrosesan Whisper ketinggalan; caption harus selalu
+    // mengikuti suara terbaru, bukan antrean transkripsi yang lambat.
+    if (_pcmBuffer.length > _maxBufferBytes) {
+      _pcmBuffer.removeRange(0, _pcmBuffer.length - _maxBufferBytes);
+    }
+    _pcmBytes = _pcmBuffer.length;
+  }
+
+  /// Subtitle gaya bioskop: hilangkan teks lama bila tidak ada dialog baru
+  /// selama beberapa detik, agar layar tidak dipenuhi riwayat terjemahan.
+  void _expireCaption() {
+    if (!_active || _processingAudio) return;
+    final updatedAt = _captionUpdatedAt;
+    if (updatedAt != null &&
+        DateTime.now().difference(updatedAt).inSeconds >= 4 &&
+        _translatedText.isNotEmpty) {
+      _translatedText = '';
+      notifyListeners();
+    }
+  }
+
+  void _showCaption(String text) {
+    final clean = text.trim();
+    _translatedText = clean;
+    if (clean.isNotEmpty) _captionUpdatedAt = DateTime.now();
+  }
+
+  String? _majorityLanguage() {
+    if (_languageVotes.isEmpty) return null;
+    String bestCode = _languageVotes.keys.first;
+    var bestCount = _languageVotes[bestCode] ?? 0;
+    var total = 0;
+    for (final entry in _languageVotes.entries) {
+      total += entry.value;
+      if (entry.value > bestCount) {
+        bestCode = entry.key;
+        bestCount = entry.value;
+      }
+    }
+    if (bestCount >= 3 && bestCount * 2 >= total) return bestCode;
+    return null;
+  }
+
+  /// Bersihkan tag narasi `[Music]`, `[suara]`, baris ganda, dan spasi/baris
+  /// berlebih. Whisper base kadang menambahkan label suara atau mengulang
+  /// frasa pendek saat audio siaran sedikit bising.
+  String _cleanCaptionText(String raw) {
+    var text = raw
+        .replaceAll(RegExp(r'[\r\n]+'), ' ')
+        .replaceAll(RegExp(r'\s+'), ' ')
+        .trim();
+    text = text
+        .replaceAll(RegExp(r'\[[^\[\]\n]{0,120}\]'), ' ')
+        .replaceAll(RegExp(r'\s+'), ' ')
+        .trim();
+
+    final sentences = text
+        .split(RegExp(r'[.!?]+\s+'))
+        .map((part) => part.trim())
+        .where((part) => part.isNotEmpty)
+        .toList();
+    final seen = <String>{};
+    final kept = <String>[];
+    for (final sentence in sentences) {
+      final key = sentence.toLowerCase().replaceAll(RegExp(r'[^a-z0-9 ]'), '');
+      if (key.isEmpty || seen.add(key)) kept.add(sentence);
+    }
+    if (kept.isEmpty) return text;
+    final cleaned = kept.join(' ');
+    return cleaned.length > 420 ? cleaned.substring(0, 420).trim() : cleaned;
   }
 
   Future<void> _ensureModels() async {
@@ -314,8 +406,7 @@ class VoiceTranslationService extends ChangeNotifier {
       case 'pcmChunk':
         final bytes = call.arguments;
         if (bytes is Uint8List && bytes.isNotEmpty) {
-          _pcmBuffer.addAll(bytes);
-          _pcmBytes += bytes.length;
+          _appendPcm(bytes);
         }
         break;
       case 'captureError':
@@ -327,11 +418,15 @@ class VoiceTranslationService extends ChangeNotifier {
 
   Future<void> _flushSegment() async {
     if (_processingAudio || !_active || _pcmBuffer.isEmpty) return;
-    if (_pcmBuffer.length < _bytesPerSecond) return;
+    if (_pcmBuffer.length < (_bytesPerSecond * 3 ~/ 4)) return;
 
     _processingAudio = true;
-    final Uint8List audio = Uint8List.fromList(_pcmBuffer);
+    final takeCount = _pcmBuffer.length <= _processBytes
+        ? _pcmBuffer.length
+        : _pcmBuffer.length - _processBytes;
+    final audio = Uint8List.fromList(_pcmBuffer.sublist(takeCount));
     _pcmBuffer.clear();
+    _pcmBytes = 0;
 
     try {
       _setStatus(VoiceTranslationStatus.transcribing, 'Mengubah suara menjadi teks...');
@@ -341,8 +436,8 @@ class VoiceTranslationService extends ChangeNotifier {
       final result = await _whisper.transcribePcm(
         audio,
         sampleRate: _sampleRate,
-        options: const WhisperOptions(
-          language: '',
+        options: WhisperOptions(
+          language: _lockedLanguageCode ?? '',
           translate: false,
           vad: true,
           maxSegmentLength: 8.0,
@@ -350,7 +445,15 @@ class VoiceTranslationService extends ChangeNotifier {
         ),
       );
 
-      final source = result.text.trim();
+      final segments = result.segments
+          .where((segment) => segment.text.trim().isNotEmpty)
+          .toList();
+      final rawSource = segments.length >= 2
+          ? segments.sublist(segments.length - 2).map((e) => e.text.trim()).join(' ')
+          : segments.isEmpty
+              ? result.text.trim()
+              : segments.last.text.trim();
+      final source = _cleanCaptionText(rawSource);
       if (source.isEmpty) {
         _setStatus(VoiceTranslationStatus.listening, 'Mendengarkan audio siaran...');
         return;
@@ -360,14 +463,20 @@ class VoiceTranslationService extends ChangeNotifier {
       _detectedLanguageCode = detected;
       _originalText = source;
 
-      final bcp = TranslationLanguageMapper.normalize(detected);
+      final detectedBcp = TranslationLanguageMapper.normalize(detected);
+      if (detectedBcp != null) {
+        _languageVotes[detectedBcp] = (_languageVotes[detectedBcp] ?? 0) + 1;
+        _lockedLanguageCode ??= _majorityLanguage();
+      }
+      final bcp = _lockedLanguageCode ?? detectedBcp;
+
       if (bcp == null) {
         // Tidak ada model ML Kit offline untuk bahasa ini: tampilkan teks
         // transkripsi asli alih-alih menggagalkan seluruh pipeline.
         _sourceUnsupported = true;
         _translationPending = false;
         _translatorReady = false;
-        _translatedText = source;
+        _showCaption(source);
         _setStatus(VoiceTranslationStatus.listening, 'Mendengarkan audio siaran...');
         return;
       }
@@ -377,7 +486,7 @@ class VoiceTranslationService extends ChangeNotifier {
         _sourceUnsupported = false;
         _translationPending = false;
         _translatorReady = true;
-        _translatedText = source;
+        _showCaption(source);
         _setStatus(VoiceTranslationStatus.listening, 'Mendengarkan audio siaran...');
         return;
       }
@@ -390,17 +499,17 @@ class VoiceTranslationService extends ChangeNotifier {
       if (translator == null) {
         // Tidak ada model ML Kit yang dikenal untuk kode ini; tampilkan asli.
         _sourceUnsupported = true;
-        _translatedText = source;
+        _showCaption(source);
       } else {
         try {
-          final translated = (await translator.translateText(source)).trim();
+          final translated = _cleanCaptionText(await translator.translateText(source));
           if (translated.isEmpty) {
             _translationPending = true;
-            _translatedText = source;
+            _showCaption(source);
           } else {
             _translatorReady = true;
             _translationPending = false;
-            _translatedText = translated;
+            _showCaption(translated);
           }
         } catch (e) {
           // Model sumber belum siap / unduhan gagal: jangan tampilkan error
@@ -409,7 +518,7 @@ class VoiceTranslationService extends ChangeNotifier {
           _translationPending = true;
           _translatorReady = false;
           _lastTranslateError = e.toString();
-          _translatedText = source;
+          _showCaption(source);
         }
       }
       _setStatus(VoiceTranslationStatus.listening, 'Mendengarkan audio siaran...');

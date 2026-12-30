@@ -156,105 +156,135 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
 
   Widget _buildVoiceTranslationOverlay() {
     final service = _voiceTranslationService;
-    // Tampilkan overlay sejak persiapan model (progress unduhan terlihat),
-    // bukan hanya setelah capture aktif.
-    final show = service.status != VoiceTranslationStatus.idle;
-    if (!show) return const SizedBox.shrink();
+    if (service.status == VoiceTranslationStatus.idle) {
+      return const SizedBox.shrink();
+    }
 
-    final error = service.errorText ?? service.statusMessage;
-    return Positioned(
-      left: 12,
-      right: 12,
-      bottom: _showControls ? 140 : 20,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-        decoration: BoxDecoration(
-          color: Colors.black.withOpacity(0.78),
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(
-            color: service.status == VoiceTranslationStatus.error
-                ? Colors.redAccent
-                : Colors.lightGreenAccent.withOpacity(0.45),
-          ),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Icon(
-                  service.status == VoiceTranslationStatus.error
-                      ? Icons.error_outline
-                      : Icons.subtitles,
-                  color: service.status == VoiceTranslationStatus.error
-                      ? Colors.redAccent
-                      : Colors.lightGreenAccent,
-                  size: 18,
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    service.statusMessage.isNotEmpty &&
-                            service.status != VoiceTranslationStatus.error
-                        ? service.statusMessage
-                        : _voiceStatusLabel(),
-                    style: const TextStyle(color: Colors.white, fontSize: 12),
-                  ),
-                ),
-                if (service.isBusy)
+    final children = <Widget>[];
+
+    // Indikator ringan hanya saat menyiapkan/mengunduh model. Selama dialog
+    // berlangsung layar tidak menampilkan baris status, hanya subtitle.
+    if (service.status == VoiceTranslationStatus.preparingModels ||
+        service.status == VoiceTranslationStatus.startingCapture) {
+      final message = service.statusMessage.isNotEmpty
+          ? service.statusMessage
+          : _voiceStatusLabel();
+      children.add(
+        Positioned(
+          top: 64,
+          left: 24,
+          right: 24,
+          child: Center(
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              decoration: BoxDecoration(
+                color: Colors.black.withOpacity(0.68),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
                   const SizedBox(
-                    width: 14,
-                    height: 14,
+                    width: 13,
+                    height: 13,
                     child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
                   ),
-              ],
+                  const SizedBox(width: 8),
+                  Flexible(
+                    child: Text(
+                      message,
+                      style: const TextStyle(color: Colors.white, fontSize: 12),
+                    ),
+                  ),
+                ],
+              ),
             ),
-            // Subtitle menampilkan hasil terjemahan Bahasa Indonesia. Saat
-            // model sumber belum siap atau bahasa tak didukung, teks asli
-            // transkripsi tampil lebih pudar disertai penjelasan, supaya tidak
-            // dikira subtitle bawaan siaran.
-            if (service.translatedText.isNotEmpty) ...[
-              const SizedBox(height: 6),
-              Text(
-                service.translatedText,
+          ),
+        ),
+      );
+    }
+
+    final error = service.errorText;
+    if (error != null && error.isNotEmpty) {
+      children.add(
+        Positioned(
+          top: 108,
+          left: 24,
+          right: 24,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+            decoration: BoxDecoration(
+              color: Colors.redAccent.withOpacity(0.88),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Text(
+              error,
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(color: Colors.white, fontSize: 12),
+            ),
+          ),
+        ),
+      );
+    }
+
+    final caption = service.translatedText.trim();
+    if (caption.isNotEmpty) {
+      children.add(
+        Positioned(
+          left: 24,
+          right: 24,
+          bottom: _showControls ? 124 : 28,
+          child: Align(
+            alignment: Alignment.bottomCenter,
+            child: Container(
+              constraints: const BoxConstraints(maxWidth: 760),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+              decoration: BoxDecoration(
+                color: Colors.black.withOpacity(0.58),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Text(
+                caption,
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  color: (service.sourceUnsupported || service.translationPending)
+                  color: service.sourceUnsupported || service.translationPending
                       ? Colors.white70
                       : Colors.white,
-                  fontSize: 15,
+                  fontSize: 16,
                   fontWeight: FontWeight.w600,
-                  height: 1.35,
+                  height: 1.25,
+                  shadows: const [
+                    Shadow(blurRadius: 4, color: Colors.black, offset: Offset(1, 1)),
+                  ],
                 ),
               ),
-            ],
-            if (service.isActive && service.sourceUnsupported) ...[
-              const SizedBox(height: 4),
-              Text(
-                context.l10n.voiceUnsupportedLanguage,
-                style: const TextStyle(color: Colors.orangeAccent, fontSize: 11),
-              ),
-            ],
-            if (service.isActive &&
-                !service.sourceUnsupported &&
-                service.translationPending) ...[
-              const SizedBox(height: 4),
-              Text(
-                context.l10n.voiceTranslationPending,
-                style: const TextStyle(color: Colors.orangeAccent, fontSize: 11),
-              ),
-            ],
-            if (error != null && error.isNotEmpty) ...[
-              const SizedBox(height: 8),
-              Text(
-                error,
-                style: const TextStyle(color: Colors.redAccent, fontSize: 12),
-              ),
-            ],
-          ],
+            ),
+          ),
         ),
-      ),
-    );
+      );
+    } else if (service.isBusy &&
+        service.status != VoiceTranslationStatus.preparingModels &&
+        service.status != VoiceTranslationStatus.startingCapture) {
+      children.add(
+        Positioned(
+          left: 0,
+          right: 0,
+          bottom: _showControls ? 124 : 28,
+          child: const Center(
+            child: SizedBox(
+              width: 14,
+              height: 14,
+              child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white70),
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Stack(children: children);
   }
 
   void _trackPlayAttemptIfNeeded() {
