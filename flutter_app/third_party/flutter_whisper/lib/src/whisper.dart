@@ -150,7 +150,12 @@ class Whisper {
   }) async {
     _assertInitialized();
     if (isRawPcm) {
-      return transcribePcm(audioBytes, options: options, onProgress: onProgress);
+      return transcribePcm(
+        audioBytes,
+        sampleRate: 16000,
+        options: options,
+        onProgress: onProgress,
+      );
     }
 
     // Non-raw bytes are assumed to be an already-decodable container/WAV;

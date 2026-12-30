@@ -45,7 +45,7 @@ class WhisperContext(
         pcm: ByteArray,
         language: String,
         sampleRate: Int
-    )
+    ): String
     private external fun nativeCancel(handle: Long)
     private external fun nativeFree(handle: Long)
 
