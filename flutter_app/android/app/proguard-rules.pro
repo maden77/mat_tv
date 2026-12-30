@@ -57,6 +57,15 @@
 -dontwarn com.google.firebase.encoders.**
 -dontwarn com.google.android.datatransport.**
 
+# Google ML Kit Vision (OCR) + Language ID, pulled by ScreenTextCaptureService
+-keep class com.google.mlkit.vision.** { *; }
+-keep class com.google.mlkit.nl.** { *; }
+-keep class com.google.android.gms.internal.mlkit_vision_text** { *; }
+-keep class com.google.android.gms.internal.mlkit_vision_common** { *; }
+-keep class com.google.android.gms.internal.mlkit_language_id** { *; }
+-dontwarn com.google.mlkit.vision.**
+-dontwarn com.google.mlkit.nl.**
+
 # flutter_whisper JNI bridge: native methods reference the Kotlin model classes.
 -keep class io.github.govindtank.flutter_whisper.** { *; }
 

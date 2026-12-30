@@ -18,7 +18,7 @@ import '../services/settings_service.dart';
 import '../services/shared_db_service.dart';
 import '../services/parental_controls_service.dart';
 import '../services/watch_history_service.dart';
-import '../services/voice_translation_service.dart';
+import '../services/screen_subtitle_service.dart';
 import '../widgets/live_badge.dart';
 import '../widgets/pin_dialog.dart';
 import '../widgets/quality_badge.dart';
@@ -90,7 +90,7 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
   
   // PiP service
   final PipService _pipService = PipService();
-  final VoiceTranslationService _voiceTranslationService = VoiceTranslationService();
+  final ScreenSubtitleService _screenSubtitleService = ScreenSubtitleService();
   bool _isPipMode = false;
   bool _isPipSupported = false;
   bool _reportSent = false; // Debounce: one report per player session
@@ -123,40 +123,38 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
       widget.channelIndex != null &&
       widget.channelIndex! < widget.channelList!.length - 1;
 
-  void _onVoiceTranslationChanged() {
+  void _onScreenSubtitleChanged() {
     if (mounted) setState(() {});
   }
 
-  Future<void> _toggleVoiceTranslation() async {
-    if (_voiceTranslationService.isActive) {
-      await _voiceTranslationService.stop();
+  Future<void> _toggleScreenSubtitle() async {
+    if (_screenSubtitleService.isActive) {
+      await _screenSubtitleService.stop();
     } else {
-      await _voiceTranslationService.start();
+      await _screenSubtitleService.start();
     }
   }
 
-  String _voiceStatusLabel() {
-    switch (_voiceTranslationService.status) {
-      case VoiceTranslationStatus.preparingModels:
+  String _subtitleStatusLabel() {
+    switch (_screenSubtitleService.status) {
+      case ScreenSubtitleStatus.preparingModels:
         return context.l10n.voiceTranslatePreparingModels;
-      case VoiceTranslationStatus.startingCapture:
+      case ScreenSubtitleStatus.requestingPermission:
         return context.l10n.voiceTranslateStartingCapture;
-      case VoiceTranslationStatus.listening:
+      case ScreenSubtitleStatus.readingScreen:
         return context.l10n.voiceTranslateListening;
-      case VoiceTranslationStatus.transcribing:
-        return context.l10n.voiceTranslateTranscribing;
-      case VoiceTranslationStatus.translating:
+      case ScreenSubtitleStatus.translating:
         return context.l10n.voiceTranslateTranslating;
-      case VoiceTranslationStatus.error:
+      case ScreenSubtitleStatus.error:
         return context.l10n.voiceTranslateError;
-      case VoiceTranslationStatus.idle:
+      case ScreenSubtitleStatus.idle:
         return context.l10n.voiceTranslate;
     }
   }
 
-  Widget _buildVoiceTranslationOverlay() {
-    final service = _voiceTranslationService;
-    if (service.status == VoiceTranslationStatus.idle) {
+  Widget _buildScreenSubtitleOverlay() {
+    final service = _screenSubtitleService;
+    if (service.status == ScreenSubtitleStatus.idle) {
       return const SizedBox.shrink();
     }
 
@@ -164,11 +162,11 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
 
     // Indikator ringan hanya saat menyiapkan/mengunduh model. Selama dialog
     // berlangsung layar tidak menampilkan baris status, hanya subtitle.
-    if (service.status == VoiceTranslationStatus.preparingModels ||
-        service.status == VoiceTranslationStatus.startingCapture) {
+    if (service.status == ScreenSubtitleStatus.preparingModels ||
+        service.status == ScreenSubtitleStatus.requestingPermission) {
       final message = service.statusMessage.isNotEmpty
           ? service.statusMessage
-          : _voiceStatusLabel();
+          : _subtitleStatusLabel();
       children.add(
         Positioned(
           top: 64,
@@ -266,8 +264,8 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
         ),
       );
     } else if (service.isBusy &&
-        service.status != VoiceTranslationStatus.preparingModels &&
-        service.status != VoiceTranslationStatus.startingCapture) {
+        service.status != ScreenSubtitleStatus.preparingModels &&
+        service.status != ScreenSubtitleStatus.requestingPermission) {
       children.add(
         Positioned(
           left: 0,
@@ -512,7 +510,7 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
     _initializePlayer();
     _initializeWakeLock();
     _initializePip();
-    _voiceTranslationService.addListener(_onVoiceTranslationChanged);
+    _screenSubtitleService.addListener(_onScreenSubtitleChanged);
     _loadBackgroundPlaybackSetting(); // async — loads before user can background
     
     // Always attach to audio service for notification (even if background disabled)
@@ -984,9 +982,9 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
       return;
     }
 
-    // Hentikan capture/subtitle lama sebelum saluran berubah; bahasa yang
+    // Hentikan pembaca layar lama sebelum saluran berubah; bahasa yang
     // terkunci tidak terbawa ke program dengan bahasa lain.
-    unawaited(_voiceTranslationService.stop());
+    unawaited(_screenSubtitleService.stop());
     _disposeController();
     Navigator.pushReplacement(
       context,
@@ -1354,8 +1352,8 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    _voiceTranslationService.removeListener(_onVoiceTranslationChanged);
-    _voiceTranslationService.dispose();
+    _screenSubtitleService.removeListener(_onScreenSubtitleChanged);
+    _screenSubtitleService.dispose();
 
     // Disable wake lock
     _wakeLockTimer?.cancel();
@@ -1482,7 +1480,7 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
                           IconButton(
                             icon: Icon(
                               Icons.subtitles,
-                              color: _voiceTranslationService.isActive
+                              color: _screenSubtitleService.isActive
                                   ? Colors.lightGreenAccent
                                   : Colors.white,
                             ),
@@ -1490,7 +1488,7 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
                             padding: const EdgeInsets.all(6),
                             constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
                             tooltip: context.l10n.voiceTranslate,
-                            onPressed: _toggleVoiceTranslation,
+                            onPressed: _toggleScreenSubtitle,
                           ),
                           IconButton(
                             icon: Icon(
@@ -1572,8 +1570,9 @@ class _PlayerScreenState extends State<PlayerScreen> with WidgetsBindingObserver
                 ),
               ),
 
-            // Optional on-device internal-audio translation subtitle overlay.
-            _buildVoiceTranslationOverlay(),
+            // Subtitle layar: teks yang dibaca dari tampilan diterjemahkan ke
+    // Bahasa Indonesia (tanpa merekam audio).
+            _buildScreenSubtitleOverlay(),
 
             // Play/Pause indicator (tappable so users have a play/pause affordance
             // now that double-tap toggles fullscreen — #189)

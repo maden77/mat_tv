@@ -1,7 +1,7 @@
 name: mattv
 description: TV Viewer - IPTV Streaming App for Android
 publish_to: 'none'
-version: 2.26.0+146
+version: 2.27.0+147
 
 environment:
   sdk: '>=3.10.0 <4.0.0'
@@ -61,9 +61,7 @@ dependencies:
   # World Map
   flutter_map: ^6.1.0
   latlong2: ^0.9.0
-  # Vendored because pub.dev 0.3.1 omits miniaudio.h required by its Android CMake build.
-  flutter_whisper:
-    path: third_party/flutter_whisper
+  # Terjemahan on-device ke Bahasa Indonesia (tanpa audio, tanpa Whisper).
   google_mlkit_translation: ^1.0.3
 
 dev_dependencies:

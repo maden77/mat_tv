@@ -8,9 +8,9 @@
     <uses-permission android:name="android.permission.WAKE_LOCK"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
+    <!-- Subtitle layar: hanya merekam tampilan layar (MediaProjection).
+         Tidak ada izin mikrofon/RECORD_AUDIO karena tidak ada audio direkam. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"/>
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE"/>
-    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
 
     
     <!-- Remove photo/video permissions added by dependencies — we don't use camera/gallery -->
@@ -43,7 +43,6 @@
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:allowBackup="false"
-        android:allowAudioPlaybackCapture="true"
         android:networkSecurityConfig="@xml/network_security_config">
         
         <!-- Background audio foreground service (required for Android 14+ / SDK 34+) -->
@@ -56,11 +55,11 @@
             </intent-filter>
         </service>
 
-        <!-- Audio capture used only by the optional on-device translation tool:
-             mediaProjection = internal playback; microphone = speaker fallback. -->
+        <!-- Pembaca teks layar (OCR) untuk subtitle Bahasa Indonesia.
+             Hanya memakai mediaProjection; tidak ada capture audio/mikrofon. -->
         <service
-            android:name=".TranslationCaptureService"
-            android:foregroundServiceType="mediaProjection|microphone"
+            android:name=".ScreenTextCaptureService"
+            android:foregroundServiceType="mediaProjection"
             android:exported="false" />
         
         <activity

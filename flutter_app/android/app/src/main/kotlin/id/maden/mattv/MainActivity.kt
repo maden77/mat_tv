@@ -1,16 +1,13 @@
 package id.maden.mattv
 
-import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.media.projection.MediaProjectionManager
 import android.net.Uri
 import android.os.Build
 import android.view.WindowManager
-import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -20,15 +17,14 @@ import io.flutter.plugin.common.MethodChannel
 class MainActivity : FlutterActivity() {
     private val CHANNEL = "tv_viewer/intent"
     private val WAKELOCK_CHANNEL = "tv_viewer/wakelock"
-    private val TRANSLATION_CHANNEL = "mattv/translation_capture"
+    private val SCREEN_TEXT_CHANNEL = "mattv/screen_text"
 
-    private var pendingTranslationResult: MethodChannel.Result? = null
-    private var pendingUseMic = false
+    private var pendingScreenTextResult: MethodChannel.Result? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
 
-        createTranslationNotificationChannel()
+        createScreenTextNotificationChannel()
 
         // Screen wake lock channel — uses FLAG_KEEP_SCREEN_ON (most reliable on Android 14+)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, WAKELOCK_CHANNEL).setMethodCallHandler { call, result ->
@@ -86,105 +82,32 @@ class MainActivity : FlutterActivity() {
             }
         }
 
-        // Internal audio capture for on-device Indonesian subtitles.
-        TranslationCaptureService.methodChannel =
-            MethodChannel(flutterEngine.dartExecutor.binaryMessenger, TRANSLATION_CHANNEL)
-        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, TRANSLATION_CHANNEL).setMethodCallHandler(
-            ::handleTranslationCall
+        // Pembaca teks layar (OCR) → subtitle Bahasa Indonesia.
+        // Tidak ada audio atau mikrofon yang dipakai: cukup izin rekam layar.
+        ScreenTextCaptureService.methodChannel =
+            MethodChannel(flutterEngine.dartExecutor.binaryMessenger, SCREEN_TEXT_CHANNEL)
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, SCREEN_TEXT_CHANNEL).setMethodCallHandler(
+            ::handleScreenTextCall
         )
     }
 
-    private fun handleTranslationCall(call: MethodCall, result: MethodChannel.Result) {
+    private fun handleScreenTextCall(call: MethodCall, result: MethodChannel.Result) {
         when (call.method) {
-            "isSupported" -> result.success(Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q)
-            "start" -> startTranslationCapture(result, call.argument<Boolean>("useMic") ?: false)
+            "isSupported" -> result.success(Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
+            "start" -> launchProjectionConsent(result)
             "stop" -> {
-                stopService(Intent(this, TranslationCaptureService::class.java))
+                stopService(Intent(this, ScreenTextCaptureService::class.java))
                 result.success(true)
             }
             else -> result.notImplemented()
         }
     }
 
-    private fun startTranslationCapture(result: MethodChannel.Result, useMic: Boolean) {
-        pendingUseMic = useMic
-
-        if (!useMic && Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
-            result.error("UNSUPPORTED", "Capture audio internal membutuhkan Android 10 (API 29).", null)
-            return
-        }
-
-        if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO)
-            != PackageManager.PERMISSION_GRANTED
-        ) {
-            pendingTranslationResult = result
-            ActivityCompat.requestPermissions(
-                this,
-                arrayOf(Manifest.permission.RECORD_AUDIO),
-                REQUEST_RECORD_AUDIO
-            )
-            return
-        }
-
-        if (useMic) {
-            startMicService(result)
-        } else {
-            launchProjectionConsent(result)
-        }
-    }
-
-    private fun startMicService(result: MethodChannel.Result) {
-        val serviceIntent = Intent(this, TranslationCaptureService::class.java).apply {
-            action = TranslationCaptureService.ACTION_START
-            putExtra(TranslationCaptureService.EXTRA_USE_MIC, true)
-        }
-        try {
-            ContextCompat.startForegroundService(this, serviceIntent)
-            result.success(true)
-        } catch (e: Throwable) {
-            result.error(
-                "MIC_SERVICE_FAILED",
-                "Layanan mikrofon tidak dapat dimulai: ${e.message}",
-                null
-            )
-        }
-    }
-
     private fun launchProjectionConsent(result: MethodChannel.Result) {
-        val projectionManager = getSystemService(Context.MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
-        pendingTranslationResult = result
+        val projectionManager =
+            getSystemService(Context.MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
+        pendingScreenTextResult = result
         startActivityForResult(projectionManager.createScreenCaptureIntent(), REQUEST_PROJECTION)
-    }
-
-    @Deprecated("Required for FlutterActivity result handling with projection consent")
-    override fun onRequestPermissionsResult(
-        requestCode: Int,
-        permissions: Array<out String>,
-        grantResults: IntArray
-    ) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        if (requestCode != REQUEST_RECORD_AUDIO) return
-
-        val pending = pendingTranslationResult
-        val useMic = pendingUseMic
-        pendingTranslationResult = null
-        pendingUseMic = false
-
-        if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-            if (pending != null) {
-                if (useMic) {
-                    startMicService(pending)
-                } else {
-                    launchProjectionConsent(pending)
-                }
-            }
-        } else {
-            pending?.error(
-                "RECORD_AUDIO_DENIED",
-                "Izin mikrofon tidak diberikan; subtitle Bahasa Indonesia tidak dapat dimulai.",
-                null
-            )
-        }
     }
 
     @Deprecated("Required for MediaProjection consent result")
@@ -192,49 +115,49 @@ class MainActivity : FlutterActivity() {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode != REQUEST_PROJECTION) return
 
+        val pending = pendingScreenTextResult
+        pendingScreenTextResult = null
+
         if (resultCode == RESULT_OK && data != null) {
-            val serviceIntent = Intent(this, TranslationCaptureService::class.java).apply {
-                action = TranslationCaptureService.ACTION_START
-                putExtra(TranslationCaptureService.EXTRA_RESULT_CODE, resultCode)
-                putExtra(TranslationCaptureService.EXTRA_DATA, data)
-                putExtra(TranslationCaptureService.EXTRA_USE_MIC, false)
+            val serviceIntent = Intent(this, ScreenTextCaptureService::class.java).apply {
+                action = ScreenTextCaptureService.ACTION_START
+                putExtra(ScreenTextCaptureService.EXTRA_RESULT_CODE, resultCode)
+                putExtra(ScreenTextCaptureService.EXTRA_DATA, data)
             }
             try {
                 ContextCompat.startForegroundService(this, serviceIntent)
-                pendingTranslationResult?.success(true)
+                pending?.success(true)
             } catch (e: Throwable) {
-                pendingTranslationResult?.error(
+                pending?.error(
                     "PROJECTION_START_FAILED",
-                    "Layanan capture audio tidak dapat dimulai: ${e.message}",
+                    "Layanan pembaca layar tidak dapat dimulai: ${e.message}",
                     null
                 )
             }
         } else {
-            pendingTranslationResult?.error(
+            pending?.error(
                 "PROJECTION_DENIED",
-                "Izin capture audio ditolak pengguna.",
+                "Izin merekam layar ditolak pengguna.",
                 null
             )
         }
-        pendingTranslationResult = null
     }
 
-    private fun createTranslationNotificationChannel() {
+    private fun createScreenTextNotificationChannel() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val manager = getSystemService(NotificationManager::class.java)
         val channel = NotificationChannel(
-            TranslationCaptureService.NOTIFICATION_CHANNEL_ID,
-            "Subtitle Bahasa Indonesia TV",
+            ScreenTextCaptureService.NOTIFICATION_CHANNEL_ID,
+            "Subtitle layar TV",
             NotificationManager.IMPORTANCE_LOW
         ).apply {
-            description = "Status layanan subtitle Bahasa Indonesia dari audio siaran"
+            description = "Status layanan pembaca teks layar untuk subtitle Bahasa Indonesia"
             setShowBadge(false)
         }
         manager.createNotificationChannel(channel)
     }
 
     private companion object {
-        const val REQUEST_RECORD_AUDIO = 4101
         const val REQUEST_PROJECTION = 4102
     }
 }

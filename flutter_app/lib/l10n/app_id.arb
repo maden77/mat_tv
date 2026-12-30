@@ -2474,49 +2474,49 @@
   "@fmstreamUnknownErrorRecovery": {
     "description": "FMStream directory error recovery instructions."
   },
-  "voiceTranslate": "Subtitle Bahasa Indonesia",
+  "voiceTranslate": "Subtitle layar",
   "@voiceTranslate": {
-    "description": "On-device voice translation UI label."
+    "description": "Subtitle layar"
   },
-  "voiceTranslateActive": "Subtitle Bahasa Indonesia aktif",
+  "voiceTranslateActive": "Subtitle layar aktif",
   "@voiceTranslateActive": {
-    "description": "On-device voice translation UI label."
+    "description": "Subtitle layar aktif"
   },
-  "voiceTranslatePreparingModels": "Menyiapkan model subtitle offline...",
+  "voiceTranslatePreparingModels": "Menyiapkan model terjemahan offline...",
   "@voiceTranslatePreparingModels": {
-    "description": "On-device voice translation UI label."
+    "description": "Menyiapkan model terjemahan offline..."
   },
-  "voiceTranslateStartingCapture": "Meminta izin capture audio...",
+  "voiceTranslateStartingCapture": "Meminta izin merekam layar...",
   "@voiceTranslateStartingCapture": {
-    "description": "On-device voice translation UI label."
+    "description": "Meminta izin merekam layar..."
   },
-  "voiceTranslateListening": "Mendengarkan audio siaran...",
+  "voiceTranslateListening": "Membaca teks di layar...",
   "@voiceTranslateListening": {
-    "description": "On-device voice translation UI label."
+    "description": "Membaca teks di layar..."
   },
-  "voiceTranslateTranscribing": "Mengenali ucapan siaran...",
+  "voiceTranslateTranscribing": "Membaca teks di layar...",
   "@voiceTranslateTranscribing": {
-    "description": "On-device voice translation UI label."
+    "description": "Membaca teks di layar..."
   },
   "voiceTranslateTranslating": "Menerjemahkan ke Bahasa Indonesia...",
   "@voiceTranslateTranslating": {
-    "description": "On-device voice translation UI label."
+    "description": "Menerjemahkan ke Bahasa Indonesia..."
   },
-  "voiceTranslateError": "Gagal pada subtitle Bahasa Indonesia",
+  "voiceTranslateError": "Gagal pada subtitle layar",
   "@voiceTranslateError": {
-    "description": "On-device voice translation UI label."
+    "description": "Gagal pada subtitle layar"
   },
-  "voiceTranslateOriginal": "Transkripsi asli",
+  "voiceTranslateOriginal": "Teks asli di layar",
   "@voiceTranslateOriginal": {
-    "description": "On-device voice translation UI label."
+    "description": "Teks asli di layar"
   },
   "voiceTranslateIndonesian": "Subtitle Bahasa Indonesia",
   "@voiceTranslateIndonesian": {
-    "description": "On-device voice translation UI label."
+    "description": "Subtitle Bahasa Indonesia"
   },
-  "voiceTranslatePermissionDenied": "Izin audio ditolak. Aktifkan akses mikrofon/audio di pengaturan sistem, lalu coba lagi.",
+  "voiceTranslatePermissionDenied": "Izin merekam layar ditolak. Aktifkan izin rekam layar di pengaturan sistem, lalu coba lagi.",
   "@voiceTranslatePermissionDenied": {
-    "description": "On-device voice translation UI label."
+    "description": "Izin merekam layar ditolak. Aktifkan izin rekam layar di pengaturan sistem, lalu coba lagi."
   },
   "voiceMicMode": "Mode mikrofon (mendengar speaker HP)",
   "@voiceMicMode": {

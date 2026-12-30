@@ -36,11 +36,6 @@ public final class GeneratedPluginRegistrant {
       Log.e(TAG, "Error registering plugin device_info_plus, dev.fluttercommunity.plus.device_info.DeviceInfoPlusPlugin", e);
     }
     try {
-      flutterEngine.getPlugins().add(new io.github.govindtank.flutter_whisper.FlutterWhisperPlugin());
-    } catch (Exception e) {
-      Log.e(TAG, "Error registering plugin flutter_whisper, io.github.govindtank.flutter_whisper.FlutterWhisperPlugin", e);
-    }
-    try {
       flutterEngine.getPlugins().add(new com.google_mlkit_commons.GoogleMlKitCommonsPlugin());
     } catch (Exception e) {
       Log.e(TAG, "Error registering plugin google_mlkit_commons, com.google_mlkit_commons.GoogleMlKitCommonsPlugin", e);

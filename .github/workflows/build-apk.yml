@@ -1,33 +1,35 @@
 name: Build APK
 
+# Satu workflow, satu APK: membangun satu file APK universal (semua ABI dalam
+# satu file) untuk dipasang di HP. Tidak ada split-per-ABI, tidak ada AAB.
 on:
-  # Disabled tag trigger — release-gate.yml + build.yml now own the v* tag flow
-  # and produce the canonical TV_Viewer_v<version>_Android.apk/.aab assets.
-  # Keep workflow_dispatch only for manual ad-hoc builds.
   workflow_dispatch:
+  push:
+    branches:
+      - feat/screen-ocr-subtitle
 
 permissions: {}  # Deny all by default
 
 jobs:
   build:
-    name: Build Flutter APK
+    name: Build single universal APK
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     permissions:
-      contents: write
+      contents: read
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        uses: actions/checkout@v4
 
       - name: Setup Java 17
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880  # v6.3.0
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
       - name: Setup Flutter
-        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2  # v2
+        uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.44.4'
           channel: stable
@@ -47,85 +49,33 @@ jobs:
           keyAlias=$KEY_ALIAS
           storeFile=upload-keystore.jks
           EOF
-          # Log keystore alias for debugging (don't verify SHA1 — trust the secret)
-          keytool -list -keystore flutter_app/android/app/upload-keystore.jks \
-                  -alias "$KEY_ALIAS" -storepass "$KEYSTORE_PASSWORD" 2>/dev/null | head -5 || true
           echo "✅ Keystore decoded"
-
-      - name: No release keystore — fall back to debug signing
-        if: env.KEYSTORE_BASE64 == ''
-        env:
-          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-        run: |
-          echo "⚠️ ANDROID_KEYSTORE_BASE64 secret belum diset."
-          echo "Release APK akan ditandatangani dengan debug key (build uji-coba/sideload)."
-          echo "Untuk rilis resmi, set secret ANDROID_KEYSTORE_BASE64 / _PASSWORD / _KEY_PASSWORD / _KEY_ALIAS."
 
       - name: Install dependencies
         run: cd flutter_app && flutter pub get
 
-      - name: Build release ABI APKs
-        run: >-
-          cd flutter_app &&
-          flutter build apk --release --split-per-abi --no-tree-shake-icons
+      - name: Analyze
+        continue-on-error: true
+        run: cd flutter_app && flutter analyze --no-fatal-infos --no-fatal-warnings || true
 
-      - name: Build universal release APK (semua ABI dalam satu file)
+      - name: Build universal release APK
         # Tanpa --split-per-abi: satu app-release.apk berisi arm64-v8a,
-        # armeabi-v7a dan x86_64, sehingga tidak salah pilih file ABI saat
-        # instalasi di HP mana pun.
+        # armeabi-v7a dan x86_64, jadi tidak salah pilih file ABI saat
+        # dipasang di HP.
         run: >-
           cd flutter_app &&
-          flutter build apk --release
-          --no-tree-shake-icons
+          flutter build apk --release --no-tree-shake-icons
 
-      - name: Build release App Bundle (AAB) for Play Store
-        run: cd flutter_app && flutter build appbundle --release
-
-      # --- Tag push: create a GitHub Release with the APK attached ---
-      - name: Rename APK for release
-        if: startsWith(github.ref, 'refs/tags/v')
-        env:
-          TAG_NAME: ${{ github.ref_name }}
+      - name: Rename APK
         run: |
-          for ABI in armeabi-v7a arm64-v8a x86_64; do
-            cp "flutter_app/build/app/outputs/flutter-apk/app-${ABI}-release.apk" \
-               "flutter_app/build/app/outputs/flutter-apk/mattv-${TAG_NAME}-${ABI}.apk"
-          done
-          cp flutter_app/build/app/outputs/bundle/release/app-release.aab \
-             "flutter_app/build/app/outputs/bundle/release/mattv-${TAG_NAME}.aab"
+          mkdir -p out
           cp flutter_app/build/app/outputs/flutter-apk/app-release.apk \
-             "flutter_app/build/app/outputs/flutter-apk/mattv-${TAG_NAME}-universal.apk"
+             out/mattv-screen-subtitle.apk
+          ls -lh out
 
-      - name: Create GitHub Release
-        if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3  # v3.0.4
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
         with:
-          name: ${{ github.ref_name }}
-          generate_release_notes: true
-          files: |
-            flutter_app/build/app/outputs/flutter-apk/mattv-*.apk
-            flutter_app/build/app/outputs/bundle/release/mattv-*.aab
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      # --- Manual dispatch: upload APK + AAB as workflow artifacts ---
-      - name: Upload APK artifact
-        if: github.event_name == 'workflow_dispatch'
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7.0.1
-        with:
-          name: mattv-apk-split-abi
-          path: flutter_app/build/app/outputs/flutter-apk/app-*-release.apk
-
-      - name: Upload universal APK artifact (paling aman untuk sideload)
-        if: github.event_name == 'workflow_dispatch'
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7.0.1
-        with:
-          name: mattv-universal-release-apk
-          path: flutter_app/build/app/outputs/flutter-apk/app-release.apk
-
-      - name: Upload AAB artifact (Play Store)
-        if: github.event_name == 'workflow_dispatch'
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7.0.1
-        with:
-          name: mattv-aab
-          path: flutter_app/build/app/outputs/bundle/release/app-release.aab
+          name: mattv-screen-subtitle-apk
+          path: out/mattv-screen-subtitle.apk
+          if-no-files-found: error

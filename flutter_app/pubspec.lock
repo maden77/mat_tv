@@ -253,13 +253,6 @@ packages:
     description: flutter
     source: sdk
     version: "0.0.0"
-  flutter_whisper:
-    dependency: "direct main"
-    description:
-      path: "third_party/flutter_whisper"
-      relative: true
-    source: path
-    version: "0.3.1"
   get_it:
     dependency: "direct main"
     description:

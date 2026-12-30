@@ -2474,35 +2474,35 @@
   "@fmstreamUnknownErrorRecovery": {
     "description": "FMStream directory error recovery instructions."
   },
-  "voiceTranslate": "Indonesian subtitle",
+  "voiceTranslate": "Screen subtitles",
   "@voiceTranslate": {
     "description": "On-device voice translation UI label."
   },
-  "voiceTranslateActive": "Indonesian subtitle active",
+  "voiceTranslateActive": "Screen subtitles active",
   "@voiceTranslateActive": {
     "description": "On-device voice translation UI label."
   },
-  "voiceTranslatePreparingModels": "Preparing offline subtitle models...",
+  "voiceTranslatePreparingModels": "Preparing offline translation model...",
   "@voiceTranslatePreparingModels": {
     "description": "On-device voice translation UI label."
   },
-  "voiceTranslateStartingCapture": "Requesting audio capture permission...",
+  "voiceTranslateStartingCapture": "Requesting screen capture permission...",
   "@voiceTranslateStartingCapture": {
     "description": "On-device voice translation UI label."
   },
-  "voiceTranslateListening": "Listening to broadcast audio...",
+  "voiceTranslateListening": "Reading text on screen...",
   "@voiceTranslateListening": {
     "description": "On-device voice translation UI label."
   },
-  "voiceTranslateTranscribing": "Recognizing broadcast speech...",
+  "voiceTranslateTranscribing": "Reading text on screen...",
   "@voiceTranslateTranscribing": {
     "description": "On-device voice translation UI label."
   },
-  "voiceTranslateTranslating": "Translating to Bahasa Indonesia...",
+  "voiceTranslateTranslating": "Translating to Indonesian...",
   "@voiceTranslateTranslating": {
     "description": "On-device voice translation UI label."
   },
-  "voiceTranslateError": "Indonesian subtitle error",
+  "voiceTranslateError": "Screen subtitle failed",
   "@voiceTranslateError": {
     "description": "On-device voice translation UI label."
   },
@@ -2514,7 +2514,7 @@
   "@voiceTranslateIndonesian": {
     "description": "On-device voice translation UI label."
   },
-  "voiceTranslatePermissionDenied": "Audio permission was denied. Enable microphone/audio access in system settings, then retry.",
+  "voiceTranslatePermissionDenied": "Screen capture permission denied. Enable screen recording permission in system settings, then try again.",
   "@voiceTranslatePermissionDenied": {
     "description": "On-device voice translation UI label."
   },

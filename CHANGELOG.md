@@ -1,5 +1,21 @@
 # Changelog
 
+## [2.27.0] - 2026-12-30
+
+### Changed
+- **Subtitle Bahasa Indonesia sekarang membaca teks dari layar (OCR), bukan audio.**
+  Pipeline merekam suara + Whisper dihapus total: `TranslationCaptureService`,
+  `flutter_whisper`, dan izin `RECORD_AUDIO` / `FOREGROUND_SERVICE_MICROPHONE`
+  tidak lagi dipakai. Penggantinya `ScreenTextCaptureService` (MediaProjection →
+  `ImageReader` → ML Kit Text Recognition → ML Kit Language ID) yang mengirim
+  teks layar ke Dart untuk diterjemahkan ke Bahasa Indonesia dengan ML Kit
+  On-Device Translation.
+- Status bar atas dan area overlay subtitle sendiri dipotong dari frame OCR,
+  plus deduplikasi teks, supaya terjemahan tidak berputar-putar membaca hasil
+  terjemahannya sendiri.
+- Workflow `build-apk.yml` disederhanakan: satu job, satu APK universal
+  (`mattv-screen-subtitle.apk`), tanpa split-per-ABI dan tanpa AAB.
+
 ## [Unreleased]
 
 ### Added

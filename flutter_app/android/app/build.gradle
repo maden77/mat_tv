@@ -110,6 +110,14 @@ flutter {
 
 dependencies {
     implementation "org.jetbrains.kotlin:kotlin-stdlib:2.4.21"
+
+    // On-screen text recognition (OCR) for the screen-subtitle feature.
+    // Bundled Latin model (not the Play-Services variant) so the APK works on
+    // phones without Google Play Services.
+    implementation "com.google.mlkit:text-recognition:16.0.1"
+    // On-device language identification so OCR text is translated from the
+    // right source language.
+    implementation "com.google.mlkit:language-id:17.0.6"
 }
 
 // Exclude Google Play Core (required for F-Droid — no proprietary libs)
