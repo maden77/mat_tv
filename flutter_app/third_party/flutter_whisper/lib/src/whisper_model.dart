@@ -2,34 +2,35 @@ part of 'package:flutter_whisper/flutter_whisper.dart';
 
 /// Whisper model variants with sizes, RAM requirements, and characteristics.
 enum WhisperModel {
-  /// ~39 MB, English-only, fastest, lowest accuracy (~150 MB RAM required).
+  /// ~74 MB, multilingual default variant; fastest, lowest accuracy.
   tiny,
 
-  /// ~75 MB, English-only, fast with balanced accuracy (~250 MB RAM required).
+  /// ~141 MB, multilingual default variant; cepat dengan akurasi cukup baik
+  /// untuk dialog TV yang jelas di CPU HP.
   base,
 
-  /// ~150 MB, multilingual, good general accuracy (~500 MB RAM required).
+  /// ~465 MB, multilingual, akurasi lebih baik tetapi lebih berat di CPU.
   small,
 
-  /// ~300 MB, multilingual, high accuracy (~1.2 GB RAM required).
+  /// ~1.4 GB, multilingual, akurasi tinggi.
   medium,
 
-  /// ~1.5 GB, multilingual, state-of-the-art precision (~2.5 GB RAM required).
+  /// ~2.9 GB, multilingual, presisi tinggi.
   large;
 
-  /// Approximate file size in bytes (actual ggml-*.bin from HuggingFace).
+  /// Ukuran file ggml-*.bin resmi (bytes).
   int get fileSizeBytes => switch (this) {
         WhisperModel.tiny => 77691713,
-        WhisperModel.base => 149544538,
+        WhisperModel.base => 147951465,
         WhisperModel.small => 487601967,
         WhisperModel.medium => 1537379430,
         WhisperModel.large => 3093265266,
       };
 
-  /// Human-readable file size string.
+  /// Ukuran file terbaca manusia (MiB).
   String get fileSizeHuman => switch (this) {
         WhisperModel.tiny => '74 MB',
-        WhisperModel.base => '143 MB',
+        WhisperModel.base => '141 MB',
         WhisperModel.small => '465 MB',
         WhisperModel.medium => '1.4 GB',
         WhisperModel.large => '2.9 GB',
@@ -62,9 +63,9 @@ enum WhisperModel {
         WhisperModel.large => 5,
       };
 
-  /// Whether model supports multilingual transcription & translation.
-  bool get isMultilingual =>
-      this != WhisperModel.tiny && this != WhisperModel.base;
+  /// Model default `ggml-<name>.bin` adalah multibahasa; varian khusus
+  /// Inggris memakai sufiks `.en` dan tidak ada di enum ini.
+  bool get isMultilingual => true;
 
   /// Recommended use-case description for this model size.
   String get recommendedUseCase => switch (this) {
@@ -93,7 +94,7 @@ enum WhisperModel {
   /// file `.part` (resume), jadi tidak mengulang unduhan dari nol.
   List<String> get downloadUrls => [
         'https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-$name.bin',
-        'https://github.com/maden77/mat_tv/releases/download/model-ggml-small/ggml-$name.bin',
+        'https://github.com/maden77/mat_tv/releases/download/model-ggml-$name/ggml-$name.bin',
         'https://hf-mirror.com/ggerganov/whisper.cpp/resolve/main/ggml-$name.bin',
       ];
 }

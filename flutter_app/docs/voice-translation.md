@@ -1,12 +1,12 @@
 # Subtitle Bahasa Indonesia dari audio siaran (beta)
 
-Fitur ini mengubah audio siaran TV luar negeri menjadi subtitle Bahasa Indonesia langsung di dalam aplikasi, tanpa mengunggah audio ke server (mode internal; mikrofon sebagai fallback bila ROM memblokir capture internal).
+Fitur ini mengubah audio siaran TV luar negeri menjadi subtitle Bahasa Indonesia langsung di dalam aplikasi, tanpa mengunggah audio ke server. Output hanya teks overlay; tidak ada suara terjemahan.
 
 ## Alur kerja
 
 1. Android `MediaProjection` meminta izin capture audio dari pengguna.
-2. `TranslationCaptureService` membuka `AudioRecord` dengan `AudioPlaybackCaptureConfiguration`, lalu mengirim PCM 16 kHz mono ke Flutter.
-3. Whisper `small` multibahasa di perangkat mentranskripsi segmen audio dalam bahasa aslinya (`language: ''` = deteksi otomatis, `translate: false`); hasilnya menyertakan kode bahasa terdeteksi (mis. `en`, `ar`, `he`, `ru`, `zh`).
+2. `TranslationCaptureService` membuka `AudioRecord` dengan `AudioPlaybackCaptureConfiguration` pada 48 kHz mono 16-bit, lalu mengirim PCM ke Flutter; native Whisper meresampling ke 16 kHz f32.
+3. Whisper `base` multibahasa di perangkat mentranskripsi segmen audio dalam bahasa aslinya (`language: ''` = deteksi otomatis, `translate: false`); hasilnya menyertakan kode bahasa terdeteksi (mis. `en`, `el`, `ar`, `he`, `ru`, `zh`).
 4. ML Kit On-Device Translation menerjemahkan teks bahasa sumber yang didukung langsung ke Bahasa Indonesia. Bahasa Indonesia (`id`) ditampilkan tanpa tahap terjemahan.
 5. Overlay di layar pemutar menampilkan subtitle Bahasa Indonesia. Untuk bahasa tanpa model ML Kit offline, transkripsi asli ditampilkan sebagai gantinya (dengan hint `voiceUnsupportedLanguage`), pipeline tidak berhenti.
 
@@ -14,7 +14,7 @@ Semua inferensi utama berjalan setelah model diundang ke perangkat. Jaringan han
 
 ## Model dan ukuran
 
-- Whisper `small`: sekitar 461 MB saat pertama dijalankan; model ini multibahasa dan lebih cocok untuk TV asing dibanding `tiny`/`base` yang khusus Inggris. Tanpa model multibahasa, bahasa non-Inggris (Arab, Ibrani, Rusia, Mandarin) gagal ditranskripsi.
+- Whisper `base`: sekitar 141 MB saat pertama dijalankan; varian default `ggml-base.bin` multibahasa dan dipilih untuk kecepatan di CPU HP. `small` (~465 MB) lebih akurat tetapi lebih lambat bila pengguna menginginkan kualitas maksimal.
 - ML Kit model **Indonesia** (`id`) wajib diunduh saat fitur pertama dijalankan; model **Inggris** (`en`) diunduh best-effort sebagai sumber paling umum. Model bahasa sumber lain (mis. `ar`, `he`, `ru`, `zh`, `fa`, `tr`, `th`, `vi`, `hi`, `ur`) diunduh secara lazy saat bahasa tersebut pertama kali terdeteksi.
 - Bahasa yang tidak ada di daftar model ML Kit (mis. Burma/Khmer/Jawa) tidak diterjemahkan offline; teks transkripsi aslinya yang ditampilkan.
 - Model tidak dimasukkan ke dalam APK agar ukuran APK tidak melonjak drastis.
@@ -57,8 +57,8 @@ Pada VM RAM terbatas, Gradle mungkin perlu `org.gradle.jvmargs` yang lebih kecil
 
 Fitur ini **tidak mengubah audio siaran**. Outputnya adalah subtitle Bahasa Indonesia di overlay pemutar (transkripsi asli ditampilkan bila bahasa sumber belum didukung model offline); stream audio tetap berbahasa asing.
 
-### Mode mikrofon (fallback)
+### Mode mikrofon (sudah dihapus)
 
-Android `AudioPlaybackCapture` umumnya tidak dapat merekam audio milik aplikasi itu sendiri, sehingga pada sebagian ROM aliran internal bisa kosong (PCM 0 byte) dan subtitle tidak pernah muncul. Toggle **Mode mikrofon** di overlay mengalihkan `AudioRecord` ke `MediaRecorder.AudioSource.MIC`: mikrofon mendengar suara speaker HP, lebih berisik, tetapi jalurnya berfungsi di ROM yang memblokir capture internal. Model Whisper dan ML Kit yang sudah diunduh tetap dipakai; hanya sumber PCM yang berhenti/ulang.
-
-Indikator yang dipakai: jika mode internal aktif dan `pcmBytes == 0`, overlay menampilkan saran mengaktifkan mode mikrofon. Ambang transkripsi diturunkan ke sekitar 1 detik PCM (32 000 byte) agar segmen pendek segera diterjemahkan; VAD dan `suppressBlank` membuang segmen hening.
+Toggle mode mikrofon dan fallback rekam suara luar sudah dihapus sesuai permintaan:
+aplikasi hanya memakai capture audio internal untuk subtitle teks. Kode native
+rekaman lama tidak lagi dapat diaktifkan dari UI dan tidak ada keluaran suara.

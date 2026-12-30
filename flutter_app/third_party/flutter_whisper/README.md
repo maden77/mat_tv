@@ -231,8 +231,8 @@ class _VoiceNotesScreenState extends State<VoiceNotesScreen> {
 | Model | Download Size | Runtime RAM | Relative Speed | Accuracy | Best For |
 |---|---|---|---|---|---|
 | `WhisperModel.tiny` | **74 MB** | ~150 MB | ⚡⚡⚡⚡⚡ | ⭐⭐ | Quick voice commands, real-time chat, low memory devices |
-| `WhisperModel.base` | **143 MB** | ~250 MB | ⚡⚡⚡⚡ | ⭐⭐⭐ | Everyday voice notes and speech dictation |
-| `WhisperModel.small` | **461 MB** | ~500 MB | ⚡⚡⚡ | ⭐⭐⭐⭐ | Multilingual conversations, meetings, and interviews |
+| `WhisperModel.base` | **141 MB** | ~250 MB | ⚡⚡⚡⚡ | ⭐⭐⭐ | Fast multilingual TV subtitles and dictation on mobile CPU |
+| `WhisperModel.small` | **465 MB** | ~500 MB | ⚡⚡⚡ | ⭐⭐⭐⭐ | Higher-accuracy multilingual conversations, meetings, and interviews |
 | `WhisperModel.medium` | **1.4 GB** | ~1.2 GB | ⚡⚡ | ⭐⭐⭐⭐⭐ | Podcasts, lectures, accented audio, and long-form recording |
 | `WhisperModel.large` | **2.9 GB** | ~2.5 GB | ⚡ | ⭐⭐⭐⭐⭐ | Studio audio, specialized terminology, professional subtitles |
 

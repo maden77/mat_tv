@@ -139,10 +139,10 @@ class VoiceTranslationService extends ChangeNotifier {
           raw.contains('modelDownloadFailed') ||
           raw.contains('Unduhan model gagal')) {
         _errorText =
-            'Model subtitle (~461 MB) belum selesai diunduh karena koneksi/DNS '
+            'Model subtitle (~141 MB) belum selesai diunduh karena koneksi/DNS '
             'ke server model terputus. Hubungkan WiFi/kuota stabil lalu ulangi '
             'tombol subtitle; unduhan yang sudah ada dilanjutkan otomatis. '
-            'Sumber: HuggingFace + mirror hf-mirror.com.';
+            'Sumber: HuggingFace, GitHub Releases repo ini, lalu mirror.';
       } else {
         _errorText = raw;
       }
@@ -233,14 +233,14 @@ class VoiceTranslationService extends ChangeNotifier {
     _mlReady = true;
 
     if (!_whisper.isInitialized) {
-      // Model `small` multibahasa (~461 MB) karena `base`/`tiny` hanya
-      // Inggris: tanpa model multibahasa, Arab/Ibrani/Rusia/Mandarin gagal
-      // ditranskripsi. Auto-deteksi bahasa (language: '') menggantikan
-      // pemaksaan 'en'.
+      // Model `base` multibahasa (~141 MB) dipakai agar transkripsi di CPU HP
+      // lebih cepat dibanding `small` (~465 MB); akurasi sedikit lebih rendah
+      // tetapi cocok untuk dialog TV yang jelas. Auto-deteksi bahasa
+      // (language: '') menggantikan pemaksaan 'en'.
       _setStatus(
           VoiceTranslationStatus.preparingModels, 'Menyiapkan model Whisper multibahasa...');
       await _whisper.initialize(
-        model: WhisperModel.small,
+        model: WhisperModel.base,
         downloadConfig: const WhisperDownloadConfig(
           // Rotasi HuggingFace -> hf-mirror.com saat DNS utama gagal;
           // part file dilanjutkan (resume) tiap percobaan.
