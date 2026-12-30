@@ -132,7 +132,18 @@ class FlutterWhisperPlugin : FlutterPlugin, MethodCallHandler {
     private fun transcribePcm(call: MethodCall, result: Result) {
         val pcm = call.argument<ByteArray>("pcm")
         if (pcm == null || pcm.size < 2) {
-            return result.error("INVALID_ARGS", "pcm (mono 16-bit PCM) required", null)
+            // Segmen senyap / chunk terlalu kecil bukan error untuk subtitle
+            // streaming. Kembalikan hasil kosong supaya Dart tidak menampilkan
+            // PlatformException merah saat belum ada audio internal.
+            result.success(
+                mapOf(
+                    "text" to "",
+                    "segments" to emptyList<Any>(),
+                    "language" to "",
+                    "duration" to 0.0
+                )
+            )
+            return
         }
         val options = call.argument<Any>("options") as? Map<*, *> ?: emptyMap<String, Any>()
         val language = options["language"] as? String ?: ""

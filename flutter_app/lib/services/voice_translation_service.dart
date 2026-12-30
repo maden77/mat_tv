@@ -425,6 +425,12 @@ class VoiceTranslationService extends ChangeNotifier {
         ? _pcmBuffer.length
         : _pcmBuffer.length - _processBytes;
     final audio = Uint8List.fromList(_pcmBuffer.sublist(takeCount));
+    if (audio.length < 32000) {
+      // Kurang dari sekitar 0,3 detik PCM: tunda dulu sampai antrean cukup,
+      // jangan kirim chunk kosong/terlalu pendek ke plugin native.
+      _processingAudio = false;
+      return;
+    }
     _pcmBuffer.clear();
     _pcmBytes = 0;
 
@@ -523,8 +529,14 @@ class VoiceTranslationService extends ChangeNotifier {
       }
       _setStatus(VoiceTranslationStatus.listening, 'Mendengarkan audio siaran...');
     } catch (e) {
-      _errorText = e.toString();
-      _setStatus(VoiceTranslationStatus.error, 'Gagal memproses segmen audio.');
+      if (e is PlatformException && e.code == 'INVALID_ARGS') {
+        // Chunk pendek/senyap; jangan memunculkan banner merah saat siaran
+        // belum menghasilkan audio internal yang cukup.
+        _setStatus(VoiceTranslationStatus.listening, 'Mendengarkan audio siaran...');
+      } else {
+        _errorText = e.toString();
+        _setStatus(VoiceTranslationStatus.error, 'Gagal memproses segmen audio.');
+      }
     } finally {
       _processingAudio = false;
       notifyListeners();
